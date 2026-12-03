@@ -1,0 +1,12 @@
+import Submission.Lib.HS304FiniteLineExtension.FiniteLine
+import Submission.Obl.hs304_local_verdier_theory_exists.FiniteExtension
+
+/-! Stable aliases for the accepted HS304FiniteLineExtension library (g00734). -/
+
+namespace Submission.Obl.hs304_local_verdier_theory_exists
+
+export Submission.Lib.HS304FiniteLineExtension
+  (finiteComparisonOfLine finiteComparisonOfLine_line finiteComparisonOfLine_coherent_line finiteComparisonEvaluation
+   finiteComparisonOfLine_evaluation finiteComparisonOfLine_coherent finiteDualityFunctorOfLine)
+
+end Submission.Obl.hs304_local_verdier_theory_exists

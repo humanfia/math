@@ -1,0 +1,12 @@
+{
+  "id": "oai_304_hilbert_smith",
+  "module": "Challenge",
+  "holes": [
+    {
+      "name": "hilbert_smith",
+      "basename": "hilbert_smith",
+      "kind": "theorem",
+      "body": "/-- Theorem 1.1 (the Hilbert\u2013Smith conjecture): a locally compact second-countable Hausdorff\ngroup acting faithfully and jointly continuously on a connected Hausdorff second-countable\ntopological `n`-manifold without boundary, `n \u2265 1`, is a Lie group. -/\ntheorem hilbert_smith {G M : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G]\n    (n : \u2115) (hn : 1 \u2264 n) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [ConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M]\n    [MulAction G M] [ContinuousSMul G M] [FaithfulSMul G M] :\n    \u2203 (k : \u2115) (_ : ChartedSpace (EuclideanSpace \u211d (Fin k)) G),\n      LieGroup \ud835\udcd8(\u211d, EuclideanSpace \u211d (Fin k)) \u221e G := by\n  sorry"
+    }
+  ]
+}

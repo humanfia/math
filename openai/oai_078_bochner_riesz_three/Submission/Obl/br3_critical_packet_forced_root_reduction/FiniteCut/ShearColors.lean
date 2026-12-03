@@ -1,0 +1,7 @@
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.LocalizerColors
+import Submission.Obl.br3_critical_packet_forced_root_reduction.Cut.ShearColors
+
+namespace Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
+export Submission.Obl.br3_critical_packet_forced_root_reduction.Cut
+  (recolor_phase_space recolor_after_shear recolor_physical_anchor)
+end Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut

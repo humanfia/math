@@ -1,0 +1,13 @@
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.Systems
+import Submission.Obl.br3_critical_packet_forced_root_reduction.Growth
+
+namespace Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
+namespace PacketSystem
+export Submission.Obl.br3_critical_packet_forced_root_reduction.PacketSystem
+  (t_pos_of_inClass ℓ_pos_of_inClass)
+end PacketSystem
+namespace PacketGrowth
+export Submission.Obl.br3_critical_packet_forced_root_reduction.PacketGrowth
+  (mono of_forall_gt)
+end PacketGrowth
+end Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut

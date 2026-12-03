@@ -1,0 +1,12 @@
+{
+  "id": "oai_259_group_without_fixed_price",
+  "module": "LeanEval.MeasureTheory.GroupWithoutFixedPrice",
+  "holes": [
+    {
+      "name": "main_theorem",
+      "basename": "main_theorem",
+      "kind": "theorem",
+      "body": "/-- Main theorem (Theorem 1.1 of \"A group without fixed price\"), existence form: there is a\nfinitely generated (countable) group `\u0393` with two essentially free probability-measure-preserving\nactions on standard Borel probability spaces whose costs differ. This answers Gaboriau's\nfixed-price problem negatively. -/\ntheorem main_theorem :\n    \u2203 (\u0393 : Type) (_ : Group \u0393) (_ : Countable \u0393), Group.FG \u0393 \u2227\n      \u2203 (X : Type) (_ : MeasurableSpace X) (_ : StandardBorelSpace X)\n        (\u03bc : Measure X) (_ : IsProbabilityMeasure \u03bc) (_ : MulAction \u0393 X)\n        (Y : Type) (_ : MeasurableSpace Y) (_ : StandardBorelSpace Y)\n        (\u03bd : Measure Y) (_ : IsProbabilityMeasure \u03bd) (_ : MulAction \u0393 Y),\n        IsPMPAction \u0393 \u03bc \u2227 IsEssentiallyFree \u0393 \u03bc \u2227\n        IsPMPAction \u0393 \u03bd \u2227 IsEssentiallyFree \u0393 \u03bd \u2227\n        actionCost \u0393 \u03bc \u2260 actionCost \u0393 \u03bd := by\n  sorry"
+    }
+  ]
+}

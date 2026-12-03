@@ -1,0 +1,11 @@
+import Submission.Lib.GaussianCurvature.LogHazardCoordinates
+
+namespace Submission.Obl.Root.LogHazardCoordinates
+
+export Submission.Lib.GaussianCurvature.LogHazardCoordinates (logHazard inverseLogHazard logHazardWeight hasDerivAt_logHazard
+  strictMono_logHazard inverseLogHazard_logHazard logHazard_inverseLogHazard logHazardWeight_pos
+  hasDerivAt_inverseLogHazard hasDerivAt_logHazardWeight continuous_logHazardWeight strictMono_logHazardWeight
+  hasDerivAt_tiltedWeight strictAnti_tiltedWeight antitone_shift_tiltedWeight integral_shift_weight
+  gaussian_mean_distance_bounds gaussian_mean_distance_le_one)
+
+end Submission.Obl.Root.LogHazardCoordinates

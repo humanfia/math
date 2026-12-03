@@ -1,0 +1,62 @@
+-- Adapted from: here:o004
+import Submission.Lib.HS304SheafCharacters.AcyclicExtensionClass
+import Submission.Lib.HS304SheafCharacters.BoundedCoproducts
+import Submission.Lib.HS304SheafCharacters.BoundedExtensionClass
+import Submission.Lib.HS304SheafCharacters.BoundedFunctorCoproducts
+import Submission.Lib.HS304SheafCharacters.CharacterDecomposition
+import Submission.Lib.HS304SheafCharacters.CharacterProjectors
+import Submission.Lib.HS304SheafCharacters.CompactExtensionQuotients
+import Submission.Lib.HS304SheafCharacters.CompactExtensionSums
+import Submission.Lib.HS304SheafCharacters.CompactKernelLifts
+import Submission.Lib.HS304SheafCharacters.CompactPairLifts
+import Submission.Lib.HS304SheafCharacters.CompactPairShrink
+import Submission.Lib.HS304SheafCharacters.CompactSectionExtension
+import Submission.Lib.HS304SheafCharacters.CompactSectionFiniteSupport
+import Submission.Lib.HS304SheafCharacters.CompactSectionNeighborhood
+import Submission.Lib.HS304SheafCharacters.CompactSectionsCoproduct
+import Submission.Lib.HS304SheafCharacters.ConstantSheafComparison
+import Submission.Lib.HS304SheafCharacters.CoproductComparisonTransport
+import Submission.Lib.HS304SheafCharacters.CoproductDiagonal
+import Submission.Lib.HS304SheafCharacters.CoproductFiniteSupport
+import Submission.Lib.HS304SheafCharacters.CoproductProjectionFaithful
+import Submission.Lib.HS304SheafCharacters.CoproductProjections
+import Submission.Lib.HS304SheafCharacters.DerivedClassCoproducts
+import Submission.Lib.HS304SheafCharacters.DerivedExtensionClass
+import Submission.Lib.HS304SheafCharacters.DerivedLocalizationCoproducts
+import Submission.Lib.HS304SheafCharacters.DerivedSingleCoproducts
+import Submission.Lib.HS304SheafCharacters.GodementFlasque
+import Submission.Lib.HS304SheafCharacters.GodementInjectives
+import Submission.Lib.HS304SheafCharacters.HomotopyCoproducts
+import Submission.Lib.HS304SheafCharacters.LocalModelsCoproducts
+import Submission.Lib.HS304SheafCharacters.LocallyConstantActions
+import Submission.Lib.HS304SheafCharacters.LocallyConstantSheaf
+import Submission.Lib.HS304SheafCharacters.ModuleSheafColimits
+import Submission.Lib.HS304SheafCharacters.ModuleSheafExactSections
+import Submission.Lib.HS304SheafCharacters.OrbitCharacterSheaf
+import Submission.Lib.HS304SheafCharacters.OrbitFiniteSupport
+import Submission.Lib.HS304SheafCharacters.ProperCompactAcyclic
+import Submission.Lib.HS304SheafCharacters.ProperCompactDerived
+import Submission.Lib.HS304SheafCharacters.ProperCompactExtension
+import Submission.Lib.HS304SheafCharacters.ProperCoproducts
+import Submission.Lib.HS304SheafCharacters.ProperDerivedCoproducts
+import Submission.Lib.HS304SheafCharacters.QuasiIsoExtensionClass
+import Submission.Lib.HS304SheafCharacters.RealCharacterSheaf
+import Submission.Lib.HS304SheafCharacters.SheafCharacterProjectors
+import Submission.Lib.HS304SheafCharacters.SheafCharacters
+import Submission.Lib.HS304SheafCharacters.SheafProductSections
+import Submission.Lib.HS304SheafCharacters.SheafScalarRestriction
+import Submission.Lib.HS304SheafCharacters.SheafStalkEpi
+import Submission.Lib.HS304SheafCharacters.UniformDerivedModels
+import Submission.Lib.HS304SheafCharacters.ZeroDimensionalRefinement
+
+/-!
+# Character sheaves and proper derived coproducts
+
+Algebraic character decomposition, canonical complex and real coefficient
+sheaves, and character subset projectors. Finite support near compact sets
+provides compact section extension, flasque injective presentations, and
+proper direct-image acyclicity. The actual bounded below derived direct
+image of a closed map with compact fibers and Hausdorff source preserves every family with a
+common cohomological lower bound. Canonical single functors preserve the
+corresponding algebraic coproducts.
+-/

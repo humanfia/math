@@ -1,0 +1,8 @@
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.Rescaling
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.LocalInput
+import Submission.Obl.br3_critical_packet_forced_root_reduction.Cut.PairingRescale
+
+namespace Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
+export Submission.Obl.br3_critical_packet_forced_root_reduction.Cut
+  (packetTest packetTest_rescale)
+end Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut

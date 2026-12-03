@@ -1,0 +1,5 @@
+import Submission.Obl.hs304_local_verdier_theory_exists.Geometric.CompactDual.ProperEvaluation
+import Submission.Obl.hs304_local_verdier_theory_exists.Geometric.CompactDual.OpenEvaluation
+import Submission.Obl.hs304_local_verdier_theory_exists.Geometric.CompactDual.ProperCoherence
+import Submission.Obl.hs304_local_verdier_theory_exists.Geometric.CompactDual.OpenCoherence
+import Submission.Obl.hs304_local_verdier_theory_exists.Geometric.CompactDual.OpenProperBaseChange

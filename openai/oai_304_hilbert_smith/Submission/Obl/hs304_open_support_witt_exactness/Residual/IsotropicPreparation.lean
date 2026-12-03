@@ -1,0 +1,8 @@
+-- Reuse the original o185 symmetric-triangle development (x0669).
+import Submission.Obl.hs304_open_support_witt_exactness.SelfdualTriangles
+
+namespace Submission.Obl.hs304_open_support_witt_exactness.Residual
+export Submission.Obl.hs304_open_support_witt_exactness (cross_transpose_transpose transposeTriangleMorphism
+  transposeTriangleMorphism_hom₁ transposeTriangleMorphism_hom₂ transposeTriangleMorphism_hom₃
+  average_cross_symmetric symmetric_isotropic_triangle)
+end Submission.Obl.hs304_open_support_witt_exactness.Residual

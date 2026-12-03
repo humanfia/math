@@ -1,0 +1,12 @@
+{
+  "id": "oai_332_metric_markov_cotype_l1",
+  "module": "Challenge",
+  "holes": [
+    {
+      "name": "theorem_1_2",
+      "basename": "theorem_1_2",
+      "kind": "theorem",
+      "body": "/-- Theorem 1.2 (main theorem): the real space `\u2113\u2081` satisfies `N\u2082(\u2113\u2081) \u2264 12 \u221a21`.\nConcretely, `\u2113\u2081` has metric Markov cotype two with constant `C = 12 \u221a21`\n(so `C\u00b2 = 3024`), independently of `n`, of the chain, and of `t`. -/\ntheorem theorem_1_2 : HasMetricMarkovCotypeTwo L1 (12 * Real.sqrt 21) := by\n  sorry"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+-- Integrated from this LOT tree, o005/x0093, commit 0c248271,
+-- WeightedChart/PhysicalPrefixPruning.lean; existing attribution follows.
+import Submission.Obl.br3_ren_wang.WeightedChart.OriginalPrefixPruning
+import Submission.Obl.br3_ren_wang.WeightedChart.PhysicalParent
+
+namespace Submission.Obl.br3_ren_wang.WeightedChart
+
+open Finset
+open Submission.Lib.BR3Incidence (Plane)
+open Submission.Lib.BR3ChartChain
+open Submission.Obl.br3_rw_regularize (blockGrid)
+open Submission.Obl.br3_rw_multiscale_of_expansion (mesh)
+open Submission.Obl.br3_rw_uncapped_point_window_transfer_interior
+open MI
+open scoped Classical
+
+/-- One original subset satisfies every resolved native prefix cap with
+its EXPLICIT physical original parent. The actual full profile and original
+coarse-information poverty are retained, without any parent-map callback. -/
+theorem uniform_physical_chart_caps {γ s ε : ℝ}
+    (hγ : 0 < γ) (hs : 0 < s) (hs1 : s < 1)
+    (hbase : Supercritical.GlobalRate γ) (hend : EndpointFamily) (hε : 0 < ε) :
+    ∃ η ζ : ℝ, 0 < η ∧ 0 < ζ ∧
+      ∀ N : ℕ, 0 < N → ∃ Δ : ℝ, 0 < Δ ∧
+      ∀ ρ : ℝ, 0 < ρ → ρ < Δ → ρ < 1 →
+      ∀ n : ℕ, mesh N n ≤ ρ / 4 →
+      ∀ (s₀ d : ℝ) (P : Finset Plane) (m : ℕ) (T : Plane → Finset Plane),
+      0 ≤ s₀ → s₀ ≤ 1 → Supercritical.RegularSource ρ η s₀ d N n P m T →
+      ∀ (_ : Nonempty (IΩ P T)) (E : Finset (IΩ P T)) (I : ℝ),
+      ∀ (a₀ k J qL : ℕ) (σ : ℝ) (S : Finset ℕ),
+      qL ≤ n → ρ ≤ mesh N qL → 0 < σ → a₀ + k ≤ qL →
+      (∀ j ∈ S, σ ≤ mesh J j) →
+      (∀ x ∈ P, ∀ t ≤ k,
+        (((T x).image (blockGrid N 0)).card : ℝ) ≤
+          ρ ^ (-η) * (mesh N t) ^ s * ((T x).image (blockGrid N t)).card) →
+      (∀ ω ∈ E, originalObservationLogRatio (fun _ : IΩ P T => unif P m)
+        (tubeObservation N a₀ k P T) (cLab N qL P T) (cLab N a₀ P T) ω ≤ I) →
+      let g := tubeObservation N a₀ k P T
+      let z := fun j => chartPrefixObservation N a₀ k J j σ P T
+      let H := fun j => Real.log (((P.image (blockGrid N (chartParentLevel N a₀ k qL J j))).card : ℝ)) -
+        Real.log (((P.image (blockGrid N a₀)).card : ℝ)) +
+        originalWindowProfile N P (s / 2 - γ) (chartParentLevel N a₀ k qL J j) k - I - ε * Real.log (1 / ρ)
+      ∃ R ⊆ E,
+        (1 / 2 : ℝ) * E.card - S.card * ρ ^ ζ * P.card * m ≤ R.card ∧
+        (∀ b : IΩ P T, (R.filter (fun ω => g ω = b)).Nonempty →
+          (1 / 2 : ℝ) * (E.filter (fun ω => g ω = b)).card ≤
+            (R.filter (fun ω => g ω = b)).card) ∧
+        ∀ ω ∈ R, ∀ j ∈ S,
+          ((R.filter (fun v => z j v = z j ω ∧ g v = g ω)).card : ℝ) ≤
+            2 * Real.exp (-H j) * (R.filter (fun v => g v = g ω)).card := by
+  obtain ⟨η, ζ, hη, hζ, hfamily⟩ := uniform_simultaneous_chart_caps hγ hs hs1 hbase hend hε
+  refine ⟨η, ζ, hη, hζ, ?_⟩
+  intro N hN
+  obtain ⟨Δ, hΔ, hchoice⟩ := hfamily N hN
+  refine ⟨Δ, hΔ, ?_⟩
+  intro ρ hρ hρΔ hρ1 n hscale s₀ d P m T hs₀ hs₀1 src hΩ E I
+    a₀ k J qL σ S hqn hρq hσ hlength hresolve hprefix hpoverty
+  exact hchoice ρ hρ hρΔ hρ1 n hscale s₀ d P m T hs₀ hs₀1 src hΩ E I
+    a₀ k J qL σ S (chartParentLevel N a₀ k qL J) hqn hρq hσ
+    (by
+      intro j hj
+      obtain ⟨hlo, hhi, hfit⟩ := chartParentLevel_bounds N a₀ k qL J j hlength
+      exact ⟨hlo, hhi, hresolve j hj, hfit⟩)
+    hprefix hpoverty
+
+end Submission.Obl.br3_ren_wang.WeightedChart

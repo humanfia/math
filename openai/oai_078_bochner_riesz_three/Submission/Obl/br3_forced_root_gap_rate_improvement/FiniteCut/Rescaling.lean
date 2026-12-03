@@ -1,0 +1,12 @@
+-- Adapted from this LOT tree, obligation o150, session x0544, commit bae7eebb882e23c386e57fcf6615d29e5c91a9c4
+-- Source: Submission/Obl/br3_critical_packet_forced_root_reduction/FiniteCut/Rescaling.lean
+-- Earlier attributions retained. Existing owned modules are imported unchanged.
+
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.Systems
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.PhaseEnvelope
+import Submission.Obl.br3_forced_root_gap_rate_improvement.Cut.Rescaling
+
+namespace Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut
+export Submission.Obl.br3_forced_root_gap_rate_improvement.Cut
+  (localTime localVelocity localPosition localSpatialArgument localZeta localPhase local_spatial_argument contDiff_localZeta fderiv_localZeta localZeta_definite contDiff_localPhase hasGradientAt_localPhase localLinear local_coordinates_affine norm_localLinear_le localZeta_gevrey phaseHyp_localPhase)
+end Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut

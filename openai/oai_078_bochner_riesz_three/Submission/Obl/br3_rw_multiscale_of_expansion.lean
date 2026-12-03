@@ -1,0 +1,17 @@
+import Mathlib
+import ChallengeDeps
+import Submission.Obl.br3_rw_multiscale_of_expansion.ABCFailure.Contradiction
+set_option linter.unusedVariables false
+
+/-!
+# `Submission.br3_rw_multiscale_of_expansion`
+
+Prove the theorem at the end of this file and keep its statement exactly as
+it is. Put helper declarations in `namespace Submission.Obl.br3_rw_multiscale_of_expansion`, where others can
+reuse them, or make them `private`. Only this file and `Submission/Obl/br3_rw_multiscale_of_expansion/`
+belong to this obligation.
+-/
+
+theorem Submission.br3_rw_multiscale_of_expansion : (∀ a b g k : ℝ, 0 < b → b ≤ a → a < 1 → a - b < g → g ≤ 1 → 0 < k → ∃ e h D : ℝ, 0 < e ∧ 0 < h ∧ 0 < D ∧ ∀ δ : ℝ, 0 < δ → δ < D → ∀ A B C : Finset ℝ, A.Nonempty → C.Nonempty → (∀ S ∈ ({A, B, C} : Finset (Finset ℝ)), (∀ x ∈ S, x ∈ Set.Icc (0 : ℝ) 1) ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → δ ≤ |x - y|) → (A.card : ℝ) ≤ δ ^ (-a) → δ ^ (-b) ≤ (B.card : ℝ) → (∀ (S : Finset ℝ) (u : ℝ), (S = B ∧ u = k ∨ S = C ∧ u = g) → ∀ x r : ℝ, δ ≤ r → r ≤ 1 → ((S.filter (fun y => |y - x| ≤ r)).card : ℝ) ≤ δ ^ (-h) * r ^ u * S.card) → ∃ c ∈ C, ∀ G : Finset (ℝ × ℝ), G ⊆ A.product B → δ ^ e * A.card * B.card ≤ (G.card : ℝ) → δ ^ (-e) * A.card ≤ ((G.image (fun p => ⌊(p.1 + c * p.2) / δ⌋)).card : ℝ)) → (∀ t k : ℝ, 0 < t → t < 2 → 0 < k → k ≤ min 1 t → ∃ e h D : ℝ, 0 < e ∧ 0 < h ∧ 0 < D ∧ ∀ δ : ℝ, 0 < δ → δ < D → ∀ P : Finset (EuclideanSpace ℝ (Fin 2)), (∀ x ∈ P, x 0 ∈ Set.Icc (0 : ℝ) 1 ∧ x 1 ∈ Set.Icc (0 : ℝ) 1) → (∀ x ∈ P, ∀ y ∈ P, x ≠ y → δ ≤ dist x y) → δ ^ (-t) ≤ (P.card : ℝ) → (P.card : ℝ) ≤ δ ^ (-t-h) → (∀ (z : EuclideanSpace ℝ (Fin 2)) (r : ℝ), δ ≤ r → r ≤ 1 → ((P.filter (fun x => dist x z ≤ r)).card : ℝ) ≤ δ ^ (-h) * r ^ k * P.card) → ∀ S : Finset ℝ, S.Nonempty → (∀ x ∈ S, x ∈ Set.Icc (0 : ℝ) 1) → (∀ x ∈ S, ∀ y ∈ S, x ≠ y → δ ≤ |x-y|) → (∀ x r : ℝ, δ ≤ r → r ≤ 1 → ((S.filter (fun y => |y-x| ≤ r)).card : ℝ) ≤ δ ^ (-h) * r ^ k * S.card) → ∃ a ∈ S, ∀ Q : Finset (EuclideanSpace ℝ (Fin 2)), Q ⊆ P → δ ^ e * P.card ≤ (Q.card : ℝ) → δ ^ (-t/2-e) ≤ ((Q.image (fun x => ⌊(x 1-a*x 0)/δ⌋)).card : ℝ)) → ∀ s d α : ℝ, 0 < s → s < 1 → s < d → d ≤ 2 - s → 0 < α → α ≤ (d - s) / 2 → ∃ η : ℝ, 0 < η ∧ ∀ N : ℕ, 0 < N → ∃ ρ₀ c : ℝ, 0 < ρ₀ ∧ 0 < c ∧ ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ → ∀ n : ℕ, 1 / (2 : ℝ) ^ (N * n) ≤ ρ / 4 → ρ / 4 < 1 / (2 : ℝ) ^ (N * (n - 1)) → ∀ q : ℕ → EuclideanSpace ℝ (Fin 2) → Fin 2 → ℤ, (∀ (k : ℕ) (x : EuclideanSpace ℝ (Fin 2)) (i : Fin 2), q k x i = ⌊(2 : ℝ) ^ (N * k) * x i⌋) → ∀ P : Finset (EuclideanSpace ℝ (Fin 2)), P.Nonempty → (∀ x ∈ P, |x 0| ≤ 1 ∧ |x 1| ≤ 1) → (∀ x ∈ P, ∀ y ∈ P, x ≠ y → ρ ≤ dist x y) → (∀ (z : EuclideanSpace ℝ (Fin 2)) (r : ℝ), ρ ≤ r → r ≤ 1 → ((P.filter (fun x => dist x z ≤ r)).card : ℝ) ≤ ρ ^ (-η) * r ^ d * P.card) → ∀ (m : ℕ) (T : EuclideanSpace ℝ (Fin 2) → Finset (EuclideanSpace ℝ (Fin 2))), 0 < m → (∀ x ∈ P, (T x).card = m ∧ (∀ l ∈ T x, |l 0| ≤ 1 ∧ |l 1| ≤ 1) ∧ (∀ l ∈ T x, ∀ l' ∈ T x, l ≠ l' → ρ ≤ dist l l') ∧ (∀ (z : EuclideanSpace ℝ (Fin 2)) (r : ℝ), ρ ≤ r → r ≤ 1 → (((T x).filter (fun l => dist l z ≤ r)).card : ℝ) ≤ ρ ^ (-η) * r ^ s * (T x).card) ∧ (∀ l ∈ T x, |x 1 - l 0 * x 0 - l 1| ≤ ρ)) → (∀ k : ℕ, k ≤ n → ∀ x ∈ P, ∀ y ∈ P, (P.filter (fun z => q k z = q k x)).card = (P.filter (fun z => q k z = q k y)).card) → (∀ k : ℕ, k ≤ n → ∀ x ∈ P, ∀ y ∈ P, ∀ l ∈ T x, ∀ l' ∈ T y, ((T x).filter (fun z => q k z = q k l)).card = ((T y).filter (fun z => q k z = q k l')).card) → c * ρ ^ (-((d + s) / 2) + α) * m ≤ ((P.biUnion T).card : ℝ) := by
+  intro habc
+  exact (Submission.Obl.br3_rw_multiscale_of_expansion.ABCFailure.not_ABC habc).elim

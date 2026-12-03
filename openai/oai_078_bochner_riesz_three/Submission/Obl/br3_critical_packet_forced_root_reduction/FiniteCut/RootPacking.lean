@@ -1,0 +1,7 @@
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.Systems
+import Submission.Obl.br3_critical_packet_forced_root_reduction.RootPacking
+
+namespace Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
+export Submission.Obl.br3_critical_packet_forced_root_reduction
+  (colored_phase_space_count norm_sub_le_two_mul_of_inRect near_isotropic_root_count)
+end Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
