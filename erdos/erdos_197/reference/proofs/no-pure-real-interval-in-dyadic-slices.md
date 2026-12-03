@@ -1,0 +1,41 @@
+# Pure real intervals in dyadic slices are impossible
+
+**PROVED**
+
+In any rank model from a putative two-set solution, neither colour can have weight one on a product of a positive real interval and a fixed dyadic residue coset.
+
+## The common-rank obstruction on a fixed slice
+
+The common-rank obstruction of `common-binary-ranks-obstruction.md` applies when both common rank functions are specified on a fixed dyadic slice, using its own binary residue tree. Here are the details of the restriction. Write the slice as $n=r+Lm$ with $L$ a power of two and restrict both actual enumerations to it. These are AP-free enumerations of their respective colours in the $m$ coordinate. Both colours are infinite in the slice by the one-colour obstruction on an arithmetic tail. Real scaling at $N_j/L$ gives the old real coordinate up to a vanishing translation. All weak marginal limits of real coordinate, rank, colour and residues restricted to the slice are the corresponding restrictions of the old laws, multiplied by $L$. This uses the exact residue test and the affine change of index.
+
+One can use the old ranks for the comparisons in `common-binary-ranks-obstruction.md`. Their conditional label laws on the slice have atomless integrated rank law, and the finite-depth binary comparisons give separating thresholds for supported entries in different relative residues. The independent anchor comparison holds restricted to any two such residues. In a coset over $G/H$, every finer residue has positive conditional Haar mass. Each affine reflection between relative residues uses an anchor in the same slice, and its affine transport is the old transport restricted to the source and target residues. The anchor identities and their shifts in the common-rank proof therefore hold in the $m$ coordinate. The exceptional counts there are $o(N_j/L)$ since $L$ is fixed. The final density contradiction on a fixed finer affine slice is the same. Equivalently, the ranks can be recomputed by the cumulative limiting weight of the restricted rank measure in each colour as in `shared-ranks-under-secondary-scaling.md`. Its distribution function is continuous and preserves strict comparisons off a null set of supported ranks. The proof only uses ordered residue comparisons where the indicated colour has positive weight.
+
+## Near-maximal intervals and the two reflections
+
+Suppose a pure interval exists. Use `near-maximal-components-in-dyadic-slices.md` to obtain near-maximal pure intervals $I_j=(a_j,b_j)$ of ratio tending to $R>1$ and residue cosets $U_j$. After extraction the colour is fixed, say $C$. Its common binary rank applies to all its support over $(u_j,v_j)\times U_j$, with $u_j/a_j\to0$ and $\liminf v_j/a_j\ge2R$. Every further refinement of $U_j$ retains this property. The intervals $I_j/2$ are pure in the opposite colour $D$.
+
+In this proof consider families of pure intervals of ratio tending to $R$, with left endpoints scaled by $a_j$ tending to some strictly positive finite limit, and over further refinements of $U_j$. In the shared component of colour $C$, the half or double of any pure interval of colour $C$ is pure in $D$ provided the image is also inside that component. This uses the independent anchor and binary-rank argument in `near-maximal-components-in-dyadic-slices.md`, applied to the common colour-$C$ rank on the component.
+
+For a family of pure intervals of colour $D$ with left endpoints $d_j$ and right endpoints $e_j$, refine each coset to make its component's left endpoint $u'_j$ lie within $o(d_j)$ of the infimum over refinements. Extract a limit $\tau$ for $u'_j/d_j$. The first reflection rule gives $0\le\tau\le2-R$. If $\tau=0$, then the right endpoint of the same component satisfies $v'_j\ge2e_j-Ru'_j$ for all sufficiently large $j$. This is the one-boundary ratio argument of `near-maximal-components-in-dyadic-slices.md`, which applies to any near-maximal family whose normalized left endpoint tends to zero. The two components then overlap in a real annulus of ratio greater than eight over the common residue coset. For each sufficiently large fixed $j$ this is impossible by the common-rank obstruction on that slice.
+
+Thus every extracted $\tau$ in the following argument is positive. On each stabilized slice and under any further refinement the normalized left endpoint tends to $\tau$. The two-boundary ratio estimates in `near-maximal-components-in-dyadic-slices.md` apply with a positive lower bound on this endpoint divided by $d_j$. The normalized right endpoint tends to $R(2-\tau)$ after division by $d_j$. The boundary reflections give near-maximal pure intervals of colour $C$ whose left endpoints divided by $d_j$ tend to $\tau$ and $2-\tau$, respectively. Their right endpoints divided by $d_j$ tend to $R\tau$ and $R(2-\tau)$. Both can be obtained on the same further residue slice. First take a compact interior approximation to one reflected interval and refine as required. The stabilization keeps both boundaries within $o(d_j)$, so reflect again on the refined slice to get an interior approximation to the other with an error of $o(d_j)$.
+
+Whenever the original $D$ interval has $d_j/a_j$ tending to a limit at most $1/2$, both of its reflected $C$ intervals and each of their halves are within $(u_j,v_j)$ for large $j$. The double of its left reflected $C$ interval is also within $(u_j,v_j)$. These inclusions follow from the positive normalized left endpoints, the upper bound $v'_j/d_j\le 2R+o(1)$ and the upper bound $R\tau+o(1)$ for the normalized right endpoint of the left reflected interval. The resulting halves and the double are therefore pure in $D$ on the refined slice.
+
+## A decreasing normalized boundary
+
+Set $\delta=R-1>0$ and choose $0<\varepsilon<\min(\delta,\delta^2)/4$. If $R=2$ then $\tau\le2-R=0$ already gives a contradiction. Assume $R<2$. Start with the pure $D$ family $I_j/2$. A downward step uses the half of the left reflected $C$ interval. This gives a near-maximal $D$ family whose left endpoint divided by the previous one tends to $\tau/2$, a positive number at most $1/2$. If some chosen component has normalized boundary limit zero the proof is complete. Otherwise take any fixed number of downward steps. At every step the limiting size relative to $a_j$ remains positive. This lets us start the next construction at a normalized size as small as desired.
+
+An upward step takes the double of the left reflected $C$ interval of a $D$ family. Let $\tau$ and $\tau^+$ be the stabilized normalized left-boundary limits of the original and the new $D$ families. The new start divided by the old start tends to $2\tau$. Take the right reflected $C$ interval of the new family, and halve it. This is a third near-maximal $D$ family with starting point divided by the original start tending to
+\[
+\lambda=\tau(2-\tau^+).
+\]
+These constructions use only further refinements, so the original $D$ component keeps its normalized endpoints $\tau,R(2-\tau)$.
+
+If $\tau^+\ge\tau-\varepsilon$, then $\tau<\lambda<2-\tau$. The first strict inequality follows from $\tau^+\le2-R<1$. For the second, the difference is at least $(1-\tau)(2-\tau)-\tau\varepsilon>0$. Thus the third family lies entirely in the original component, with a strict margin in the limiting normalized coordinates. The shared-component estimate of `near-maximal-components-in-dyadic-slices.md` forces its starting point divided by the original start to tend to one. This gives $\lambda=1$, whence
+\[
+\tau-\tau^+=\frac{(1-\tau)^2}{\tau}\ge\delta^2.
+\]
+The assumption $\tau^+\ge\tau-\varepsilon$ was impossible. Hence each upward step lowers the boundary limit by more than $\varepsilon$.
+
+Take an integer $M>1/\varepsilon$ and begin the upward steps after $M+2$ downward steps. The normalized starts remain at most $1/2$ throughout the next $M$ upward steps, since an upward step multiplies the normalized size by at most two. Thus all needed real intervals are in the range where the common colour-$C$ rank applies. The construction is finite, so all extractions and refinements can be performed in sequence. If every boundary limit stays positive, the $M$ decreases contradict $0<\tau\le2-R<1$. A zero boundary limit gives the common-rank contradiction already established. This proves the assertion. $\square$

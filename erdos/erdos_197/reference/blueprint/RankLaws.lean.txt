@@ -1,0 +1,89 @@
+module
+
+public import Blueprint.Enumeration
+public import Blueprint.PhaseLimits
+public import Blueprint.RealSections
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Measure.WithDensity
+
+public section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace Erdos197
+
+abbrev RankedPhase (Phase : Type*) := (ℝ × Phase) × Bool × ℝ
+
+@[expose]
+noncomputable def exponentialRealMeasure : Measure ℝ :=
+  (volume.restrict (Ioi (0 : ℝ))).withDensity (fun point ↦ ENNReal.ofReal (Real.exp (-point)))
+
+@[expose]
+def IsEnumerationPartition (enumeration : Bool → ℕ → ℕ) : Prop :=
+  (∀ colour, Function.Injective (enumeration colour)) ∧
+    Disjoint (range (enumeration false)) (range (enumeration true)) ∧
+    range (enumeration false) ∪ range (enumeration true) = Ioi 0
+
+@[expose]
+def HasRankedEnumerationLimit {Phase : Type*} [TopologicalSpace Phase] [MeasurableSpace Phase]
+    (enumeration : Bool → ℕ → ℕ) (scale : ℕ → ℝ) (phase : ℕ → ℕ → Phase)
+    (law : ProbabilityMeasure (RankedPhase Phase)) : Prop :=
+  ∀ test : BoundedContinuousFunction (RankedPhase Phase) ℝ,
+    Tendsto (fun index ↦ (∑' entry : Bool × ℕ,
+      let value := enumeration entry.1 entry.2
+      let point := (value : ℝ) / scale index
+      Real.exp (-point) * test ((point, phase index value), entry.1,
+        enumerationRank (enumeration entry.1) (scale index) entry.2)) / scale index) atTop
+      (𝓝 (∫ entry, test entry ∂(law : Measure (RankedPhase Phase))))
+
+@[expose]
+def rankedPhaseProjection {Phase Phase' : Type*} (projection : Phase → Phase')
+    (entry : RankedPhase Phase) : RankedPhase Phase' :=
+  ((entry.1.1, projection entry.1.2), entry.2)
+
+@[expose]
+noncomputable def rankedColourMarginal {Phase : Type*} [MeasurableSpace Phase]
+    (law : Measure (RankedPhase Phase)) (colour : Bool) : Measure ℝ :=
+  Measure.map (fun entry ↦ entry.2.2) (law.restrict {entry | entry.2.1 = colour})
+
+@[expose]
+noncomputable def rankWeight {Phase : Type*} (factor : ℝ) (entry : RankedPhase Phase) : ℝ≥0∞ :=
+  ENNReal.ofReal (Real.exp (entry.1.1 - entry.1.1 / factor) / factor)
+
+@[expose]
+noncomputable def dilateRankedLaw {Phase : Type*} [MeasurableSpace Phase]
+    (factor : ℝ) (law : Measure (RankedPhase Phase)) : Measure (RankedPhase Phase) :=
+  let reweighted := law.withDensity (rankWeight factor)
+  Measure.map (fun entry ↦ ((entry.1.1 / factor, entry.1.2), entry.2.1,
+    (rankedColourMarginal reweighted entry.2.1 (Iio entry.2.2)).toReal)) reweighted
+
+theorem exists_ranked_enumeration_limit (enumeration : Bool → ℕ → ℕ)
+    (hpartition : IsEnumerationPartition enumeration) :
+    ∃ (scale : ℕ → ℝ) (frequency : ℕ → PhaseProduct)
+      (group : AddSubgroup PhaseProduct) (haar : Measure PhaseProduct)
+      (law : ProbabilityMeasure (RankedPhase PhaseProduct)),
+      Tendsto scale atTop atTop ∧ (∀ index, 0 < scale index) ∧
+      IsClosed (group : Set PhaseProduct) ∧ haar univ = 1 ∧
+      (∀ᵐ phase ∂haar, phase ∈ group) ∧
+      (∀ phase ∈ group, Measure.map (fun value ↦ phase + value) haar = haar) ∧
+      HasRankedEnumerationLimit enumeration scale (fun index value ↦ value • frequency index) law ∧
+      Measure.map Prod.fst (law : Measure (RankedPhase PhaseProduct)) =
+        exponentialRealMeasure.prod haar ∧
+      (∀ colour, ∃ mass ∈ Icc (0 : ℝ) 1,
+        rankedColourMarginal (law : Measure (RankedPhase PhaseProduct)) colour =
+          volume.restrict (Icc 0 mass)) := by
+  sorry
+
+theorem HasRankedEnumerationLimit.project {enumeration : Bool → ℕ → ℕ} {scale : ℕ → ℝ}
+    {phase : ℕ → ℕ → PhaseProduct} {law : ProbabilityMeasure (RankedPhase PhaseProduct)}
+    (hlimit : HasRankedEnumerationLimit enumeration scale phase law) (coordinate : ℕ → ℕ)
+    {projected : ProbabilityMeasure (RankedPhase PhaseProduct)}
+    (hprojected : (projected : Measure (RankedPhase PhaseProduct)) =
+      Measure.map (rankedPhaseProjection (projectPhase coordinate))
+        (law : Measure (RankedPhase PhaseProduct))) :
+    HasRankedEnumerationLimit enumeration scale
+      (fun index value ↦ projectPhase coordinate (phase index value)) projected := by
+  sorry
+
+end Erdos197

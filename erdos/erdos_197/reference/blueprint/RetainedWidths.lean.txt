@@ -1,0 +1,150 @@
+module
+
+public import Blueprint.AffineTransport
+public import Blueprint.InvariantMeans
+public import Blueprint.LayerRanks
+
+public section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace Erdos197.EnumerationPhaseModel
+
+abbrev RetainedLaw := ProbabilityMeasure (RankedPhase PhaseProduct)
+
+@[expose]
+noncomputable def logarithmicDyadicMeasure : Measure ℝ :=
+  (volume.restrict (Ioo (1 : ℝ) 2)).withDensity
+    (fun point ↦ ENNReal.ofReal ((point * Real.log 2)⁻¹))
+
+@[expose]
+noncomputable def widthLaw {State : Type*} [MeasurableSpace State]
+    (invariant : Measure State) (ordinaryHaar : Measure PhaseProduct)
+    (residues : Set PhaseProduct) : Measure (State × ℝ × PhaseProduct) :=
+  invariant.prod (logarithmicDyadicMeasure.prod
+    ((ordinaryHaar residues)⁻¹ • ordinaryHaar.restrict residues))
+
+@[expose]
+def IsRetainedDilation (model : EnumerationPhaseModel) (states : Set RetainedLaw)
+    (dilate : states → states) : Prop :=
+  IsCompact states ∧ Continuous dilate ∧
+  (∀ state : states, IsDilationAccumulation model.law state.1 ∧
+    (((dilate state).1 : RetainedLaw) : Measure (RankedPhase PhaseProduct)) =
+      dilateRankedLaw 2 ((state.1 : RetainedLaw) : Measure (RankedPhase PhaseProduct))) ∧
+  ∀ state : states, ∃ powers : ℕ → ℕ, StrictMono powers ∧
+    Tendsto (fun index ↦ (dilate^[powers index]) state) atTop (𝓝 state)
+
+theorem exists_ergodic_retainedDilation {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration) :
+    ∃ (states : Set RetainedLaw) (dilate : states → states)
+      (invariant : ProbabilityMeasure states),
+      model.IsRetainedDilation states dilate ∧ Ergodic dilate (invariant : Measure states) := by
+  sorry
+
+@[expose]
+noncomputable def ordinaryRankedLaw (model : EnumerationPhaseModel) (law : RetainedLaw) :
+    Measure (RankedPhase PhaseProduct) :=
+  Measure.map (rankedPhaseProjection (projectPhase model.ordinaryCoordinate))
+    (law : Measure (RankedPhase PhaseProduct))
+
+instance (model : EnumerationPhaseModel) (law : RetainedLaw) :
+    IsFiniteMeasure (model.ordinaryRankedLaw law) :=
+  (law : Measure (RankedPhase PhaseProduct)).isFiniteMeasure_map _
+
+@[expose]
+noncomputable def residuePhaseLaw (model : EnumerationPhaseModel) :
+    Measure (PhaseProduct × PhaseProduct) :=
+  Measure.map (fun phase ↦ (projectPhase model.ordinaryCoordinate phase, phase)) model.haar
+
+instance (model : EnumerationPhaseModel) [IsFiniteMeasure model.haar] :
+    IsFiniteMeasure model.residuePhaseLaw := model.haar.isFiniteMeasure_map _
+
+@[expose]
+noncomputable def retainedPhaseWeight (model : EnumerationPhaseModel) (law : RetainedLaw)
+    (colour : Bool) (point : ℝ × PhaseProduct) : ℝ :=
+  ((Measure.map Prod.fst ((law : Measure (RankedPhase PhaseProduct)).restrict
+      {entry | entry.2.1 = colour})).rnDeriv (exponentialRealMeasure.prod model.haar) point).toReal
+
+theorem exists_one_common_rank_residues {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model)
+    {states : Set RetainedLaw} {dilate : states → states} {invariant : ProbabilityMeasure states}
+    (hdilate : model.IsRetainedDilation states dilate)
+    (hinvariant : Ergodic dilate (invariant : Measure states)) :
+    ∃ (colour : Bool) (residues : Set PhaseProduct), MeasurableSet residues ∧
+      0 < model.ordinaryHaar residues ∧ ∀ᵐ state ∂(invariant : Measure states),
+        ∀ᵐ residue ∂model.ordinaryHaar.restrict residues,
+          let law := model.ordinaryRankedLaw state.1
+          residue ∈ commonRankPhases law model.ordinaryHaar colour (Ioi 0) ∧
+            residue ∉ commonRankPhases law model.ordinaryHaar (!colour) (Ioi 0) := by
+  sorry
+
+theorem exists_retainedHalfArc_complement {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration) [IsFiniteMeasure model.haar]
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model)
+    {states : Set RetainedLaw} {dilate : states → states} {invariant : ProbabilityMeasure states}
+    (hdilate : model.IsRetainedDilation states dilate)
+    (hinvariant : Ergodic dilate (invariant : Measure states))
+    (colour : Bool) {residues : Set PhaseProduct} (hresidues : MeasurableSet residues)
+    (hpositive : 0 < model.ordinaryHaar residues)
+    (hcommon : ∀ᵐ state ∂(invariant : Measure states),
+      ∀ᵐ residue ∂model.ordinaryHaar.restrict residues,
+        let law := model.ordinaryRankedLaw state.1
+        residue ∈ commonRankPhases law model.ordinaryHaar colour (Ioi 0) ∧
+          residue ∉ commonRankPhases law model.ordinaryHaar (!colour) (Ioi 0)) :
+    ∃ (flow : ℝ →+ PhaseProduct) (weight : states × ℝ × PhaseProduct → ℝ),
+      Continuous flow ∧
+      closure (range flow) = Subtype.val '' connectedComponent (0 : model.group) ∧
+      Measurable weight ∧
+      (∀ᵐ state ∂(invariant : Measure states),
+        ∀ᵐ point ∂exponentialRealMeasure.prod model.haar,
+          weight (state, point.1, point.2) = model.retainedPhaseWeight state.1 (!colour) point) ∧
+      ∀ᵐ sample ∂widthLaw (invariant : Measure states) model.ordinaryHaar residues,
+        let fibre := model.residuePhaseLaw.condKernel sample.2.2
+        ∃ (character : ℕ →₀ ℤ) (cut rate : ℝ) (offset : PhaseProduct),
+          0 < rate ∧ (∀ time : ℝ,
+            phaseCharacter character (flow time) = ((rate * time : ℝ) : AddCircle (1 : ℝ))) ∧
+          (∀ᵐ phase ∂fibre, weight (sample.1, sample.2.1, phase) =
+            (halfArc cut).indicator (fun _ ↦ (1 : ℝ)) (phaseCharacter character phase)) ∧
+          offset ∈ model.shiftOrbitClosure ∧
+          projectPhase model.ordinaryCoordinate offset = -sample.2.2 ∧
+          ∀ᵐ phase ∂fibre,
+            weight (sample.1, sample.2.1, phase) +
+              weight (dilate sample.1, sample.2.1, 2 • phase + offset) = 1 := by
+  sorry
+
+theorem exists_measurable_positive_width_doubles {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model)
+    {states : Set RetainedLaw} {dilate : states → states} {invariant : ProbabilityMeasure states}
+    (hdilate : model.IsRetainedDilation states dilate)
+    (hinvariant : Ergodic dilate (invariant : Measure states)) :
+    ∃ (residues : Set PhaseProduct) (width : states × ℝ × PhaseProduct → ℝ),
+      MeasurableSet residues ∧ 0 < model.ordinaryHaar residues ∧ Measurable width ∧
+      let law := widthLaw (invariant : Measure states) model.ordinaryHaar residues
+      let step := fun (sample : states × ℝ × PhaseProduct) ↦ (dilate sample.1, sample.2)
+      IsProbabilityMeasure law ∧ MeasurePreserving step law law ∧
+        ∀ᵐ sample ∂law, 0 < width sample ∧ width (step sample) = 2 * width sample := by
+  sorry
+
+theorem not_isFull_of_stability_maximal {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    (model : EnumerationPhaseModel)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model) : ¬ model.IsFull enumeration := by
+  sorry
+
+end Erdos197.EnumerationPhaseModel

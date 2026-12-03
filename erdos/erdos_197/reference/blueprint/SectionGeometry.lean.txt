@@ -1,0 +1,121 @@
+module
+
+public import Blueprint.RealSections
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Probability.Kernel.Defs
+
+public section
+
+open MeasureTheory Set
+open scoped ENNReal
+
+namespace Erdos197
+
+@[expose]
+def halfArc (cut : ℝ) : Set (AddCircle (1 : ℝ)) :=
+  ((↑) : ℝ → AddCircle (1 : ℝ)) '' Ioo cut (cut + 1 / 2)
+
+@[expose]
+def IsExtremalOrConstant (first middle last : ℝ) : Prop :=
+  (first = middle ∧ middle = last) ∨ (middle < first ∧ middle < last) ∨
+    (first < middle ∧ last < middle)
+
+theorem measure_le_half_of_ae_rank_reflection_on_flow {Phase : Type*}
+    [AddCommGroup Phase] [TopologicalSpace Phase] [IsTopologicalAddGroup Phase]
+    [CompactSpace Phase] [T2Space Phase] [SecondCountableTopology Phase]
+    [MeasurableSpace Phase] [BorelSpace Phase]
+    (haar : Measure Phase) [haar.IsAddHaarMeasure] [IsProbabilityMeasure haar]
+    (flow : ℝ →+ Phase) (hflow : Continuous flow) (hdense : DenseRange flow)
+    {support : Set Phase} (hsupport : MeasurableSet support) {rank : Phase → ℝ}
+    (hrank : Measurable rank)
+    (hnoncommon : ¬ ∃ value : ℝ, ∀ᵐ phase ∂haar.restrict support, rank phase = value)
+    (hreflection : ∀ᵐ seed ∂haar, ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+      let first := seed + flow pair.1
+      let middle := seed + flow pair.2
+      let last := seed + flow (2 * pair.2 - pair.1)
+      first ∈ support → middle ∈ support → last ∈ support →
+        IsExtremalOrConstant (rank first) (rank middle) (rank last)) :
+    haar support ≤ 1 / 2 ∧ (haar support = 1 / 2 →
+      ∃ (character : Phase →+ AddCircle (1 : ℝ)) (cut frequency : ℝ), Continuous character ∧
+        Function.Surjective character ∧ frequency ≠ 0 ∧
+        (∀ time : ℝ, character (flow time) = ((frequency * time : ℝ) : AddCircle (1 : ℝ))) ∧
+        (∀ᵐ phase ∂haar, phase ∈ support ↔ character phase ∈ halfArc cut) ∧
+        (∀ᵐ seed ∂haar, ∀ lower upper : ℝ, lower < upper →
+          (∀ time ∈ Ioo lower upper, character (seed + flow time) ∈ halfArc cut) →
+            ∃ value : ℝ, ∀ᵐ time ∂volume.restrict (Ioo lower upper),
+              rank (seed + flow time) = value)) := by
+  sorry
+
+abbrev RankSection := Bool → ProbabilityTheory.Kernel ℝ ℝ
+
+namespace RankSection
+
+@[expose]
+noncomputable def weight (profile : RankSection) (colour : Bool) (point : ℝ) : ℝ :=
+  (profile colour point univ).toReal
+
+@[expose]
+def HasComplementaryWeights (profile : RankSection) : Prop :=
+  ∀ᵐ point ∂volume.restrict (Ioi (0 : ℝ)),
+    profile false point univ + profile true point univ = 1
+
+@[expose]
+def HasReflectionInequality (profile : RankSection) : Prop :=
+  ∀ (colour : Bool) (value : ℝ), ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+    0 < pair.1 → 0 < pair.2 → 0 < 2 * pair.1 - pair.2 →
+      profile colour pair.1 {value}ᶜ = 0 → profile colour pair.2 {value}ᶜ = 0 →
+      profile colour (2 * pair.1 - pair.2) {value}ᶜ ≠ 0 →
+      profile colour pair.1 univ + profile colour pair.2 univ ≤ 1
+
+@[expose]
+def IsPureOn (profile : RankSection) (colour : Bool) (band : Set ℝ) : Prop :=
+  ∀ᵐ point ∂volume.restrict band, profile colour point univ = 1
+
+@[expose]
+def IsConstantRankOn (profile : RankSection) (colour : Bool) (band : Set ℝ) : Prop :=
+  ∃ value : ℝ, ∀ᵐ point ∂volume.restrict band, profile colour point {value}ᶜ = 0
+
+theorem exists_constantRankOn_Ioo_zero_of_weight_add_ge_one
+    {left right : RankSection} (hleft : left.HasComplementaryWeights)
+    (hright : right.HasComplementaryWeights) (hreflectionLeft : left.HasReflectionInequality)
+    (hreflectionRight : right.HasReflectionInequality)
+    (hpureRank : ∀ profile ∈ ({left, right} : Set RankSection), ∀ colour lower upper,
+      0 < lower → lower < upper → profile.IsPureOn colour (Ioo lower upper) →
+        profile.IsConstantRankOn colour (Ioo lower upper))
+    (colourLeft colourRight : Bool)
+    (hsum : ∀ᵐ point ∂volume.restrict (Ioi (0 : ℝ)),
+      1 ≤ left.weight colourLeft point + right.weight colourRight point)
+    (hpure : ∃ profile ∈ ({left, right} : Set RankSection), ∃ colour lower upper,
+      0 < lower ∧ lower < upper ∧ profile.IsPureOn colour (Ioo lower upper)) :
+    ∃ upper : ℝ, 0 < upper ∧ (left.IsConstantRankOn colourLeft (Ioo 0 upper) ∨
+      right.IsConstantRankOn colourRight (Ioo 0 upper)) := by
+  sorry
+
+@[expose]
+def commonRankOpen (profile : RankSection) (colour : Bool) : Set ℝ :=
+  {point | ∃ lower upper, 0 < lower ∧ point ∈ Ioo lower upper ∧
+    profile.IsConstantRankOn colour (Ioo lower upper)}
+
+@[expose]
+def HasStrictReflectionInequality (profile : RankSection) : Prop :=
+  ∀ (colour : Bool) (value : ℝ), ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+    0 < pair.1 → 0 < pair.2 → 0 < 2 * pair.1 - pair.2 →
+      profile colour pair.1 {value}ᶜ = 0 → profile colour pair.2 {value}ᶜ = 0 →
+      profile colour (2 * pair.1 - pair.2) {value}ᶜ ≠ 0 →
+      profile colour pair.1 univ ∈ Ioo 0 1 → profile colour pair.2 univ ∈ Ioo 0 1 →
+      profile colour pair.1 univ + profile colour pair.2 univ < 1
+
+theorem integral_weight_sub_half_div_neg_of_maximal_constantRankOn
+    {profile : RankSection} (hweights : profile.HasComplementaryWeights)
+    (hreflection : profile.HasReflectionInequality)
+    (hstrict : profile.HasStrictReflectionInequality) (colour : Bool)
+    {lower upper : ℝ} (hlower : 0 < lower) (hinterval : lower < upper)
+    (hconstant : profile.IsConstantRankOn colour (Ioo lower upper))
+    (hmaximal : ∀ left right, 0 < left → left ≤ lower → upper ≤ right →
+      profile.IsConstantRankOn colour (Ioo left right) → left = lower ∧ right = upper) :
+    (∫ point in Ioo lower upper, (profile.weight colour point - 1 / 2) / point) < 0 := by
+  sorry
+
+end RankSection
+
+end Erdos197

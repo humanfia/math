@@ -1,0 +1,109 @@
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Data.Finsupp.Basic
+
+public section
+
+open Filter MeasureTheory Set
+open scoped Topology
+
+namespace Erdos197
+
+abbrev PhaseProduct := ℕ → AddCircle (1 : ℝ)
+
+@[expose]
+def phaseCharacter (character : ℕ →₀ ℤ) (phase : PhaseProduct) : AddCircle (1 : ℝ) :=
+  character.sum (fun coordinate coefficient ↦ coefficient • phase coordinate)
+
+@[expose]
+def projectPhase (coordinate : ℕ → ℕ) (phase : PhaseProduct) : PhaseProduct :=
+  fun index ↦ phase (coordinate index)
+
+@[expose]
+def HasPhaseRateDichotomy (scale : ℕ → ℝ) (frequency : ℕ → PhaseProduct) : Prop :=
+  ∀ character : ℕ →₀ ℤ,
+    let rate := fun index ↦ scale index * ‖phaseCharacter character (frequency index)‖
+    Tendsto rate atTop (𝓝 0) ∨ Tendsto rate atTop atTop
+
+@[expose]
+noncomputable def phaseSample (scale : ℝ) (frequency : PhaseProduct) (entry : ℤ) :
+    ℝ × PhaseProduct :=
+  ((entry : ℝ) / scale, entry • frequency)
+
+@[expose]
+def progressionReflection {α : Type*} [AddGroup α] (first middle : α) : α :=
+  middle + middle - first
+
+@[expose]
+noncomputable def enumerationRank (enumeration : ℕ → ℕ) (scale : ℝ) (position : ℕ) : ℝ :=
+  (∑ earlier ∈ Finset.range position, Real.exp (-(enumeration earlier : ℝ) / scale)) / scale
+
+@[expose]
+noncomputable def progressionCount (scale : ℝ) (first middle last : ℤ → ℝ) : ℝ :=
+  (∑' pair : ℤ × ℤ,
+    first pair.1 * middle pair.2 * last (progressionReflection pair.1 pair.2)) / scale ^ 2
+
+theorem progressionCount_sub_truncated_le {scale upper cutoff : ℝ}
+    (hscale : 0 < scale) (hcutoff : 0 < cutoff) (hupper : cutoff < upper)
+    (first middle last : ℤ → ℝ)
+    (hweight : ∀ weight ∈ ({first, middle, last} : Set (ℤ → ℝ)),
+      ∀ entry, weight entry ∈ Icc 0 1)
+    (hband : ∀ weight ∈ ({first, middle, last} : Set (ℤ → ℝ)),
+      ∀ entry, weight entry ≠ 0 → (entry : ℝ) / scale ∈ Ioc 0 upper) :
+    let truncate := fun (weight : ℤ → ℝ) (entry : ℤ) ↦
+      if cutoff ≤ (entry : ℝ) / scale then weight entry else 0
+    progressionCount scale first middle last -
+      progressionCount scale (truncate first) (truncate middle) (truncate last) ≤
+      3 * (cutoff + scale⁻¹) * (upper + scale⁻¹) := by
+  sorry
+
+theorem exists_subsequence_three_term_correlation_limit {Label : Type*} [Countable Label]
+    (scale : ℕ → ℝ) (hscale : ∀ index, 0 < scale index)
+    (hdiverge : Tendsto scale atTop atTop) (prescribed : ℕ → PhaseProduct)
+    (hprescribed : HasPhaseRateDichotomy scale prescribed) (label : ℕ → Label → ℤ → ℝ)
+    (hweight : ∀ index tag entry, label index tag entry ∈ Icc 0 1)
+    (hband : ∀ tag, ∃ upper : ℝ, 0 < upper ∧
+      ∀ index entry, label index tag entry ≠ 0 → (entry : ℝ) / scale index ∈ Ioc 0 upper) :
+    ∃ (subsequence : ℕ → ℕ) (frequency : ℕ → PhaseProduct)
+      (group : AddSubgroup PhaseProduct) (shift : PhaseProduct) (haar : Measure PhaseProduct)
+      (density : Label → ℝ × PhaseProduct → ℝ) (coordinate : ℕ → ℕ),
+      StrictMono subsequence ∧ IsClosed (group : Set PhaseProduct) ∧ shift ∈ group ∧
+      haar univ = 1 ∧ (∀ᵐ phase ∂haar, phase ∈ group) ∧
+      (∀ phase ∈ group, Measure.map (fun value ↦ phase + value) haar = haar) ∧
+      (∀ entry : ℤ, Tendsto (fun index ↦ entry • frequency index) atTop (𝓝 (entry • shift))) ∧
+      (∀ index, projectPhase coordinate (frequency index) = prescribed (subsequence index)) ∧
+      (∀ modulus : ℕ, 0 < modulus → ∃ ordinary : ℕ, ∀ index,
+        frequency index ordinary = ((1 / (modulus : ℝ) : ℝ) : AddCircle (1 : ℝ))) ∧
+      (∀ character : ℕ →₀ ℤ,
+        let rate := fun index ↦
+          scale (subsequence index) * ‖phaseCharacter character (frequency index)‖
+        ((∀ phase ∈ group, phaseCharacter character phase = 0) → Tendsto rate atTop (𝓝 0)) ∧
+        ((∃ phase ∈ group, phaseCharacter character phase ≠ 0) → Tendsto rate atTop atTop)) ∧
+      (∀ (character : ℕ →₀ ℤ) (order : ℕ), 0 < order → ∃ root : ℕ →₀ ℤ,
+        ∀ phase ∈ group, order • phaseCharacter root phase = phaseCharacter character phase) ∧
+      (∀ tag, Measurable (density tag) ∧ ∀ point, density tag point ∈ Icc 0 1) ∧
+      (∀ (test : ℝ × PhaseProduct → ℝ), Continuous test → HasCompactSupport test →
+        Tendsto (fun index ↦ (∑' entry : ℤ,
+          if 0 < entry then test (phaseSample (scale (subsequence index)) (frequency index) entry)
+          else 0) / scale (subsequence index)) atTop
+          (𝓝 (∫ point, test point ∂(volume.restrict (Ioi (0 : ℝ))).prod haar))) ∧
+      (∀ tag (test : ℝ × PhaseProduct → ℝ), Continuous test → HasCompactSupport test →
+        Tendsto (fun index ↦ (∑' entry : ℤ, label (subsequence index) tag entry *
+          test (phaseSample (scale (subsequence index)) (frequency index) entry)) /
+            scale (subsequence index)) atTop
+          (𝓝 (∫ point, density tag point * test point ∂(volume : Measure ℝ).prod haar))) ∧
+      (∀ first middle last,
+        Tendsto (fun index ↦ (∑' pair : ℤ × ℤ,
+          label (subsequence index) first pair.1 * label (subsequence index) middle pair.2 *
+            label (subsequence index) last (progressionReflection pair.1 pair.2)) /
+              (scale (subsequence index)) ^ 2) atTop
+          (𝓝 (∫ pair, density first pair.1 * density middle pair.2 *
+            density last (progressionReflection pair.1 pair.2)
+              ∂((volume : Measure ℝ).prod haar).prod ((volume : Measure ℝ).prod haar)))) := by
+  sorry
+
+end Erdos197

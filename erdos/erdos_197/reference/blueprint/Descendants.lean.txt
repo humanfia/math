@@ -1,0 +1,140 @@
+module
+
+public import Blueprint.RankLaws
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+
+public section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace Erdos197
+
+structure EnumerationPhaseModel where
+  scale : ℕ → ℝ
+  frequency : ℕ → PhaseProduct
+  group : AddSubgroup PhaseProduct
+  shift : PhaseProduct
+  haar : Measure PhaseProduct
+  law : ProbabilityMeasure (RankedPhase PhaseProduct)
+  ordinaryCoordinate : ℕ → ℕ
+
+namespace EnumerationPhaseModel
+
+@[expose]
+def Realizes (model : EnumerationPhaseModel) (enumeration : Bool → ℕ → ℕ) : Prop :=
+  (∀ index, 0 < model.scale index) ∧ Tendsto model.scale atTop atTop ∧
+    IsClosed (model.group : Set PhaseProduct) ∧ model.shift ∈ model.group ∧
+    model.haar univ = 1 ∧ (∀ᵐ phase ∂model.haar, phase ∈ model.group) ∧
+    (∀ phase ∈ model.group, Measure.map (fun value ↦ phase + value) model.haar = model.haar) ∧
+    Tendsto model.frequency atTop (𝓝 model.shift) ∧
+    (∀ index modulus : ℕ, model.frequency index (model.ordinaryCoordinate modulus) =
+      ((1 / ((modulus : ℝ) + 1) : ℝ) : AddCircle (1 : ℝ))) ∧
+    (∀ (character : ℕ →₀ ℤ),
+      let rate := fun index ↦
+        model.scale index * ‖phaseCharacter character (model.frequency index)‖
+      ((∀ phase ∈ model.group, phaseCharacter character phase = 0) →
+        Tendsto rate atTop (𝓝 0)) ∧
+      ((∃ phase ∈ model.group, phaseCharacter character phase ≠ 0) →
+        Tendsto rate atTop atTop)) ∧
+    Measure.map Prod.fst (model.law : Measure (RankedPhase PhaseProduct)) =
+      exponentialRealMeasure.prod model.haar ∧
+    (∀ colour, ∃ mass ∈ Icc (0 : ℝ) 1,
+      rankedColourMarginal (model.law : Measure (RankedPhase PhaseProduct)) colour =
+        volume.restrict (Icc 0 mass)) ∧
+    HasRankedEnumerationLimit enumeration model.scale
+      (fun index value ↦ value • model.frequency index) model.law
+
+@[expose]
+def IsPhaseFactor (source target : EnumerationPhaseModel) (coordinate : ℕ → ℕ) : Prop :=
+  projectPhase coordinate '' (source.group : Set PhaseProduct) = target.group ∧
+    projectPhase coordinate source.shift = target.shift ∧
+    ∀ (phase : PhaseProduct) (_ : phase ∈ source.group) (modulus : ℕ),
+      phase (source.ordinaryCoordinate modulus) =
+        projectPhase coordinate phase (target.ordinaryCoordinate modulus)
+
+@[expose]
+def IsDilationAccumulation (source limit : ProbabilityMeasure (RankedPhase PhaseProduct)) : Prop :=
+  ∃ sequence : ℕ → ProbabilityMeasure (RankedPhase PhaseProduct), ∃ powers : ℕ → ℕ,
+    StrictMono powers ∧ Tendsto sequence atTop (𝓝 limit) ∧
+      ∀ index, (sequence index : Measure (RankedPhase PhaseProduct)) =
+        dilateRankedLaw ((2 : ℝ)⁻¹ ^ powers index) (source : Measure (RankedPhase PhaseProduct))
+
+@[expose]
+def IsDescendant (descendant ancestor : EnumerationPhaseModel) : Prop :=
+  ∃ coordinate : ℕ → ℕ, IsPhaseFactor descendant ancestor coordinate ∧
+    ∃ projected : ProbabilityMeasure (RankedPhase PhaseProduct),
+      (projected : Measure (RankedPhase PhaseProduct)) =
+        Measure.map (rankedPhaseProjection (projectPhase coordinate))
+          (descendant.law : Measure (RankedPhase PhaseProduct)) ∧
+      IsDilationAccumulation ancestor.law projected
+
+theorem exists_realizes {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour)) :
+    ∃ model : EnumerationPhaseModel, model.Realizes enumeration := by
+  sorry
+
+theorem exists_descendant_of_isDilationAccumulation {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.Realizes enumeration)
+    {limit : ProbabilityMeasure (RankedPhase PhaseProduct)}
+    (hlimit : IsDilationAccumulation model.law limit) :
+    ∃ (descendant : EnumerationPhaseModel) (coordinate : ℕ → ℕ),
+      descendant.Realizes enumeration ∧ IsPhaseFactor descendant model coordinate ∧
+      Measure.map (rankedPhaseProjection (projectPhase coordinate))
+        (descendant.law : Measure (RankedPhase PhaseProduct)) =
+          (limit : Measure (RankedPhase PhaseProduct)) := by
+  sorry
+
+theorem exists_common_descendant {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    (chain : ℕ → EnumerationPhaseModel) (hrealizes : ∀ index, (chain index).Realizes enumeration)
+    (hdescends : ∀ index, IsDescendant (chain (index + 1)) (chain index)) :
+    ∃ descendant : EnumerationPhaseModel, descendant.Realizes enumeration ∧
+      ∀ index, IsDescendant descendant (chain index) := by
+  sorry
+
+@[expose]
+noncomputable def rankKernel (model : EnumerationPhaseModel) (colour : Bool) :
+    ProbabilityTheory.Kernel PhaseProduct (ℝ × ℝ) :=
+  (Measure.map (fun entry : RankedPhase PhaseProduct ↦ (entry.1.2, entry.1.1, entry.2.2))
+    ((model.law : Measure (RankedPhase PhaseProduct)).restrict
+      {entry | entry.2.1 = colour})).condKernel
+
+@[expose]
+noncomputable def phaseColourMass (model : EnumerationPhaseModel) (colour : Bool) :
+    Measure PhaseProduct :=
+  Measure.map (fun entry : RankedPhase PhaseProduct ↦ entry.1.2)
+    ((model.law : Measure (RankedPhase PhaseProduct)).restrict {entry | entry.2.1 = colour})
+
+@[expose]
+noncomputable def absentPhases (model : EnumerationPhaseModel) (colour : Bool) : Set PhaseProduct :=
+  {phase | (phaseColourMass model colour).rnDeriv model.haar phase = 0}
+
+@[expose]
+noncomputable def stablePhases (model : EnumerationPhaseModel) (colour : Bool) : Set PhaseProduct :=
+  absentPhases model colour ∪
+    {phase | ∃ rank : ℝ, ∀ᵐ entry ∂rankKernel model colour phase, entry.2 = rank}
+
+@[expose]
+noncomputable def stabilityMass (model : EnumerationPhaseModel) : ℝ≥0∞ :=
+  model.haar (stablePhases model false) + model.haar (stablePhases model true) +
+    model.haar (absentPhases model false) + model.haar (absentPhases model true)
+
+theorem exists_stability_maximal {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour)) :
+    ∃ model : EnumerationPhaseModel, model.Realizes enumeration ∧
+      ∀ descendant, descendant.Realizes enumeration → IsDescendant descendant model →
+        stabilityMass descendant ≤ stabilityMass model := by
+  sorry
+
+end EnumerationPhaseModel
+
+end Erdos197

@@ -1,0 +1,64 @@
+module
+
+public import Blueprint.ResidueSections
+
+public section
+
+open MeasureTheory Set
+open scoped ENNReal
+
+namespace Erdos197.EnumerationPhaseModel
+
+@[expose]
+noncomputable def ordinaryColourLaw (model : EnumerationPhaseModel) (colour : Bool) :
+    Measure ((ℝ × PhaseProduct) × ℝ) :=
+  Measure.map (fun entry : RankedPhase PhaseProduct ↦ (entry.1, entry.2.2))
+    (model.ordinaryLaw.restrict {entry | entry.2.1 = colour})
+
+instance (model : EnumerationPhaseModel) (colour : Bool) :
+    IsFiniteMeasure (model.ordinaryColourLaw colour) :=
+  (model.ordinaryLaw.restrict {entry | entry.2.1 = colour}).isFiniteMeasure_map _
+
+@[expose]
+noncomputable def ordinaryWeight (model : EnumerationPhaseModel) (colour : Bool)
+    (point : ℝ × PhaseProduct) : ℝ :=
+  ((Measure.map Prod.fst (model.ordinaryColourLaw colour)).rnDeriv
+    (exponentialRealMeasure.prod model.ordinaryHaar) point).toReal
+
+@[expose]
+def HasAngularCommonRank (model : EnumerationPhaseModel) (colour : Bool)
+    (point : ℝ × PhaseProduct) : Prop :=
+  model.ordinaryWeight colour point = 0 ∨
+    ∃ value : ℝ, ∀ᵐ rank ∂(model.ordinaryColourLaw colour).condKernel point, rank = value
+
+@[expose]
+def HasCommonRankNeighbourhood (model : EnumerationPhaseModel) (colour : Bool)
+    (point : ℝ × PhaseProduct) : Prop :=
+  ∃ lower upper : ℚ, 0 < lower ∧ point.1 ∈ Ioo (lower : ℝ) upper ∧
+    point.2 ∈ commonRankPhases model.ordinaryLaw model.ordinaryHaar colour (Ioo (lower : ℝ) upper)
+
+theorem ordinaryHaar_ae_not_hasAngularCommonRank_eq_zero {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model) :
+    model.ordinaryHaar {residue | ∀ᵐ point ∂exponentialRealMeasure,
+      ¬ model.HasAngularCommonRank false (point, residue) ∧
+        ¬ model.HasAngularCommonRank true (point, residue)} = 0 := by
+  sorry
+
+theorem ae_ordinaryWeight_le_half_of_not_hasCommonRankNeighbourhood
+    {enumeration : Bool → ℕ → ℕ} (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model) (colour : Bool) :
+    ∀ᵐ point ∂exponentialRealMeasure.prod model.ordinaryHaar,
+      ¬ model.HasCommonRankNeighbourhood colour point →
+        model.ordinaryWeight colour point ≤ 1 / 2 ∧
+          (model.ordinaryWeight colour point = 1 / 2 →
+            ¬ model.HasAngularCommonRank colour point) := by
+  sorry
+
+end Erdos197.EnumerationPhaseModel

@@ -1,0 +1,18 @@
+-- Source in the supplied problem: Submission/Erdos197/Analysis/Combinatorics/ArithmeticProgression/RankLimits.lean
+import Mathlib
+import Submission.Obl.E197__uniform_density_for_slices_and_anchors.Annulus.Analysis.Combinatorics.ArithmeticProgression.Enumeration
+import Submission.Obl.E197__full_extension_of_dyadic_samples.Limit.RankLimits
+
+namespace Submission.Obl.E197__uniform_density_for_slices_and_anchors.Annulus.Erdos197
+
+open _root_.Filter _root_.MeasureTheory
+open scoped Topology
+
+export Submission.Obl.E197__exists_doubled_weight_bound_on_common_residues (RankedPhase enumerationWeight summable_partitionWeight rankedPoint
+  rankedAtomic isFiniteMeasure_rankedAtomic rankedFiniteMeasure rankedFiniteMeasure_eq_sum
+  integral_rankedAtomic integral_rankedFiniteMeasure integral_rankedFiniteMeasure_fst)
+
+export Submission.Obl.E197__full_extension_of_dyadic_samples.Limit.Erdos197 (HasRankedArrayLimit rankedColourMarginal
+  hasRankedArrayLimit_iff_tendsto_rankedFiniteMeasure)
+
+end Submission.Obl.E197__uniform_density_for_slices_and_anchors.Annulus.Erdos197

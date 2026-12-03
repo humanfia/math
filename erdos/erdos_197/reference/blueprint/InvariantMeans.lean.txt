@@ -1,0 +1,31 @@
+module
+
+public import Mathlib.Dynamics.Ergodic.Extreme
+public import Mathlib.Dynamics.Ergodic.EmpiricalMeasure
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+public section
+
+open Filter MeasureTheory Set
+open scoped Topology
+
+namespace Erdos197
+
+theorem exists_ergodic_probabilityMeasure_of_continuous {State : Type*}
+    [TopologicalSpace State] [CompactSpace State] [Nonempty State] [T2Space State]
+    [SecondCountableTopology State] [MeasurableSpace State] [BorelSpace State]
+    {dynamics : State → State} (hcontinuous : Continuous dynamics) :
+    ∃ law : ProbabilityMeasure State, Ergodic dynamics (law : Measure State) := by
+  sorry
+
+theorem ae_eq_zero_of_measurePreserving_of_ae_comp_eq_two_mul
+    {State : Type*} [MeasurableSpace State]
+    (law : Measure State) [IsProbabilityMeasure law] {dilation : State → State}
+    (hdilation : MeasurePreserving dilation law law) {width : State → ℝ}
+    (hwidth : Measurable width) (hpositive : ∀ᵐ state ∂law, 0 ≤ width state)
+    (hdouble : ∀ᵐ state ∂law, width (dilation state) = 2 * width state) :
+    width =ᵐ[law] 0 := by
+  sorry
+
+end Erdos197

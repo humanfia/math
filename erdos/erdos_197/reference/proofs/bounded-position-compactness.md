@@ -1,0 +1,11 @@
+# Bounded-position compactness for a fixed class
+
+**PROVED**
+
+For an infinite \(S\subseteq\mathbb N\), a valid enumeration exists if and only if there is a function \(g:S\to\mathbb N\) such that every finite truncation \(S\cap[1,X]\) admits an AP-free linear order with \(\operatorname{pos}(v)\le g(v)\) for every \(v\) in the truncation.
+
+## Proof
+
+Given an enumeration, take \(g\) to be its position function. Restriction can only reduce positions. Conversely, form a tree whose level \(X\) consists of the admissible orders of \(S\cap[1,X]\). Restriction to the previous truncation preserves the position bounds and absence of progressions. Thus this is a finitely branching tree with every level nonempty. Starting at the empty order, successively choose a child with descendants at arbitrarily large levels, which exists by finite branching. This gives compatible orders. Their union is an AP-free linear order since each triple belongs to some truncation. Each \(v\) has at most \(g(v)-1\) predecessors in the union. If there were more, a finite collection of \(g(v)\) predecessors would lie together in a truncation and violate the bound. In an infinite linear order with finite predecessor sets, the map taking an element to its number of predecessors is strictly increasing, and the image is an infinite initial segment of the nonnegative integers. It is an initial segment because the points before any given element form a finite linearly ordered set. This identifies the union order with an enumeration of type \(\omega\).
+
+For the packet's other exact tests, the two comparisons \([x\prec y]\), \([y\prec z]\) have sum 1 for an AP \(x<y<z\) precisely when the midpoint lies before both endpoints or after both. For a proposed enumeration with prefix \(R_n\) before \(w_n\), having \((2w_n-R_n)\cap S\subseteq R_n\) at every place is equivalent to avoiding a monotone AP. A violation in either direction uses the earlier term and the middle term of a proposed monotone progression. Finally, a finite-window infeasibility with fixed anchors rules out the enumeration when it occurs on arbitrarily far windows, since such windows would eventually lie entirely after the anchors in the order.

@@ -1,0 +1,12 @@
+{
+  "id": "erdos_197",
+  "module": "Erdos197.Analysis.Combinatorics.ArithmeticProgression.Enumeration",
+  "holes": [
+    {
+      "name": "erdos_197",
+      "basename": "erdos_197",
+      "kind": "theorem",
+      "body": "/-- **Erd\u0151s Problem #197 (Disproof: no partition of \u2115 avoids monotone 3-APs under both enumerations).**\nCan `\u2115` be partitioned into two sets, each of which can be enumerated (permuted) so that it contains\nno monotone three-term arithmetic progression in the order of enumeration? The answer is no. -/\ntheorem erdos_197 :\n    \u00ac \u2203 left right : Set \u2115, IsCompl left right \u2227\n      (\u2203 enumerateLeft : \u2115 \u2243 left, \u00ac HasMonotoneAP (Subtype.val \u2218 enumerateLeft) 3) \u2227\n      (\u2203 enumerateRight : \u2115 \u2243 right, \u00ac HasMonotoneAP (Subtype.val \u2218 enumerateRight) 3) := by\n  sorry"
+    }
+  ]
+}

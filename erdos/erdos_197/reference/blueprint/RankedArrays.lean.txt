@@ -1,0 +1,110 @@
+module
+
+public import Blueprint.SectionTests
+
+public section
+
+open Filter MeasureTheory Set
+open scoped Topology
+
+namespace Erdos197
+
+@[expose]
+noncomputable def adjacentAnchorPrefixSize (enumeration : ℕ → ℕ) (anchor : ℕ) : ℕ :=
+  let stop := max (Function.invFun enumeration anchor) (Function.invFun enumeration (anchor + 1))
+  stop + (Finset.range (stop + 1)).sup enumeration
+
+namespace EnumerationPhaseModel
+
+@[expose]
+def HasRankedArrayLimit (model : EnumerationPhaseModel)
+    (enumerations : ℕ → Bool → ℕ → ℕ) : Prop :=
+  ∀ test : BoundedContinuousFunction (RankedPhase PhaseProduct) ℝ,
+    Tendsto (fun index ↦ (∑' entry : Bool × ℕ,
+      let enumeration := enumerations index entry.1
+      let point := (enumeration entry.2 : ℝ) / model.scale index
+      Real.exp (-point) * test ((point, enumeration entry.2 • model.frequency index), entry.1,
+        enumerationRank enumeration (model.scale index) entry.2)) / model.scale index) atTop
+      (𝓝 (∫ entry, test entry ∂(model.law : Measure (RankedPhase PhaseProduct))))
+
+@[expose]
+def CountsArrayProgressions (model : EnumerationPhaseModel)
+    (enumerations : ℕ → Bool → ℕ → ℕ) : Prop :=
+  let base := (volume.restrict (Ioi (0 : ℝ))).prod model.haar
+  ∀ first middle last : RankLabel,
+    Tendsto (fun index ↦
+      let weights := fun label : RankLabel ↦
+        label.entryWeight (enumerations index) (model.scale index)
+      progressionCount (model.scale index) (weights first) (weights middle) (weights last)) atTop
+      (𝓝 (∫ pair, first.density model pair.1 * middle.density model pair.2 *
+        (Ioi (0 : ℝ)).indicator (fun _ ↦ last.density model (progressionReflection pair.1 pair.2))
+          (progressionReflection pair.1 pair.2).1 ∂base.prod base))
+
+@[expose]
+def HasMovingAnchorInequality (model : EnumerationPhaseModel) (colour : Bool)
+    (phase : PhaseProduct) : Prop :=
+  ∀ᵐ source ∂exponentialRealMeasure.prod model.haar,
+    let target := (2 * source.1, 2 • source.2 - phase)
+    1 < model.phaseWeight colour source + model.phaseWeight colour target →
+      model.phaseRank colour target ≤ model.phaseRank colour source
+
+theorem exists_rankedArrayLimit_with_adjacentAnchors
+    (enumerations : ℕ → Bool → ℕ → ℕ)
+    (hpartition : ∀ index, IsEnumerationPartition (enumerations index))
+    (havoid : ∀ index colour, ¬ HasMonotoneThreeTermAP (enumerations index colour))
+    (scale : ℕ → ℝ) (hscale : ∀ index, 0 < scale index) (hdiverge : Tendsto scale atTop atTop)
+    (colour : Bool) (anchor : ℕ → ℕ)
+    (hanchor : ∀ index, anchor index ∈ range (enumerations index colour) ∧
+      anchor index + 1 ∈ range (enumerations index colour))
+    (hprefix : Tendsto (fun index ↦
+      (adjacentAnchorPrefixSize (enumerations index colour) (anchor index) : ℝ) / scale index)
+      atTop (𝓝 0)) :
+    ∃ (model : EnumerationPhaseModel) (subsequence : ℕ → ℕ) (phase : PhaseProduct),
+      StrictMono subsequence ∧ model.scale = scale ∘ subsequence ∧
+      IsClosed (model.group : Set PhaseProduct) ∧ model.shift ∈ model.group ∧ phase ∈ model.group ∧
+      model.haar univ = 1 ∧ (∀ᵐ point ∂model.haar, point ∈ model.group) ∧
+      (∀ point ∈ model.group, Measure.map (fun value ↦ point + value) model.haar = model.haar) ∧
+      Tendsto model.frequency atTop (𝓝 model.shift) ∧
+      (∀ index modulus : ℕ, model.frequency index (model.ordinaryCoordinate modulus) =
+        ((1 / ((modulus : ℝ) + 1) : ℝ) : AddCircle (1 : ℝ))) ∧
+      (∀ (character : ℕ →₀ ℤ) (order : ℕ), 0 < order → ∃ root : ℕ →₀ ℤ,
+        ∀ point ∈ model.group, order • phaseCharacter root point = phaseCharacter character point) ∧
+      (∀ (character : ℕ →₀ ℤ),
+        let rate := fun index ↦
+          model.scale index * ‖phaseCharacter character (model.frequency index)‖
+        ((∀ point ∈ model.group, phaseCharacter character point = 0) →
+          Tendsto rate atTop (𝓝 0)) ∧
+        ((∃ point ∈ model.group, phaseCharacter character point ≠ 0) → Tendsto rate atTop atTop)) ∧
+      (∀ (character : ℕ →₀ ℤ),
+        (∃ order : ℕ, 0 < order ∧
+          ∀ point ∈ model.group, order • phaseCharacter character point = 0) →
+        phaseCharacter character model.shift = 0 →
+          ∀ point ∈ model.group, phaseCharacter character point = 0) ∧
+      Tendsto (fun index ↦ anchor (subsequence index) • model.frequency index) atTop (𝓝 phase) ∧
+      Tendsto (fun index ↦ (anchor (subsequence index) + 1) • model.frequency index)
+        atTop (𝓝 (phase + model.shift)) ∧
+      (∀ offset : Bool, Tendsto (fun index ↦
+        let original := subsequence index
+        let enumeration := enumerations original colour
+        let entry := anchor original + if offset then 1 else 0
+        enumerationRank enumeration (model.scale index) (Function.invFun enumeration entry))
+        atTop (𝓝 0)) ∧
+      model.HasRankedArrayLimit (enumerations ∘ subsequence) ∧
+      model.CountsArrayProgressions (enumerations ∘ subsequence) ∧
+      Measure.map Prod.fst (model.law : Measure (RankedPhase PhaseProduct)) =
+        exponentialRealMeasure.prod model.haar ∧
+      (∀ current, ∃ mass ∈ Icc (0 : ℝ) 1,
+        rankedColourMarginal (model.law : Measure (RankedPhase PhaseProduct)) current =
+          volume.restrict (Icc 0 mass)) ∧
+      (∀ current, ∀ᵐ point ∂exponentialRealMeasure.prod model.haar,
+        0 < model.phaseWeight current point →
+          (model.phaseColourLaw current).condKernel point =
+            Measure.dirac (model.phaseRank current point)) ∧
+      (∀ current, model.HasRealSectionRankRule current) ∧
+      model.HasMovingAnchorInequality colour phase ∧
+      model.HasMovingAnchorInequality colour (phase + model.shift) := by
+  sorry
+
+end EnumerationPhaseModel
+
+end Erdos197

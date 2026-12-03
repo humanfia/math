@@ -1,0 +1,66 @@
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+
+public section
+
+open MeasureTheory Set
+open scoped ENNReal
+
+namespace Erdos197
+
+@[expose]
+def IsStrictlyBetween (left middle right : ℝ) : Prop :=
+  left < middle ∧ middle < right ∨ right < middle ∧ middle < left
+
+theorem ae_mem_countable_of_ae_not_isStrictlyBetween {support : Set ℝ} {rank : ℝ → ℝ}
+    (hsupport : MeasurableSet support) (hrank : Measurable rank)
+    (havoid : ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+      pair.1 ∈ support → pair.2 ∈ support → 2 * pair.2 - pair.1 ∈ support →
+        ¬ IsStrictlyBetween (rank pair.1) (rank pair.2) (rank (2 * pair.2 - pair.1))) :
+    ∃ levels : Set ℝ, levels.Countable ∧
+      ∀ᵐ point ∂volume.restrict support, rank point ∈ levels := by
+  sorry
+
+theorem ae_eq_const_of_ae_reflection_rank {left right : ℝ} {rank : ℝ → ℝ}
+    (hinterval : left < right) (hrank : Measurable rank)
+    (hreflect : ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+      pair.1 ∈ Ioo left right → pair.2 ∈ Ioo left right →
+        2 * pair.2 - pair.1 ∈ Ioo left right →
+          (rank pair.1 = rank pair.2 ∧ rank pair.2 = rank (2 * pair.2 - pair.1)) ∨
+          (rank pair.2 < rank pair.1 ∧ rank pair.2 < rank (2 * pair.2 - pair.1)) ∨
+          (rank pair.1 < rank pair.2 ∧ rank (2 * pair.2 - pair.1) < rank pair.2)) :
+    ∃ value : ℝ, ∀ᵐ point ∂volume.restrict (Ioo left right), rank point = value := by
+  sorry
+
+theorem ae_mem_of_ae_same_class_reflection {support : Set ℝ} {colour : ℝ → Bool}
+    (hsupport : MeasurableSet support) (hpositive : support ⊆ Ioi 0)
+    (hnonnull : volume support ≠ 0) (hcolour : Measurable colour)
+    (hreflect : ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+      pair.1 ∈ support → pair.2 ∈ support → colour pair.1 = colour pair.2 →
+        0 < 2 * pair.2 - pair.1 → 2 * pair.2 - pair.1 ∈ support) :
+    ∀ᵐ point ∂volume.restrict (Ioi (0 : ℝ)), point ∈ support := by
+  sorry
+
+@[expose]
+noncomputable def intervalDouble (left right point : ℝ) : ℝ :=
+  if 2 * point < left + right then 2 * point - left else 2 * point - right
+
+theorem integral_div_nonpos_of_ae_add_comp_intervalDouble_nonpos
+    {left right : ℝ} (hleft : 0 < left) (hinterval : left < right) {weight : ℝ → ℝ}
+    (hweight : Measurable weight)
+    (hbounded : ∀ᵐ point ∂volume.restrict (Ioo left right), |weight point| ≤ 1)
+    (hreflection : ∀ᵐ point ∂volume.restrict (Ioo left right),
+      weight point + weight (intervalDouble left right point) ≤ 0) :
+    (∫ point in Ioo left right, weight point / point) ≤ 0 ∧
+      ((∫ point in Ioo left right, weight point / point) = 0 →
+        weight =ᵐ[volume.restrict (Ioo left right)] 0) := by
+  sorry
+
+theorem not_map_two_mul_eq_of_ae_pos (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hpositive : ∀ᵐ value ∂μ, 0 < value) : Measure.map (fun value ↦ 2 * value) μ ≠ μ := by
+  sorry
+
+end Erdos197

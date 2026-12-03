@@ -1,0 +1,63 @@
+module
+
+public import Blueprint.ArithmeticProgression
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Set.Lattice.Disjoint
+
+public section
+
+namespace Erdos197
+
+@[expose]
+def HasMonotoneThreeTermAP (enumeration : ℕ → ℕ) : Prop :=
+  ∃ first middle last : ℕ, first < middle ∧ middle < last ∧
+    enumeration first ≠ enumeration last ∧
+    enumeration first + enumeration last = enumeration middle + enumeration middle
+
+theorem hasMonotoneAP_three_iff {enumeration : ℕ → ℕ}
+    (hinjective : Function.Injective enumeration) :
+    HasMonotoneAP enumeration 3 ↔ HasMonotoneThreeTermAP enumeration := by
+  sorry
+
+theorem exists_monotone_three_term_ap_of_partition_Ioi
+    {left right : Set ℕ} (hdisjoint : Disjoint left right)
+    (hcover : left ∪ right = Set.Ioi 0) (enumerateLeft : ℕ ≃ left)
+    (enumerateRight : ℕ ≃ right) :
+    HasMonotoneThreeTermAP (Subtype.val ∘ enumerateLeft) ∨
+      HasMonotoneThreeTermAP (Subtype.val ∘ enumerateRight) := by
+  sorry
+
+theorem exists_monotone_three_term_ap_of_isCompl
+    {left right : Set ℕ} (hcomplement : IsCompl left right)
+    (enumerateLeft : ℕ ≃ left) (enumerateRight : ℕ ≃ right) :
+    HasMonotoneThreeTermAP (Subtype.val ∘ enumerateLeft) ∨
+      HasMonotoneThreeTermAP (Subtype.val ∘ enumerateRight) := by
+  sorry
+
+theorem not_exists_isCompl_and_not_hasMonotoneAP_three :
+    ¬ ∃ left right : Set ℕ, IsCompl left right ∧
+      (∃ enumerateLeft : ℕ ≃ left, ¬ HasMonotoneAP (Subtype.val ∘ enumerateLeft) 3) ∧
+      (∃ enumerateRight : ℕ ≃ right, ¬ HasMonotoneAP (Subtype.val ∘ enumerateRight) 3) := by
+  sorry
+
+theorem exists_monotone_three_term_ap_of_range_eq_Ici {enumeration : ℕ → ℕ} {start : ℕ}
+    (hrange : Set.range enumeration = Set.Ici start) : HasMonotoneThreeTermAP enumeration := by
+  sorry
+
+theorem exists_adjacent_mem_of_isCompl_of_not_hasMonotoneThreeTermAP
+    {left right : Set ℕ} (hcomplement : IsCompl left right)
+    (enumerateLeft : ℕ ≃ left) (enumerateRight : ℕ ≃ right)
+    (hleft : ¬ HasMonotoneThreeTermAP (Subtype.val ∘ enumerateLeft))
+    (hright : ¬ HasMonotoneThreeTermAP (Subtype.val ∘ enumerateRight)) :
+    (∃ value, value ∈ left ∧ value + 1 ∈ left) ∧
+      (∃ value, value ∈ right ∧ value + 1 ∈ right) := by
+  sorry
+
+theorem lt_index_of_progression_of_not_hasMonotoneThreeTermAP {enumeration : ℕ → ℕ}
+    (havoid : ¬ HasMonotoneThreeTermAP enumeration) (hinjective : Function.Injective enumeration)
+    {anchor middle reflected : ℕ} (hanchor : anchor < middle) (hne : middle ≠ reflected)
+    (hprogression : enumeration anchor + enumeration reflected =
+      enumeration middle + enumeration middle) : reflected < middle := by
+  sorry
+
+end Erdos197
