@@ -26,10 +26,29 @@ Eight Lean 4 formal proofs from our `hmzprover/lean-check-24` verified proof col
 | OAI #332 — Metric Markov Cotype $L^1$ | [`openai/oai_332_metric_markov_cotype_l1/`](openai/oai_332_metric_markov_cotype_l1/README.md) | 17 |
 | OAI #377 — $\infty$-Harmonic Functions $C^{1,\alpha}$ Regularity | [`openai/oai_377_infinity_harmonic_c1alpha/`](openai/oai_377_infinity_harmonic_c1alpha/README.md) | 259 |
 
+### PutnamBench (`putnambench/`)
+
+672 Lean files from the `Putnam-bench-verified/` folder of
+[`humanfia-lab/putnam`](https://huggingface.co/datasets/humanfia-lab/putnam/tree/9d1ab43046b7f0671e3590b7451527d374bdf6ef/Putnam-bench-verified),
+organized by year (1962–2025), with their original contents preserved.
+Uses Lean `v4.27.0` and Mathlib `v4.27.0` (`a3a10db0`).
+Two upstream files (`Putnam1974B1.lean` and `Putnam2013A5.lean`) contain `sorry`;
+the source folder's name does not imply that every file is a complete proof.
+See [the PutnamBench README](putnambench/README.md) for download reproduction,
+integrity checks, and commands to check one or all files.
+
 ## Quick Verification
 
 In any problem directory (`erdos/<problem>` or `openai/<problem>`):
 ```bash
 lake exe cache get
 lake build Solution   # or `lake build` for erdos_352
+```
+
+For an individual PutnamBench file (after installing Elan):
+
+```bash
+cd putnambench
+lake exe cache get
+lake env lean 1962/Putnam1962A1.lean
 ```
