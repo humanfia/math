@@ -1,0 +1,11 @@
+-- Reuse the gate-accepted shared implementation, preserving the local API.
+import Submission.Lib.HS304OpenCoefficientTransport.OpenConstantNormalization
+import Submission.Obl.hs304_concrete_character_measures.ConstantPullback
+
+namespace Submission.Obl.hs304_concrete_character_measures
+
+export Submission.Lib.HS304OpenCoefficientTransport
+  (naiveOpenRestrictionAdjunction naiveOpenConstantIso naiveOpenConstantIso_unit constantModulePush_openRestriction
+    constantModulePush_openRestriction_isIso)
+
+end Submission.Obl.hs304_concrete_character_measures

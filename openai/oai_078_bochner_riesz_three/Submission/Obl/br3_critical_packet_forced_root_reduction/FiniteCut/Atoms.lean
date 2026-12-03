@@ -1,0 +1,7 @@
+import Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut.PhaseEnvelope
+import Submission.Obl.br3_critical_packet_forced_root_reduction.Cut.Atoms
+
+namespace Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut
+export Submission.Obl.br3_critical_packet_forced_root_reduction.Cut
+  (PacketWindow rootAtom)
+end Submission.Obl.br3_critical_packet_forced_root_reduction.FiniteCut

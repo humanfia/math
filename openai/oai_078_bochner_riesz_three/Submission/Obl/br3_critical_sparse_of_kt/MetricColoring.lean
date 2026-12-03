@@ -1,0 +1,7 @@
+import Submission.Obl.br3_kt_critical_incidence.MetricColoring
+
+namespace Submission.Obl.br3_critical_sparse_of_kt
+
+export Submission.Obl.br3_kt_critical_incidence (metric_coloring_of_local_card)
+
+end Submission.Obl.br3_critical_sparse_of_kt

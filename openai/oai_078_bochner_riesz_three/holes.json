@@ -1,0 +1,12 @@
+{
+  "id": "oai_078_bochner_riesz_three",
+  "module": "Challenge",
+  "holes": [
+    {
+      "name": "bochner_riesz_three",
+      "basename": "bochner_riesz_three",
+      "kind": "theorem",
+      "body": "/-- Theorem 1.1: for every `\u03b4 > 0` there is a finite constant `C_\u03b4` with\n`\u2016T_\u03b4 f\u2016_{L\u00b3(\u211d\u00b3)} \u2264 C_\u03b4 \u2016f\u2016_{L\u00b3(\u211d\u00b3)}` for all Schwartz functions `f`. (By interpolation and\nduality this gives boundedness on `L^p(\u211d\u00b3)` for all `\u03b4 > max{3|1/p - 1/2| - 1/2, 0}`.) -/\ntheorem bochner_riesz_three (\u03b4 : \u211d) (h\u03b4 : 0 < \u03b4) :\n    \u2203 C : \u211d, \u2200 f : SchwartzMap (EuclideanSpace \u211d (Fin 3)) \u2102,\n      eLpNorm (bochnerRiesz \u03b4 f) 3 volume \u2264 ENNReal.ofReal C * eLpNorm (\u21d1f) 3 volume := by\n  sorry"
+    }
+  ]
+}

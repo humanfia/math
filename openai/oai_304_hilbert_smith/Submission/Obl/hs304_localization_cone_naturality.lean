@@ -1,0 +1,24 @@
+import Mathlib
+import ChallengeDeps
+import Submission.Lib.HS304LocalizationBoundary
+import Submission.Lib.HS304PoleRowInputs
+import Submission.Lib.HS304SemialgebraicWitt
+import Submission.Lib.HS304SheafWitt
+import Submission.Lib.HS304TranslatedDuality
+import Submission.Obl.hs304_localization_cone_naturality.ConeNaturality
+
+set_option autoImplicit false
+set_option backward.defeqAttrib.useBackward true
+
+theorem Submission.hs304_localization_cone_naturality : ∀ (J₁ K₁ Q₁ J₂ K₂ Q₂ : Type 1) [CategoryTheory.Category.{1} J₁] [CategoryTheory.Preadditive J₁] [CategoryTheory.HasShift J₁ ℤ] [CategoryTheory.Limits.HasZeroObject J₁] [∀ n : ℤ, (CategoryTheory.shiftFunctor J₁ n).Additive] [CategoryTheory.Pretriangulated J₁] [CategoryTheory.Limits.HasBinaryBiproducts J₁] [CategoryTheory.Category.{1} K₁] [CategoryTheory.Preadditive K₁] [CategoryTheory.HasShift K₁ ℤ] [CategoryTheory.Limits.HasZeroObject K₁] [∀ n : ℤ, (CategoryTheory.shiftFunctor K₁ n).Additive] [CategoryTheory.Pretriangulated K₁] [CategoryTheory.Limits.HasBinaryBiproducts K₁] [CategoryTheory.Category.{1} Q₁] [CategoryTheory.Preadditive Q₁] [CategoryTheory.HasShift Q₁ ℤ] [CategoryTheory.Limits.HasZeroObject Q₁] [∀ n : ℤ, (CategoryTheory.shiftFunctor Q₁ n).Additive] [CategoryTheory.Pretriangulated Q₁] [CategoryTheory.Limits.HasBinaryBiproducts Q₁] [CategoryTheory.Category.{1} J₂] [CategoryTheory.Preadditive J₂] [CategoryTheory.HasShift J₂ ℤ] [CategoryTheory.Limits.HasZeroObject J₂] [∀ n : ℤ, (CategoryTheory.shiftFunctor J₂ n).Additive] [CategoryTheory.Pretriangulated J₂] [CategoryTheory.Limits.HasBinaryBiproducts J₂] [CategoryTheory.Category.{1} K₂] [CategoryTheory.Preadditive K₂] [CategoryTheory.HasShift K₂ ℤ] [CategoryTheory.Limits.HasZeroObject K₂] [∀ n : ℤ, (CategoryTheory.shiftFunctor K₂ n).Additive] [CategoryTheory.Pretriangulated K₂] [CategoryTheory.Limits.HasBinaryBiproducts K₂] [CategoryTheory.Category.{1} Q₂] [CategoryTheory.Preadditive Q₂] [CategoryTheory.HasShift Q₂ ℤ] [CategoryTheory.Limits.HasZeroObject Q₂] [∀ n : ℤ, (CategoryTheory.shiftFunctor Q₂ n).Additive] [CategoryTheory.Pretriangulated Q₂] [CategoryTheory.Limits.HasBinaryBiproducts Q₂] (DJ₁ : Submission.Lib.HS304SheafWitt.Duality J₁) (DK₁ : Submission.Lib.HS304SheafWitt.Duality K₁) (DQ₁ : Submission.Lib.HS304SheafWitt.Duality Q₁) (DJ₂ : Submission.Lib.HS304SheafWitt.Duality J₂) (DK₂ : Submission.Lib.HS304SheafWitt.Duality K₂) (DQ₂ : Submission.Lib.HS304SheafWitt.Duality Q₂) (hJ₁ : DJ₁.IsExact) (hK₁ : DK₁.IsExact) (hQ₁ : DQ₁.IsExact) (hJ₂ : DJ₂.IsExact) (hK₂ : DK₂.IsExact) (hQ₂ : DQ₂.IsExact) (ι₁ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DJ₁ DK₁) (π₁ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DK₁ DQ₁) (ι₂ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DJ₂ DK₂) (π₂ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DK₂ DQ₂) (gJ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DJ₁ DJ₂) (gK : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DK₁ DK₂) (gQ : Submission.Lib.HS304SheafWitt.ExactDualityFunctor DQ₁ DQ₂), (∃ q : Submission.Lib.HS304SheafWitt.DualityFunctor.CompatibleIso (ι₁.toDualityFunctor.comp gK.toDualityFunctor) (gJ.toDualityFunctor.comp ι₂.toDualityFunctor), @CategoryTheory.NatTrans.CommShift _ _ _ _ _ _ q.iso.hom ℤ _ _ _ (@CategoryTheory.Functor.CommShift.comp _ _ _ _ _ _ ι₁.functor gK.functor ℤ _ _ _ _ ι₁.commShift gK.commShift) (@CategoryTheory.Functor.CommShift.comp _ _ _ _ _ _ gJ.functor ι₂.functor ℤ _ _ _ _ gJ.commShift ι₂.commShift)) → (∃ q : Submission.Lib.HS304SheafWitt.DualityFunctor.CompatibleIso (π₁.toDualityFunctor.comp gQ.toDualityFunctor) (gK.toDualityFunctor.comp π₂.toDualityFunctor), @CategoryTheory.NatTrans.CommShift _ _ _ _ _ _ q.iso.hom ℤ _ _ _ (@CategoryTheory.Functor.CommShift.comp _ _ _ _ _ _ π₁.functor gQ.functor ℤ _ _ _ _ π₁.commShift gQ.commShift) (@CategoryTheory.Functor.CommShift.comp _ _ _ _ _ _ gK.functor π₂.functor ℤ _ _ _ _ gK.commShift π₂.commShift)) → ∀ (x : Submission.Lib.HS304SheafWitt.WittGroup DQ₁) (y : Submission.Lib.HS304SheafWitt.WittGroup (Submission.Lib.HS304TranslatedDuality.neighborDuality DJ₁ hJ₁)), Submission.Lib.HS304LocalizationBoundary.BoundaryRelation hJ₁ hK₁ ι₁ π₁ x y → Submission.Lib.HS304LocalizationBoundary.BoundaryRelation hJ₂ hK₂ ι₂ π₂ (Submission.Lib.HS304SemialgebraicWitt.nativeMapWittGroup gQ x) (Submission.Lib.HS304SemialgebraicWitt.nativeMapWittGroup (Submission.Lib.HS304TranslatedDuality.neighborFunctor hJ₁ hJ₂ gJ) y) := by
+  intro J₁ K₁ Q₁ J₂ K₂ Q₂
+  intro _ _ _ _ _ _ _
+  intro _ _ _ _ _ _ _
+  intro _ _ _ _ _ _ _
+  intro _ _ _ _ _ _ _
+  intro _ _ _ _ _ _ _
+  intro _ _ _ _ _ _ _
+  intro DJ₁ DK₁ DQ₁ DJ₂ DK₂ DQ₂ hJ₁ hK₁ hQ₁ hJ₂ hK₂ hQ₂
+  intro ι₁ π₁ ι₂ π₂ gJ gK gQ hSqI hSqP x y hR
+  exact Submission.Obl.hs304_localization_cone_naturality.ConeNaturality.boundaryRelation_map
+    hJ₁ hK₁ hJ₂ hK₂ ι₁ π₁ ι₂ π₂ gJ gK gQ hSqI hSqP x y hR

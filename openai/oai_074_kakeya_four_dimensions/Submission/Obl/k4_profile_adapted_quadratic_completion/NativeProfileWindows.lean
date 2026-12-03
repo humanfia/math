@@ -1,0 +1,8 @@
+import Submission.Lib.K4OriginalFiberOccupancy.Native
+
+namespace Submission.Obl.k4_profile_adapted_quadratic_completion.NativeProfileWindows
+
+export Submission.Lib.K4OriginalFiberOccupancy.NativeProfileWindows
+  (coarsen_native_observation native_coarse_density_eq_fiberSum native_typical_fiber_occupancy)
+
+end Submission.Obl.k4_profile_adapted_quadratic_completion.NativeProfileWindows

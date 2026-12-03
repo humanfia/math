@@ -1,0 +1,14 @@
+-- Adapted from this LOT tree, obligation o150, session x0544, commit bae7eebb882e23c386e57fcf6615d29e5c91a9c4
+-- Source: Submission/Obl/br3_critical_packet_forced_root_reduction/FiniteCut/LocalScales.lean
+-- Earlier attributions retained. Existing owned modules are imported unchanged.
+
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.Systems
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.PhaseEnvelope
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.Rescaling
+import Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut.ComplexCoordinates
+import Submission.Obl.br3_forced_root_gap_rate_improvement.Cut.LocalScales
+
+namespace Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut
+export Submission.Obl.br3_forced_root_gap_rate_improvement.Cut
+  (local_scale_product local_frequency_log local_frequency_depth local_root_scale local_target_velocity_scale local_target_position_scale local_earlier_velocity_scale local_earlier_position_scale inRect_localVelocity inRect_localVelocity_depth inRect_localPosition_depth local_aperture_admissible apWeight_sub_isotropic)
+end Submission.Obl.br3_forced_root_gap_rate_improvement.FiniteCut

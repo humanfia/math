@@ -1,0 +1,60 @@
+import Submission.Lib.K4ScalarCoreAssembly.Support
+import Submission.Lib.K4ScalarCoreAssembly.BinnedCartesian
+import Submission.Lib.K4ScalarCoreAssembly.BinnedFiberFits
+import Submission.Lib.K4ScalarCoreAssembly.CartesianFrame
+import Submission.Lib.K4ScalarCoreAssembly.CartesianFramePolynomial
+import Submission.Lib.K4ScalarCoreAssembly.CartesianMeshTransfer
+import Submission.Lib.K4ScalarCoreAssembly.CartesianVectorOriginalMass
+import Submission.Lib.K4ScalarCoreAssembly.GridExtension
+import Submission.Lib.K4ScalarCoreAssembly.GridPencils
+import Submission.Lib.K4ScalarCoreAssembly.ListedCartesian
+import Submission.Lib.K4ScalarCoreAssembly.LongWitnessCoefficients
+import Submission.Lib.K4ScalarCoreAssembly.PaddedBinChoice
+import Submission.Lib.K4ScalarCoreAssembly.PolynomialFiberLists
+import Submission.Lib.K4ScalarCoreAssembly.PolynomialWitnessTransfer
+import Submission.Lib.K4ScalarCoreAssembly.RegularCartesian
+import Submission.Lib.K4ScalarCoreAssembly.TimedFiberFits
+import Submission.Lib.K4ScalarCoreAssembly.TimedMeshCartesian
+import Submission.Lib.K4ScalarCoreAssembly.TimedVectorBinnedCartesian
+import Submission.Lib.K4ScalarCoreAssembly.TimedVectorListedCartesian
+import Submission.Lib.K4ScalarCoreAssembly.RetainedCellPairs
+import Submission.Lib.K4ScalarCoreAssembly.RetainedStatePalette
+import Submission.Lib.K4ScalarCoreAssembly.PotentialInterceptGroups
+import Submission.Lib.K4ScalarCoreAssembly.PotentialStateOverlap
+import Submission.Lib.K4ScalarCoreAssembly.LocalPriorGroups
+import Submission.Lib.K4ScalarCoreAssembly.PotentialInterceptPartition
+import Submission.Lib.K4ScalarCoreAssembly.LongRowDirectionalField
+import Submission.Lib.K4ScalarCoreAssembly.MeasurableMenuChoice
+import Submission.Lib.K4ScalarCoreAssembly.MeasurablePolynomialMenus
+import Submission.Lib.K4ScalarCoreAssembly.OriginalBlockRemez
+import Submission.Lib.K4ScalarCoreAssembly.OriginalLongRows
+import Submission.Lib.K4ScalarCoreAssembly.OriginalWholeBlockFields
+import Submission.Lib.K4ScalarCoreAssembly.PolynomialRepresentativeMenus
+import Submission.Lib.K4ScalarCoreAssembly.CartesianFrameDrift
+import Submission.Lib.K4ScalarCoreAssembly.ConditionalPairWitnesses
+import Submission.Lib.K4ScalarCoreAssembly.NeighborhoodCellCeilings
+import Submission.Lib.K4ScalarCoreAssembly.NeighborhoodPalettes
+import Submission.Lib.K4ScalarCoreAssembly.NormalizedPolynomialWitnesses
+import Submission.Lib.K4ScalarCoreAssembly.NullWitnessRows
+import Submission.Lib.K4ScalarCoreAssembly.OriginalFieldPalettes
+import Submission.Lib.K4ScalarCoreAssembly.PhysicalPolynomialLists
+import Submission.Lib.K4ScalarCoreAssembly.PolynomialGraphMesh
+import Submission.Lib.K4ScalarCoreAssembly.PositiveCodeCore
+import Submission.Lib.K4ScalarCoreAssembly.RegularQuantizer
+
+import Submission.Lib.K4ScalarCoreAssembly.CellJitter
+import Submission.Lib.K4ScalarCoreAssembly.CellJitterCurl
+
+import Submission.Lib.K4ScalarCoreAssembly.CellJitterEndpoints
+
+import Submission.Lib.K4ScalarCoreAssembly.CellJitterField
+
+/-!
+Adapted from: here:o062
+Timed common-component Cartesian fields, actual mesh/frame transport, and
+original heavy-potential grouping from sources d293fdb3,01e16678 and71f65b82 (x0212),
+180d7473/129b5998/39f81a0a/f33e26ed (x0511). Source credits are retained.
+
+K4ScalarCoreTools was accepted as g00733 from source 7ca9830f.
+The general modules here use that accepted prerequisite.
+-/

@@ -1,0 +1,13 @@
+-- Reuse the gate-accepted shared implementation, preserving the local API.
+import Submission.Lib.HS304OpenCoefficientTransport.OpenRestrictedPush
+import Submission.Obl.hs304_concrete_character_measures.RestrictedDerivedUnit
+import Submission.Obl.hs304_concrete_character_measures.ExactSingleNaturality
+import Submission.Obl.hs304_concrete_character_measures.OpenConstantNormalization
+
+namespace Submission.Obl.hs304_concrete_character_measures
+
+export Submission.Lib.HS304OpenCoefficientTransport
+  (preservesHomology_of_iso preservesHomology_comp openRestrictedPushforward_exact openRestrictedPushUnit_isIso
+    openRestrictedConstantDerivedPush_isIso)
+
+end Submission.Obl.hs304_concrete_character_measures

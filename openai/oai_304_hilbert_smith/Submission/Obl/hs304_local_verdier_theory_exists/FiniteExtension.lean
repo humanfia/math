@@ -1,0 +1,18 @@
+import Submission.Lib.HS304FiniteLineExtension.FiniteExtension
+import Mathlib
+import Submission.Lib.HS304CompactSourceFunctors.PositiveLine
+import Submission.Lib.HS304CategoricalForms.RestrictedDuality
+import Submission.Obl.hs304_local_verdier_theory_exists.LinearOpposite
+
+/-! Stable aliases for the accepted HS304FiniteLineExtension library (g00734). -/
+
+namespace Submission.Obl.hs304_local_verdier_theory_exists
+
+export Submission.Lib.HS304FiniteLineExtension
+  (finiteBasis vectorMap coordinateMap finiteHomLinear
+   vectorMap_coordinate coordinate_vector_sum vector_sum vectorMap_comp
+   vectorMap_one finiteExtensionApp finiteExtensionApp_vector finiteFunctor_hom_ext
+   finiteExtension finiteExtension_app_realLine finiteNatTrans_ext finiteIsoExtension
+   finiteIsoExtension_app_realLine finiteOppositeNatTrans_ext finiteOppositeIsoExtension finiteOppositeIsoExtension_app_realLine)
+
+end Submission.Obl.hs304_local_verdier_theory_exists

@@ -1,0 +1,18 @@
+-- Adapted from internal LOT o004/x0111 (continued by x1206), commit dd08984c.
+-- Needed algebra for the actual native measure; each leaf retains its source path.
+-- Accepted nilpotent-isometry proofs are imported, not copied.
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakProjector
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakProjectorForm
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakProjectorLifting
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakProjectorClasses
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakProjectorTransfer
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakSpectralMeasure
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakMeasureCovariance
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakNativeMeasure
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakNativeCovariance
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.MappedWeakMeasure
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.NativeRationalLinear
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.GermProjectorTransport
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.WeakConjugacy
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.AbsorptionComparison
+import Submission.Obl.hs304_concrete_character_measures.Evaluated.IdempotentDifference

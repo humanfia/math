@@ -1,0 +1,4 @@
+import Submission.Obl.br3_high_low_gram_decay.Frozen
+
+theorem Submission.br3_high_low_gram_decay : ∃ (χ : ℝ → ℝ) (A : ℝ), 1 ≤ A ∧ Continuous χ ∧ (∀ t : ℝ, 0 ≤ χ t) ∧ (∀ t : ℝ, |t| ≤ 2 → χ t = 1) ∧ (∀ t : ℝ, 3 ≤ |t| → χ t = 0) ∧ ∀ ρ K : ℝ, 0 < ρ → 4 ≤ K → K * ρ ≤ 1 → ∀ H : EuclideanSpace ℝ (Fin 2) → ℝ × ℝ → ℝ, (∀ (l : EuclideanSpace ℝ (Fin 2)) (y : ℝ × ℝ), H l y = (Set.Icc (-(2 * ρ)) (2 * ρ)).indicator (fun _ : ℝ => (1 : ℝ)) (y.2 - l 0 * y.1 - l 1) - (2 * ρ / (K * ρ - ρ / 2)) * (Set.Icc (-(K * ρ - ρ / 2)) (K * ρ - ρ / 2)).indicator (fun _ : ℝ => (1 : ℝ)) (y.2 - l 0 * y.1 - l 1)) → ∀ l l' : EuclideanSpace ℝ (Fin 2), (|l 0| ≤ 1 ∧ |l 1| ≤ 1) → (|l' 0| ≤ 1 ∧ |l' 1| ≤ 1) → (MeasureTheory.Integrable (fun y : ℝ × ℝ => χ y.1 * (H l y * H l' y)) MeasureTheory.volume ∧ |∫ y : ℝ × ℝ, χ y.1 * (H l y * H l' y)| ≤ A * (K * ρ) * (K * ρ / max (K * ρ) (dist l l')) ^ 3) :=
+  Submission.Obl.br3_high_low_gram_decay.frozen_gram_decay

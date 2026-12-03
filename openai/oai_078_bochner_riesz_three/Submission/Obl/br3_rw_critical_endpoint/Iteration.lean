@@ -1,0 +1,8 @@
+import Submission.Obl.br3_kt_critical_incidence.Iteration
+
+namespace Submission.Obl.br3_rw_critical_endpoint
+
+export Submission.Obl.br3_kt_critical_incidence
+  (high_low_iteration_on high_low_iteration high_low_iteration_on_powers)
+
+end Submission.Obl.br3_rw_critical_endpoint

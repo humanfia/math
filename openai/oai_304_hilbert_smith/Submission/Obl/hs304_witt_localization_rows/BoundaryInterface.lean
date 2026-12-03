@@ -1,0 +1,8 @@
+import Submission.Lib.HS304LocalizationBoundary
+
+namespace Submission.Obl.hs304_witt_localization_rows.Interface
+
+export Submission.Lib.HS304LocalizationBoundary
+  (ConeRepresentative ConePullbackInvariant BoundaryRelation IsBoundary)
+
+end Submission.Obl.hs304_witt_localization_rows.Interface

@@ -1,0 +1,12 @@
+-- Reuse the gate-accepted shared implementation, preserving the local API.
+import Submission.Lib.HS304OpenCoefficientTransport.CollapsePushIso
+import Submission.Obl.hs304_concrete_character_measures.CollapseComparison
+import Submission.Obl.hs304_concrete_character_measures.CollapseTopology
+import Submission.Obl.hs304_concrete_character_measures.OpenRestrictedPush
+
+namespace Submission.Obl.hs304_concrete_character_measures
+
+export Submission.Lib.HS304OpenCoefficientTransport
+  (push_restricted_map_isIso openCollapseCoefficientMap_isIso puncturedCollapseCoefficientMap_isIso collapse_puncturedCoefficientMap_isIso)
+
+end Submission.Obl.hs304_concrete_character_measures

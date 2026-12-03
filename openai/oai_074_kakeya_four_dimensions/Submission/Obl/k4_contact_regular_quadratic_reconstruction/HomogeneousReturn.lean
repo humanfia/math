@@ -1,0 +1,18 @@
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.HomogeneousCalibration
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.ReturnAssembly
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.SourceCoreAssembly
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.FrozenAdapter
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.TransferAdapter
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.PaletteReturn
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.FineNativeCaps
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.ShiftedPalette
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.NativeJetBudget
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Powers
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.CoreAbsorption
+
+/-!
+The original homogeneous reconstruction, with the second affine preparation
+exposed as an explicit interface. Deterministic mesh calibration lives in
+`HomogeneousCalibration`; the modules above assemble its mass and tolerance
+budgets in the original model.
+-/
