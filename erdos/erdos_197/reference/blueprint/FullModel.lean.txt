@@ -1,0 +1,151 @@
+module
+
+public import Blueprint.Descendants
+
+public section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace Erdos197
+
+structure RankLabel where
+  colour : Bool
+  realLower : ℚ
+  realUpper : ℚ
+  rankLower : ℚ
+  rankUpper : ℚ
+
+namespace RankLabel
+
+@[expose]
+def set {Phase : Type*} (label : RankLabel) : Set (RankedPhase Phase) :=
+  {entry | 0 < entry.1.1 ∧ entry.1.1 ∈ Ioo (label.realLower : ℝ) label.realUpper ∧
+    entry.2.1 = label.colour ∧ entry.2.2 ∈ Ioo (label.rankLower : ℝ) label.rankUpper}
+
+@[expose]
+noncomputable def entryWeight (label : RankLabel) (enumeration : Bool → ℕ → ℕ)
+    (scale : ℝ) (entry : ℤ) : ℝ := by
+  classical
+  exact if 0 < entry ∧ entry.toNat ∈ range (enumeration label.colour) ∧
+      (entry : ℝ) / scale ∈ Ioo (label.realLower : ℝ) label.realUpper ∧
+      enumerationRank (enumeration label.colour) scale
+        (Function.invFun (enumeration label.colour) entry.toNat) ∈
+          Ioo (label.rankLower : ℝ) label.rankUpper then 1 else 0
+
+@[expose]
+noncomputable def density (label : RankLabel) (model : EnumerationPhaseModel)
+    (point : ℝ × PhaseProduct) : ℝ :=
+  let restricted := (model.law : Measure (RankedPhase PhaseProduct)).restrict label.set
+  ((Measure.map Prod.fst restricted).rnDeriv (exponentialRealMeasure.prod model.haar) point).toReal
+
+end RankLabel
+
+namespace EnumerationPhaseModel
+
+@[expose]
+def CountsProgressions (model : EnumerationPhaseModel) (enumeration : Bool → ℕ → ℕ) : Prop :=
+  let base := (volume.restrict (Ioi (0 : ℝ))).prod model.haar
+  ∀ first middle last : RankLabel,
+    Tendsto (fun index ↦ (∑' pair : ℤ × ℤ,
+      first.entryWeight enumeration (model.scale index) pair.1 *
+        middle.entryWeight enumeration (model.scale index) pair.2 *
+        last.entryWeight enumeration (model.scale index) (progressionReflection pair.1 pair.2)) /
+          (model.scale index) ^ 2) atTop
+      (𝓝 (∫ pair, first.density model pair.1 * middle.density model pair.2 *
+        (Ioi (0 : ℝ)).indicator (fun _ ↦ last.density model (progressionReflection pair.1 pair.2))
+          (progressionReflection pair.1 pair.2).1 ∂base.prod base))
+
+@[expose]
+def IsFull (model : EnumerationPhaseModel) (enumeration : Bool → ℕ → ℕ) : Prop :=
+  model.Realizes enumeration ∧ model.CountsProgressions enumeration ∧
+    (∀ index, ∃ exponent : ℕ, model.scale index = (2 : ℝ) ^ exponent) ∧
+    (∀ (character : ℕ →₀ ℤ) (order : ℕ), 0 < order → ∃ root : ℕ →₀ ℤ,
+      ∀ phase ∈ model.group, order • phaseCharacter root phase = phaseCharacter character phase)
+
+@[expose]
+noncomputable def phaseColourLaw (model : EnumerationPhaseModel) (colour : Bool) :
+    Measure ((ℝ × PhaseProduct) × ℝ) :=
+  Measure.map (fun entry : RankedPhase PhaseProduct ↦ (entry.1, entry.2.2))
+    ((model.law : Measure (RankedPhase PhaseProduct)).restrict {entry | entry.2.1 = colour})
+
+instance (model : EnumerationPhaseModel) (colour : Bool) :
+    IsFiniteMeasure (model.phaseColourLaw colour) :=
+  ((model.law : Measure (RankedPhase PhaseProduct)).restrict
+    {entry | entry.2.1 = colour}).isFiniteMeasure_map _
+
+@[expose]
+noncomputable def phaseWeight (model : EnumerationPhaseModel) (colour : Bool)
+    (point : ℝ × PhaseProduct) : ℝ :=
+  ((Measure.map Prod.fst (model.phaseColourLaw colour)).rnDeriv
+    (exponentialRealMeasure.prod model.haar) point).toReal
+
+@[expose]
+noncomputable def phaseRank (model : EnumerationPhaseModel) (colour : Bool)
+    (point : ℝ × PhaseProduct) : ℝ :=
+  ∫ rank, rank ∂(model.phaseColourLaw colour).condKernel point
+
+theorem ae_condKernel_eq_dirac_and_not_isStrictlyBetween {enumeration : Bool → ℕ → ℕ}
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration) (colour : Bool) :
+    let base := exponentialRealMeasure.prod model.haar
+    (∀ᵐ point ∂base, 0 < model.phaseWeight colour point →
+      (model.phaseColourLaw colour).condKernel point = Measure.dirac (model.phaseRank colour point)) ∧
+    (∀ᵐ pair ∂base.prod base,
+      let last := progressionReflection pair.1 pair.2
+      0 < last.1 → 0 < model.phaseWeight colour pair.1 →
+        0 < model.phaseWeight colour pair.2 → 0 < model.phaseWeight colour last →
+          ¬ IsStrictlyBetween (model.phaseRank colour pair.1) (model.phaseRank colour pair.2)
+            (model.phaseRank colour last)) := by
+  sorry
+
+theorem exists_isFull_preserving_coordinates {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (scale : ℕ → ℝ) (hscale : ∀ index, ∃ exponent : ℕ, scale index = (2 : ℝ) ^ exponent)
+    (hdiverge : Tendsto scale atTop atTop) (prescribed : ℕ → PhaseProduct)
+    (hprescribed : HasPhaseRateDichotomy scale prescribed) :
+    ∃ (model : EnumerationPhaseModel) (subsequence coordinate : ℕ → ℕ),
+      model.IsFull enumeration ∧ StrictMono subsequence ∧
+      model.scale = scale ∘ subsequence ∧
+      ∀ index, projectPhase coordinate (model.frequency index) = prescribed (subsequence index) := by
+  sorry
+
+theorem exists_isFull {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour)) :
+    ∃ model : EnumerationPhaseModel, model.IsFull enumeration := by
+  sorry
+
+theorem exists_full_descendant_of_isDilationAccumulation {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    {limit : ProbabilityMeasure (RankedPhase PhaseProduct)}
+    (hlimit : IsDilationAccumulation model.law limit) :
+    ∃ (descendant : EnumerationPhaseModel) (coordinate : ℕ → ℕ),
+      descendant.IsFull enumeration ∧ IsPhaseFactor descendant model coordinate ∧
+      Measure.map (rankedPhaseProjection (projectPhase coordinate))
+        (descendant.law : Measure (RankedPhase PhaseProduct)) =
+          (limit : Measure (RankedPhase PhaseProduct)) := by
+  sorry
+
+theorem exists_full_common_descendant {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    (chain : ℕ → EnumerationPhaseModel) (hfull : ∀ index, (chain index).IsFull enumeration)
+    (hdescends : ∀ index, IsDescendant (chain (index + 1)) (chain index)) :
+    ∃ descendant : EnumerationPhaseModel, descendant.IsFull enumeration ∧
+      ∀ index, IsDescendant descendant (chain index) := by
+  sorry
+
+theorem exists_full_stability_maximal {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour)) :
+    ∃ model : EnumerationPhaseModel, model.IsFull enumeration ∧
+      ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+        stabilityMass descendant ≤ stabilityMass model := by
+  sorry
+
+end EnumerationPhaseModel
+
+end Erdos197

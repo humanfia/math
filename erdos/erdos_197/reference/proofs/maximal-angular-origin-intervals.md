@@ -1,0 +1,37 @@
+# Neither colour can have a common rank on its origin support at pure-seed residues
+
+**PROVED**
+
+Use the common Hausdorff subsequence of `pure-origin-middle-comparisons.md`. At almost every ordinary residue with positive conditional measure of an open pure origin colour, both colours have positive-measure pure origin sets. Neither colour has all its attainable origin ranks equal to one number at almost every phase in the fibre, permitting empty rank sets. For a dense real angular flow, the two colours have the same positive finite supremum of pure angular interval lengths, taken on generic kernel lines in that fibre.
+
+The assertion about both pure sets and the exclusion of two common ranks are in `pure-origin-middle-comparisons.md`. To exclude one common rank, we first give a geometric consequence of the exact tied midpoint tests.
+
+## Reflecting two different rank supports
+
+Fix a generic kernel phase in an unwrapped angular chart. Let $V$ be a bounded open interval almost everywhere pure in $D$ at the origin, of length $w>0$. Its singleton rank is a constant $R$ almost everywhere by the origin midpoint test. Write $P$ for the essential angular support of the set where $R$ is attainable in $D$, and $Q$ for the essential angular support of the set where some differing rank is attainable in $D$. Both are closed subsets of the real angular line. The first is nonempty since it includes $V$.
+
+Suppose $Q$ is nonempty. For any $p\in P$ and $q\in Q$, colour $D$ has no attainable origin rank at almost every angle in
+\[
+(2V-p)\cap(2V-q).
+\]
+Indeed, at a target angle in $2V-p$ the midpoint is in $V$ for a positive-measure set of eligible first angles near $p$ with rank $R$ attainable. The first tied test rules out a differing target rank. The same argument with first angles near $q$ and the other tied test rules out rank $R$ altogether at targets in $2V-q$. Fubini makes these conclusions valid up to angular null sets. Thus the intersection is pure in $1-D$ at the origin. If the distance between $P$ and $Q$ is at most $w$, such intersections give opposite pure intervals of lengths approaching at least $w$.
+
+If the distance between $P$ and $Q$ exceeds $w$, there is an open gap of length greater than $w$ with neither support. Choose a compact segment joining a point of $P$ to a point of $Q$, reversing its direction when needed. Take the first point of the second set in the segment and the last point of the first set before it. The gap between them has length at least the distance of the sets. It has neither origin rank type up to null sets and is pure in the opposite colour. We have proved that for each $\varepsilon>0$ there is an opposite pure angular interval of length at least $w-\varepsilon$ on the same kernel line.
+
+## Generic lines and width bounds
+
+Let $u$ be a continuous homomorphism with dense image in $G^0$ as in `wide-full-phases-and-origin-support.md`. If $G^0$ is trivial, a positive set of pure ordinary residues is already excluded by rescaling and the full-weight obstruction on phase cosets. Work on a residue fibre above $s$ when $G^0$ is nontrivial. Each nonempty relative open set is visited by the flow from every starting point within a bounded interval of time, with the bound independent of the starting point. The inverse translates of the open set cover the compact fibre, and one can use finitely many translates. The visiting times also have positive measure whenever they lie in the interior of the tested time interval. Thus a nonempty open pure set in one colour gives a finite upper bound for the lengths of almost-pure angular intervals in the other. Both colours have such open sets at almost every seed residue. Positivity of their conditional measures and Fubini give a positive length of a pure angular interval in each colour on some generic lines.
+
+Suppose the attainable origin ranks of one colour are not all equal at almost every phase of the fibre over $s$. There are two separated rational bins each meeting its origin rank sets on positive conditional Haar measure. For every measurable phase event $E$ of positive conditional measure on the fibre, almost every starting point meets $E$ on a positive measure of unwrapped angles along the flow. The zero set of
+\[
+\xi\longmapsto \int_{\mathbb R}e^{-|t|}\mathbf 1_E(\xi+u(t))\,dt
+\]
+is invariant under all flow translations, since the integrand weight is strictly positive. Haar translation continuity makes it invariant under the connected group. Its complement has positive measure by integration, so the zero set is null. In the angular chart the zero set is a union of whole unwrapped lines, giving the conclusion at almost every kernel phase. Apply this simultaneously to the countably many rank bin events. For any rank $R$ chosen on an almost-pure angular interval of the nonconstant colour, at least one of the two bins contains only values different from $R$. Hence the set $Q$ in the geometric argument is nonempty on every generic line used for that colour. This remains true for the intervals selected within that line.
+
+## Excluding exactly one common origin rank
+
+Suppose a positive-measure set of seed residues has one colour $C$ with common rank throughout its origin support and the other colour $D$ with nonconstant origin ranks. The common field is measurable by the origin rank on the $C$ pure seed. Use the transfer to the other pure colour in `pure-origin-middle-comparisons.md` on this residue set, with all $C$ pure origin phases as the seed. For almost every $s$ there and almost every pure $C$ phase $\xi$, the phase $2\xi-h_s$ is pure in $D$ at the origin. Here $h_s\in H$ has ordinary residue $s$. The transfer depends on the moving coordinate and applies to almost every phase above it. The affine map preserves Haar on the full residue fibre since doubling is onto on $G^0$. In unwrapped angular coordinates it doubles angular lengths and maps the kernel line by $F_s$ of `wide-full-phases-and-origin-support.md`. This map is nonsingular because doubling on $K\cap G^0$ has open image. We may take the generic kernel lines to remain generic under this map by removing inverse images of the countably many null exceptions. Then every interval almost everywhere pure in $C$ on such a line transfers to one almost everywhere pure in $D$ of twice the length on another generic line of the same residue.
+
+Fix a typical residue in this set. Let $L$ be the supremum of the lengths of almost-pure $D$ angular intervals over the eligible lines. It is positive and finite by the open pure sets and the width bounds. Choose an interval of length $w>3L/4$. Since $D$ has nonconstant origin ranks, the reflected or gap interval in $C$ has length at least $w-\varepsilon$ for arbitrarily small $\varepsilon>0$. Its transfer gives a $D$ interval of length at least $2(w-\varepsilon)>L$ on an eligible line. This contradicts the supremum. The choice can be made after fixing the residue and the conull set of lines. The countable midpoint tests extend to all almost-pure intervals by rational exhaustion.
+
+Both colours therefore have nonconstant origin ranks at almost every pure-seed residue. The length comparison in each direction makes their positive finite width suprema equal. In particular, for a pure interval of length $w$ near that common supremum $L$, its two essential rank supports $P,Q$ have distance at least $2w-L$. Otherwise the reflected opposite interval would exceed $L$. $\square$

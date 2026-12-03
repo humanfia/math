@@ -1,0 +1,94 @@
+module
+
+public import Blueprint.FullModel
+public import Mathlib.Algebra.Order.Floor.Ring
+
+public section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace Erdos197
+
+@[expose]
+noncomputable def annulusProportion (colour : Set ℕ) (lower upper scale : ℝ) : ℝ :=
+  letI := Classical.propDecidable
+  ((Finset.Icc (Nat.ceil (scale * lower)) (Nat.floor (scale * upper))).filter
+    (fun entry ↦ entry ∈ colour)).card / (scale * (upper - lower))
+
+theorem exists_pos_eventually_le_annulusProportion {lower upper : ℝ}
+    (hlower : 0 < lower) (hwide : 2 * lower < upper) :
+    ∃ bound : ℝ, 0 < bound ∧ ∀ enumeration : Bool → ℕ → ℕ,
+      IsEnumerationPartition enumeration →
+      (∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour)) →
+      ∀ colour, ∀ᶠ scale in atTop, bound ≤
+        annulusProportion (range (enumeration colour)) lower upper scale := by
+  sorry
+
+theorem exists_pos_eventually_le_annulusProportion_inter_of_isOpen {ι : Type*} [Finite ι]
+    (enumeration : Bool → ℕ → ℕ) (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {lower upper : ℝ} (hlower : 0 < lower) (hwide : 2 * lower < upper)
+    (frequency : ι → AddCircle (1 : ℝ)) {window : Set (ι → AddCircle (1 : ℝ))}
+    (hwindow : IsOpen window)
+    (hnonempty : (window ∩ closure (range (fun entry : ℤ ↦ entry • frequency))).Nonempty)
+    (colour : Bool) :
+    ∃ bound : ℝ, 0 < bound ∧ ∀ᶠ scale in atTop,
+      bound ≤ annulusProportion
+        (range (enumeration colour) ∩ {entry | entry • frequency ∈ window}) lower upper scale := by
+  sorry
+
+namespace EnumerationPhaseModel
+
+@[expose]
+noncomputable def bandColourLaw (law : Measure (RankedPhase PhaseProduct)) (colour : Bool)
+    (band : Set ℝ) : Measure (PhaseProduct × ℝ) :=
+  Measure.map (fun entry ↦ (entry.1.2, entry.2.2))
+    (law.restrict {entry | entry.1.1 ∈ band ∧ entry.2.1 = colour})
+
+@[expose]
+noncomputable def commonRankPhases (law : Measure (RankedPhase PhaseProduct)) (haar : Measure PhaseProduct)
+    [IsFiniteMeasure law] (colour : Bool)
+    (band : Set ℝ) : Set PhaseProduct :=
+  let marginal := bandColourLaw law colour band
+  letI : IsFiniteMeasure marginal :=
+    (law.restrict {entry | entry.1.1 ∈ band ∧ entry.2.1 = colour}).isFiniteMeasure_map _
+  {phase | 0 < (Measure.map Prod.fst marginal).rnDeriv haar phase ∧
+    ∃ value : ℝ, ∀ᵐ rank ∂marginal.condKernel phase, rank = value}
+
+@[expose]
+noncomputable def ordinaryLaw (model : EnumerationPhaseModel) :
+    Measure (RankedPhase PhaseProduct) :=
+  Measure.map (rankedPhaseProjection (projectPhase model.ordinaryCoordinate))
+    (model.law : Measure (RankedPhase PhaseProduct))
+
+instance (model : EnumerationPhaseModel) : IsFiniteMeasure model.ordinaryLaw :=
+  (model.law : Measure (RankedPhase PhaseProduct)).isFiniteMeasure_map _
+
+@[expose]
+noncomputable def ordinaryHaar (model : EnumerationPhaseModel) : Measure PhaseProduct :=
+  Measure.map (projectPhase model.ordinaryCoordinate) model.haar
+
+theorem ordinaryHaar_commonRankPhases_inter_eq_zero {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    {lower upper : ℝ} (hlower : 0 < lower) (hwide : 8 * lower < upper) :
+    model.ordinaryHaar (commonRankPhases model.ordinaryLaw model.ordinaryHaar false (Ioo lower upper) ∩
+      commonRankPhases model.ordinaryLaw model.ordinaryHaar true (Ioo lower upper)) = 0 := by
+  sorry
+
+theorem ae_pos_conditional_joint_stability {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (hmaximal : ∀ descendant, descendant.IsFull enumeration → IsDescendant descendant model →
+      stabilityMass descendant ≤ stabilityMass model) :
+    let stableMass := Measure.map (projectPhase model.ordinaryCoordinate)
+      (model.haar.restrict (model.stablePhases false ∩ model.stablePhases true))
+    ∀ᵐ residue ∂model.ordinaryHaar, 0 < stableMass.rnDeriv model.ordinaryHaar residue := by
+  sorry
+
+end EnumerationPhaseModel
+
+end Erdos197

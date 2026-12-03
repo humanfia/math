@@ -1,0 +1,52 @@
+module
+
+public import Blueprint.ResidueSections
+public import Blueprint.SectionGeometry
+
+public section
+
+open MeasureTheory Set
+open scoped ENNReal
+
+namespace Erdos197.EnumerationPhaseModel
+
+@[expose]
+def shiftOrbitClosure (model : EnumerationPhaseModel) : Set PhaseProduct :=
+  closure (range (fun iterate : ℤ ↦ iterate • model.shift))
+
+theorem ae_phaseWeight_add_le_one_of_phaseRank_lt {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    (orbitHaar : Measure PhaseProduct) (hmass : orbitHaar univ = 1)
+    (hsupport : ∀ᵐ phase ∂orbitHaar, phase ∈ model.shiftOrbitClosure)
+    (hhaar : ∀ phase ∈ model.shiftOrbitClosure,
+      Measure.map (fun value ↦ phase + value) orbitHaar = orbitHaar)
+    (colour : Bool) :
+    ∀ᵐ sample ∂(exponentialRealMeasure.prod model.haar).prod orbitHaar,
+      let source := sample.1
+      let target := (2 * source.1, 2 • source.2 - sample.2)
+      model.phaseRank colour source < model.phaseRank colour target →
+        model.phaseWeight colour source + model.phaseWeight colour target ≤ 1 := by
+  sorry
+
+theorem not_exists_stationary_halfArc {enumeration : Bool → ℕ → ℕ}
+    (hpartition : IsEnumerationPartition enumeration)
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hmodel : model.IsFull enumeration)
+    {lower upper : ℝ} (hlower : 0 < lower) (hwide : 2 * lower < upper) (colour : Bool)
+    (character : ℕ →₀ ℤ)
+    (hcharacter : ∃ phase ∈ connectedComponent (0 : model.group),
+      phaseCharacter character (phase : PhaseProduct) ≠ 0) :
+    ¬ ∃ (residues : Set PhaseProduct) (cut : PhaseProduct → ℝ),
+      MeasurableSet residues ∧ model.ordinaryHaar residues ≠ 0 ∧ Measurable cut ∧
+      ∀ᵐ point ∂((volume.restrict (Ioo lower upper)).prod model.haar),
+        let residue := projectPhase model.ordinaryCoordinate point.2
+        residue ∈ residues →
+          (phaseCharacter character point.2 ∈ halfArc (cut residue) →
+            model.phaseWeight colour point = 1) ∧
+          (phaseCharacter character point.2 ∉ halfArc (cut residue) →
+            model.phaseWeight colour point = 0) := by
+  sorry
+
+end Erdos197.EnumerationPhaseModel

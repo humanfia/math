@@ -1,0 +1,99 @@
+module
+
+public import Blueprint.FullModel
+public import Blueprint.SectionGeometry
+
+public section
+
+open MeasureTheory Set
+
+namespace Erdos197
+
+theorem ae_isExtremalOrConstant_of_ae_independent_reflection
+    {Group : Type*} [AddCommGroup Group] [TopologicalSpace Group] [IsTopologicalAddGroup Group]
+    [LocallyCompactSpace Group] [T2Space Group] [SecondCountableTopology Group]
+    [MeasurableSpace Group] [BorelSpace Group] (haar : Measure Group) [haar.IsAddHaarMeasure]
+    {firstSupport middleSupport lastSupport : Set Group}
+    (hfirstSupport : MeasurableSet firstSupport) (hmiddleSupport : MeasurableSet middleSupport)
+    (hlastSupport : MeasurableSet lastSupport) {firstRank middleRank lastRank : Group → ℝ}
+    (hfirstRank : Measurable firstRank) (hmiddleRank : Measurable middleRank)
+    (hlastRank : Measurable lastRank)
+    (hfirstTie : ∀ value : ℝ,
+      haar {point ∈ firstSupport ∩ middleSupport |
+        firstRank point = value ∧ middleRank point = value} = 0)
+    (hlastTie : ∀ value : ℝ,
+      haar {point ∈ middleSupport ∩ lastSupport |
+        middleRank point = value ∧ lastRank point = value} = 0)
+    (hindependent : ∀ᵐ pair ∂haar.prod haar,
+      let last := progressionReflection pair.1 pair.2
+      pair.1 ∈ firstSupport → pair.2 ∈ middleSupport → last ∈ lastSupport →
+        ¬ IsStrictlyBetween (firstRank pair.1) (middleRank pair.2) (lastRank last)) :
+    ∀ᵐ point ∂haar, point ∈ firstSupport → point ∈ middleSupport → point ∈ lastSupport →
+      IsExtremalOrConstant (firstRank point) (middleRank point) (lastRank point) := by
+  sorry
+
+namespace EnumerationPhaseModel
+
+@[expose]
+def HasRealSectionRankRule (model : EnumerationPhaseModel) (colour : Bool) : Prop :=
+  ∀ᵐ phase ∂model.haar,
+    ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+      let first := (pair.1, phase)
+      let middle := (pair.2, phase)
+      let last := progressionReflection first middle
+      0 < first.1 → 0 < middle.1 → 0 < last.1 →
+        0 < model.phaseWeight colour first → 0 < model.phaseWeight colour middle →
+          0 < model.phaseWeight colour last →
+            IsExtremalOrConstant (model.phaseRank colour first) (model.phaseRank colour middle)
+              (model.phaseRank colour last)
+
+theorem hasRealSectionRankRule_of_rankedLaw {model : EnumerationPhaseModel} (colour : Bool)
+    (hclosed : IsClosed (model.group : Set PhaseProduct)) (hmass : model.haar univ = 1)
+    (hsupport : ∀ᵐ phase ∂model.haar, phase ∈ model.group)
+    (hhaar : ∀ phase ∈ model.group,
+      Measure.map (fun value ↦ phase + value) model.haar = model.haar)
+    (hbase : Measure.map Prod.fst (model.law : Measure (RankedPhase PhaseProduct)) =
+      exponentialRealMeasure.prod model.haar)
+    (hatomless : ∀ rank : ℝ,
+      rankedColourMarginal (model.law : Measure (RankedPhase PhaseProduct)) colour {rank} = 0)
+    (hpointMass : ∀ᵐ point ∂exponentialRealMeasure.prod model.haar,
+      0 < model.phaseWeight colour point →
+        (model.phaseColourLaw colour).condKernel point =
+          Measure.dirac (model.phaseRank colour point))
+    (hindependent :
+      let base := exponentialRealMeasure.prod model.haar
+      ∀ᵐ pair ∂base.prod base,
+        let last := progressionReflection pair.1 pair.2
+        0 < last.1 → 0 < model.phaseWeight colour pair.1 →
+          0 < model.phaseWeight colour pair.2 → 0 < model.phaseWeight colour last →
+            ¬ IsStrictlyBetween (model.phaseRank colour pair.1) (model.phaseRank colour pair.2)
+              (model.phaseRank colour last)) : model.HasRealSectionRankRule colour := by
+  sorry
+
+theorem hasRealSectionRankRule_of_isFull {enumeration : Bool → ℕ → ℕ}
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hfull : model.IsFull enumeration) (colour : Bool) :
+    model.HasRealSectionRankRule colour := by
+  sorry
+
+theorem ae_isExtremalOrConstant_on_flow_of_isFull {enumeration : Bool → ℕ → ℕ}
+    (havoid : ∀ colour, ¬ HasMonotoneThreeTermAP (enumeration colour))
+    {model : EnumerationPhaseModel} (hfull : model.IsFull enumeration) (colour : Bool)
+    (flow : ℝ →+ PhaseProduct) (hflow : Continuous flow)
+    (himage : ∀ time, flow time ∈ model.group)
+    (hnonzero : ∃ (character : ℕ →₀ ℤ) (rate : ℝ), rate ≠ 0 ∧ ∀ time : ℝ,
+      phaseCharacter character (flow time) = ((rate * time : ℝ) : AddCircle (1 : ℝ))) :
+    ∀ᵐ sample ∂exponentialRealMeasure.prod model.haar,
+      ∀ᵐ pair ∂(volume : Measure ℝ).prod volume,
+        let first := (sample.1, sample.2 + flow pair.1)
+        let middle := (sample.1, sample.2 + flow pair.2)
+        let last := (sample.1, sample.2 + flow (2 * pair.2 - pair.1))
+        0 < model.phaseWeight colour first → 0 < model.phaseWeight colour middle →
+          0 < model.phaseWeight colour last →
+            IsExtremalOrConstant (model.phaseRank colour first) (model.phaseRank colour middle)
+              (model.phaseRank colour last) := by
+  sorry
+
+end EnumerationPhaseModel
+
+end Erdos197

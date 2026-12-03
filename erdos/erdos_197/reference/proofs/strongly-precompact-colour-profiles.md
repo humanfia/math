@@ -1,0 +1,42 @@
+# Colour profiles cannot be strongly precompact under dilation
+
+**PROVED**
+
+Suppose a two-colouring of $\mathbb N$ admits an AP-free enumeration of each colour. Then its real colour functions $x\mapsto c(\lceil 2^k x\rceil)$ for $k\ge0$ are not relatively compact in local $L^1$ on the positive reals.
+
+## Obtaining one shared rank function
+
+Assume relative compactness. Every rank limit then has a deterministic real colour profile equal to a strong limit of the step functions. The weak real marginal of the rank limit agrees with the weak limit of the step functions, so any strong subsequential limit gives the same profile. The dyadic rescalings of this profile lie in the closure of the family of step functions. Rescale a strongly convergent subsequence by the fixed dyadic factor and note that this just shifts the exponents. Thus these rescalings also constitute a relatively compact family.
+
+Apply `near-maximal-real-rank-components.md` to a real profile. The case without pure intervals is already excluded. Take the near-maximal pure intervals $I_j=(a_j,b_j)$ with their rank components $(u_j,v_j)$ and pass to a subsequence of one colour $C$. Use positive dyadic factors $s_j$ comparable to $a_j\sqrt{u_j/a_j+1/j}$. The intervals $(u_j/s_j,v_j/s_j)$ eventually contain every compact positive real band. The profile rescalings converge locally in $L^1$ along a subsequence by relative compactness. Apply `shared-ranks-under-secondary-scaling.md` to the points of colour $C$ in these components. The result has one common binary phase rank function for $C$ throughout its support. It still has a deterministic real colour profile with relatively compact dyadic rescalings. We work with this new model, calling the other colour $D$.
+
+The set $C$ of real points of colour $C$ is disjoint from $2C$ up to null sets. Otherwise the rank separation at a same-colour double in `binary-ranks-for-real-colour-profiles.md` would place a nonconstant phase rank law wholly below itself. In particular both $2x$ and $x/2$ have colour $D$ for almost every $x\in C$.
+
+## Comparing the ranks of the two opposite images
+
+Refine the levels of $C$ by the pair of phase rank functions at $x/2$ and $2x$ in colour $D$. Keep the usual levels of $D$, defined by equality of their phase rank functions. Each level remains reflection-closed in its own colour. For a progression with two adjacent terms in a refined level of $C$ and the third in $C$, halve and double it. Both are progressions of colour $D$, so adjacent ties force equality of all three ranks at both scales for almost every phase. Each pure interval of colour $C$ lies in one refined level, since its half and double are pure intervals of colour $D$. Pure intervals in $D$ have a common phase rank as before.
+
+If there are no pure intervals, use the no-pure-interval conclusion again. Otherwise use the geometric near-maximal component argument of `near-maximal-real-rank-components.md` with the refined levels. The supremum $R$ of the pure ratios satisfies $1<R\le 8/5$ by `wide-pure-intervals-in-real-colour-profiles.md`. Obtain pure intervals $I_j=(a_j,b_j)$ and components $(u_j,v_j)$ as before, with $u_j/a_j\to0$ and $\liminf v_j/a_j\ge 2R$. If a subsequence has colour $D$, a further scaling by factors $s_j$ as in the first part retains a common phase rank on all of $D$. It also retains the existing common phase rank on $C$, using the simultaneous version of the secondary scaling lemma. This contradicts `phase-independent-colours-with-binary-ranks.md`.
+
+We may thus take the near-maximal intervals in $C$. For each $j$ the phase rank functions $K_-$ and $K_+$ on $I_j/2$ and $2I_j$ determine the refined level of $I_j$. If they differ, the reflection interval $(2I_j-I_j)/2$ cannot contain any positive measure of points of $D$ with function $K_+$. Its points of colour $D$ all have function $K_-$ by reflection closure from the pure interval $I_j/2$. For almost every point of colour $C$ in the component $(u_j,v_j)$, the double is in $D$ and has function $K_+$. Consequently the interval $(2I_j-I_j)/4$, which lies in $(u_j,v_j)$ for large $j$, must be pure in $D$. Its endpoint ratio tends to $(2R-1)/(2-R)>R$. The containment uses $u_j/a_j\to0$, $\liminf v_j/a_j\ge 2R$, and $R<2$. The ratio contradiction shows $K_-=K_+$ for all sufficiently late intervals.
+
+In this component the images by halving and doubling of all its points of colour $C$ therefore share a single rank function of colour $D$. Apply `shared-ranks-under-secondary-scaling.md` once more at factors $s_j$ as above. Use the full support of $C$ and the union of the two images of its support in the growing component. The rescaled regions converge locally in measure to $C$ and $C/2\cup2C$ of the new real profile. This follows from strong convergence of the colour profiles and exhaustion of the compact bands by the scaled components. We obtain a model in which $C$ still has a single phase rank and the set $C/2\cup2C$ is in one level $P$ of colour $D$.
+
+## The last real reflection constraint
+
+The essential infimum of $P$ is zero because it contains $C/2$. The colour $C$ has positive measure arbitrarily close to zero by `dense-annuli-obstruction.md`. Almost every $x\in P$ has $2x$ in $C$. To prove this, if a bounded positive-measure subset $X\subset P$ had doubles in $D$, almost all its doubles would be outside $P$ by the same-colour rank separation. For every sufficiently small $f>0$ the overlap of $X+f/2$ with $P$ has positive measure, by translation continuity and $X\subset P$. There is a positive-measure set of such $f$ in $P$. The pairs $(f,x+f/2)$ for $x\in X$ and $x+f/2\in P$ violate reflection closure, since their reflections are $2x\in D\setminus P$. The change of variables from $(x,f)$ to the pair is invertible.
+
+We have $2P=C$ up to null sets since $C/2\subset P$, and $4C\subset C$ since $2C\subset P$. Dilation of the reflection rule for $P$ now gives
+\[
+2y-x\in C\cup2C
+\quad\text{for almost every }(x,y)\in C^2\text{ with }2y-x>0.
+\]
+In fact $x/2,y/2$ are in $P$, so their positive reflection is in $P$ or is in colour $C$.
+
+Write $F=C\cup2C$ and $E=(0,\infty)\setminus F$. We have $2F\subset F$, so $E/2\subset E$. If $E$ has positive measure, there are arbitrarily small positive $h$ in $E/2$ at which translation by $h$ cannot exchange $C$ and $2C$ except on a null set. To verify this, for almost every $h\in E/2$, if $x\in C$ and $x+h\in2C$ then the two points $x,(x+h)/2$ of $C$ reflect to $h\in E$. If $x\in2C$ and $x+h\in C$ then the two points $2x,x+h$ of $C$ reflect to $2h\in E$. Each change of variables in the two free arguments is invertible, so the preceding reflection rule excludes both types for almost every $h$. Positive measure of such $h$ arbitrarily close to zero follows by halving a positive-measure part of $E$ repeatedly.
+
+On any open interval inside $F$ up to null sets, the indicator of $C$ is therefore constant almost everywhere. It is invariant under a sequence of positive shifts $h_n\to0$ whenever both arguments lie in the interval. For any fixed interior shift, use multiples of $h_n$ approaching it. The intermediate arguments stay in the interval, and the comparisons hold after discarding a finite union of null sets for each multiple. Translation continuity then gives invariance for the fixed shift on every compact subinterval where both arguments are interior. Fubini gives equality at almost every pair of points of the interval.
+
+There is a nonempty interval in $F$ up to null sets. Choose bounded positive-measure subsets of $C$ in a small band so that their reflections are positive. The convolution of twice one subset with the negative of the other is continuous and positive on some open interval. Reflection closure into $F$ makes that interval full in $F$. By the last paragraph it is pure in $C$ or in $2C$. Halving if needed yields a pure interval $I$ in $C$. Its open reflection interval $2I-I$, restricted to positive values, is full in $F$. As it contains $I$, it is pure in $C$ by the same invariance. Iterate. Before reaching zero the length triples around the same centre at every step. Eventually an interval has endpoint ratio greater than two or reaches zero. This contradicts the disjointness of $C$ and $2C$. Thus $E$ is null.
+
+Now $2C$ is the whole colour $D$ up to null sets. Doubling the partition gives $4C=C$ up to null sets, and the profile flips on doubling. This contradicts `doubling-flips-real-profiles.md`. $\square$
