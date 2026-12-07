@@ -4,27 +4,29 @@ Machine-checked mathematical proofs formalized in Lean 4.
 
 ## Contents
 
+Every project is a directory `<source>/<project>-lean<version>`, the version being that of its `lean-toolchain`; ports of others' work are under `_ports/<source>/<project>-lean<version>`.
+
 ### Erdős Problems (`erdos/`)
 
 | Problem | Directory | Result | Toolchain | Verification |
 |---|---|---|---|---|
-| [Erdős Problem #197](erdos/erdos_197/README.md) | `erdos/erdos_197/` | Disproof: `ℕ` cannot be partitioned into two sets each admitting a permutation without monotone 3-term arithmetic progressions (`erdos_197` in `Challenge.lean` / `Solution.lean`). | Lean `v4.36.0` + Mathlib (`fc4f59e5`) | 323 `.lean` files, 0 `sorry`, 0 `native_decide`, standard axioms only (`propext`, `Quot.sound`, `Classical.choice`), verified by both Lean 4 kernel and `nanoda`. |
-| [Erdős Problem #352](erdos/erdos_352/README.md) | `erdos/erdos_352/` | Proof: there is an absolute constant $C > 0$ such that every measurable planar set $A \subseteq \mathbb{R}^2$ avoiding triangles of area $a > 0$ satisfies $|A| \le Ca$; in particular every measurable planar set of large enough measure contains a unit-area triangle. | Lean `v4.35.0-rc3` + Mathlib `v4.35.0-rc3` | 109 `.lean` files, 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). |
+| [Erdős Problem #197](erdos/erdos_197-lean4.36.0/README.md) | `erdos/erdos_197-lean4.36.0/` | Disproof: `ℕ` cannot be partitioned into two sets each admitting a permutation without monotone 3-term arithmetic progressions (`erdos_197` in `Challenge.lean` / `Solution.lean`). | Lean `v4.36.0` + Mathlib (`fc4f59e5`) | 323 `.lean` files, 0 `sorry`, 0 `native_decide`, standard axioms only (`propext`, `Quot.sound`, `Classical.choice`), verified by both Lean 4 kernel and `nanoda`. |
+| [Erdős Problem #352](erdos/erdos_352-lean4.35.0-rc3/README.md) | `erdos/erdos_352-lean4.35.0-rc3/` | Proof: there is an absolute constant $C > 0$ such that every measurable planar set $A \subseteq \mathbb{R}^2$ avoiding triangles of area $a > 0$ satisfies $|A| \le Ca$; in particular every measurable planar set of large enough measure contains a unit-area triangle. | Lean `v4.35.0-rc3` + Mathlib `v4.35.0-rc3` | 109 `.lean` files, 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). |
 
 ### OpenAI Math Problems (`openai/`)
 
-Eight Lean 4 formal proofs from our `hmzprover/lean-check-24` verified proof collection (all Lean `v4.35.0-rc3`). Where a problem also has an earlier version here, its directory carries the Lean version as a suffix:
+Eight Lean 4 formal proofs from our `hmzprover/lean-check-24` verified proof collection (all Lean `v4.35.0-rc3`). Each directory name ends in its Lean version:
 
 | Problem | Directory | Lean Files |
 |---|---|--:|
-| OAI #074 — Kakeya Conjecture in 4 Dimensions | [`openai/oai_074_kakeya_four_dimensions/`](openai/oai_074_kakeya_four_dimensions/README.md) | 10,278 |
-| OAI #078 — Bochner–Riesz Conjecture in $\mathbb{R}^3$ | [`openai/oai_078_bochner_riesz_three/`](openai/oai_078_bochner_riesz_three/README.md) | 3,413 |
+| OAI #074 — Kakeya Conjecture in 4 Dimensions | [`openai/oai_074_kakeya_four_dimensions-lean4.35.0-rc3/`](openai/oai_074_kakeya_four_dimensions-lean4.35.0-rc3/README.md) | 10,278 |
+| OAI #078 — Bochner–Riesz Conjecture in $\mathbb{R}^3$ | [`openai/oai_078_bochner_riesz_three-lean4.35.0-rc3/`](openai/oai_078_bochner_riesz_three-lean4.35.0-rc3/README.md) | 3,413 |
 | OAI #101 — Simplex Isotropic Constant | [`openai/oai_101_simplex_isotropic_constant-lean4.35.0-rc3/`](openai/oai_101_simplex_isotropic_constant-lean4.35.0-rc3/README.md) | 688 |
 | OAI #259 — Group Without Fixed Price | [`openai/oai_259_group_without_fixed_price-lean4.35.0-rc3/`](openai/oai_259_group_without_fixed_price-lean4.35.0-rc3/README.md) | 302 |
 | OAI #284 — Quartic Randomized vs. Quantum Query Separation | [`openai/oai_284_quartic_randomized_quantum_query-lean4.35.0-rc3/`](openai/oai_284_quartic_randomized_quantum_query-lean4.35.0-rc3/README.md) | 299 |
-| OAI #304 — Hilbert–Smith Conjecture (Every Finite Dimension) | [`openai/oai_304_hilbert_smith/`](openai/oai_304_hilbert_smith/README.md) | 3,115 |
+| OAI #304 — Hilbert–Smith Conjecture (Every Finite Dimension) | [`openai/oai_304_hilbert_smith-lean4.35.0-rc3/`](openai/oai_304_hilbert_smith-lean4.35.0-rc3/README.md) | 3,115 |
 | OAI #332 — Metric Markov Cotype $L^1$ | [`openai/oai_332_metric_markov_cotype_l1-lean4.35.0-rc3/`](openai/oai_332_metric_markov_cotype_l1-lean4.35.0-rc3/README.md) | 17 |
-| OAI #377 — $\infty$-Harmonic Functions $C^{1,\alpha}$ Regularity | [`openai/oai_377_infinity_harmonic_c1alpha/`](openai/oai_377_infinity_harmonic_c1alpha/README.md) | 259 |
+| OAI #377 — $\infty$-Harmonic Functions $C^{1,\alpha}$ Regularity | [`openai/oai_377_infinity_harmonic_c1alpha-lean4.35.0-rc3/`](openai/oai_377_infinity_harmonic_c1alpha-lean4.35.0-rc3/README.md) | 259 |
 
 Earlier versions of the same proofs, on Lean `v4.33.0` (the roots before the port to `v4.35.0-rc3`):
 
@@ -48,22 +50,22 @@ integrity checks, and commands to check one or all files.
 
 Putnam 2025, one Lean-Eval-style workspace per problem, statements from PutnamBench unchanged (Lean `v4.33.0`):
 
-- [`putnam/putnam_2025_a1/`](putnam/putnam_2025_a1/)
-- [`putnam/putnam_2025_a2/`](putnam/putnam_2025_a2/)
-- [`putnam/putnam_2025_a3/`](putnam/putnam_2025_a3/)
-- [`putnam/putnam_2025_a4/`](putnam/putnam_2025_a4/)
-- [`putnam/putnam_2025_a5/`](putnam/putnam_2025_a5/)
-- [`putnam/putnam_2025_a6/`](putnam/putnam_2025_a6/)
-- [`putnam/putnam_2025_b1/`](putnam/putnam_2025_b1/)
-- [`putnam/putnam_2025_b2/`](putnam/putnam_2025_b2/)
-- [`putnam/putnam_2025_b3/`](putnam/putnam_2025_b3/)
-- [`putnam/putnam_2025_b4/`](putnam/putnam_2025_b4/)
-- [`putnam/putnam_2025_b5/`](putnam/putnam_2025_b5/)
-- [`putnam/putnam_2025_b6/`](putnam/putnam_2025_b6/)
+- [`putnam/putnam_2025_a1-lean4.33.0/`](putnam/putnam_2025_a1-lean4.33.0/)
+- [`putnam/putnam_2025_a2-lean4.33.0/`](putnam/putnam_2025_a2-lean4.33.0/)
+- [`putnam/putnam_2025_a3-lean4.33.0/`](putnam/putnam_2025_a3-lean4.33.0/)
+- [`putnam/putnam_2025_a4-lean4.33.0/`](putnam/putnam_2025_a4-lean4.33.0/)
+- [`putnam/putnam_2025_a5-lean4.33.0/`](putnam/putnam_2025_a5-lean4.33.0/)
+- [`putnam/putnam_2025_a6-lean4.33.0/`](putnam/putnam_2025_a6-lean4.33.0/)
+- [`putnam/putnam_2025_b1-lean4.33.0/`](putnam/putnam_2025_b1-lean4.33.0/)
+- [`putnam/putnam_2025_b2-lean4.33.0/`](putnam/putnam_2025_b2-lean4.33.0/)
+- [`putnam/putnam_2025_b3-lean4.33.0/`](putnam/putnam_2025_b3-lean4.33.0/)
+- [`putnam/putnam_2025_b4-lean4.33.0/`](putnam/putnam_2025_b4-lean4.33.0/)
+- [`putnam/putnam_2025_b5-lean4.33.0/`](putnam/putnam_2025_b5-lean4.33.0/)
+- [`putnam/putnam_2025_b6-lean4.33.0/`](putnam/putnam_2025_b6-lean4.33.0/)
 
 ### Lean-Eval problems (`lean-eval/`)
 
-Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval) benchmark, each a complete Lean-Eval workspace (trusted files `Challenge.lean`, `Solution.lean`, `WorkspaceTest.lean` from the benchmark; the proof in `Submission.lean` and `Submission/`). A proof of every problem here is also published in [`humanfia-lab/lean-eval-source`](https://huggingface.co/datasets/humanfia-lab/lean-eval-source); the other directories of the same problem are our ports of it to other Lean versions. A problem with more than one Lean version has one directory per version, `<problem>-lean<version>`. Build with `lake exe cache get && lake build`.
+Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval) benchmark, each a complete Lean-Eval workspace (trusted files `Challenge.lean`, `Solution.lean`, `WorkspaceTest.lean` from the benchmark; the proof in `Submission.lean` and `Submission/`). A proof of every problem here is also published in [`humanfia-lab/lean-eval-source`](https://huggingface.co/datasets/humanfia-lab/lean-eval-source); the other directories of the same problem are our ports of it to other Lean versions. A problem with more than one Lean version has one directory per version; every directory is `<problem>-lean<version>`. Build with `lake exe cache get && lake build`.
 
 407 workspaces:
 
@@ -132,7 +134,7 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/compact_group_semisimple-lean4.36.0/`](lean-eval/compact_group_semisimple-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/contractibleSpace_houseWithTwoRooms-lean4.32.0-rc1/`](lean-eval/contractibleSpace_houseWithTwoRooms-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/contractibleSpace_houseWithTwoRooms-lean4.36.0/`](lean-eval/contractibleSpace_houseWithTwoRooms-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/conway_knot_not_smoothly_slice/`](lean-eval/conway_knot_not_smoothly_slice/) | `v4.36.0` |
+| [`lean-eval/conway_knot_not_smoothly_slice-lean4.36.0/`](lean-eval/conway_knot_not_smoothly_slice-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/conway_schneeberger_fifteen-lean4.33.0/`](lean-eval/conway_schneeberger_fifteen-lean4.33.0/) | `v4.33.0` |
 | [`lean-eval/conway_schneeberger_fifteen-lean4.34.0/`](lean-eval/conway_schneeberger_fifteen-lean4.34.0/) | `v4.34.0` |
 | [`lean-eval/conway_schneeberger_fifteen-lean4.36.0/`](lean-eval/conway_schneeberger_fifteen-lean4.36.0/) | `v4.36.0` |
@@ -151,14 +153,14 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/def_hole_example-lean4.36.0/`](lean-eval/def_hole_example-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/dehn_sommerville-lean4.32.0-rc1/`](lean-eval/dehn_sommerville-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/dehn_sommerville-lean4.36.0/`](lean-eval/dehn_sommerville-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/derived_solidification_free_CW_homology/`](lean-eval/derived_solidification_free_CW_homology/) | `v4.36.0` |
+| [`lean-eval/derived_solidification_free_CW_homology-lean4.36.0/`](lean-eval/derived_solidification_free_CW_homology-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.32.0-rc1/`](lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.36.0/`](lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/duffin_schaeffer-lean4.33.0/`](lean-eval/duffin_schaeffer-lean4.33.0/) | `v4.33.0` |
 | [`lean-eval/duffin_schaeffer-lean4.36.0/`](lean-eval/duffin_schaeffer-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.32.0-rc1/`](lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.36.0/`](lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/e8_irrep_tensor_square_decomp/`](lean-eval/e8_irrep_tensor_square_decomp/) | `v4.32.0-rc1` |
+| [`lean-eval/e8_irrep_tensor_square_decomp-lean4.32.0-rc1/`](lean-eval/e8_irrep_tensor_square_decomp-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/entropy_dimension_lyapunov-lean4.32.0-rc1/`](lean-eval/entropy_dimension_lyapunov-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/entropy_dimension_lyapunov-lean4.36.0/`](lean-eval/entropy_dimension_lyapunov-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/equichordal_point_unique-lean4.33.0/`](lean-eval/equichordal_point_unique-lean4.33.0/) | `v4.33.0` |
@@ -303,7 +305,7 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/margulis_ruelle-lean4.36.0/`](lean-eval/margulis_ruelle-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/martinet_totally_real_towers-lean4.34.0/`](lean-eval/martinet_totally_real_towers-lean4.34.0/) | `v4.34.0` |
 | [`lean-eval/martinet_totally_real_towers-lean4.36.0/`](lean-eval/martinet_totally_real_towers-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/mazur_torsion/`](lean-eval/mazur_torsion/) | `v4.36.0` |
+| [`lean-eval/mazur_torsion-lean4.36.0/`](lean-eval/mazur_torsion-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.32.0-rc1/`](lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.36.0/`](lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/mergelyan_theorem-lean4.32.0-rc1/`](lean-eval/mergelyan_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
@@ -460,10 +462,10 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/wallpaper_groups_17-lean4.32.0-rc1/`](lean-eval/wallpaper_groups_17-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/wallpaper_groups_17-lean4.32.2/`](lean-eval/wallpaper_groups_17-lean4.32.2/) | `v4.32.2` |
 | [`lean-eval/wallpaper_groups_17-lean4.36.0/`](lean-eval/wallpaper_groups_17-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/watanabe_four_dim_smale_disproof/`](lean-eval/watanabe_four_dim_smale_disproof/) | `v4.36.0` |
+| [`lean-eval/watanabe_four_dim_smale_disproof-lean4.36.0/`](lean-eval/watanabe_four_dim_smale_disproof-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/weak_morse_inequality-lean4.33.0/`](lean-eval/weak_morse_inequality-lean4.33.0/) | `v4.33.0` |
 | [`lean-eval/weak_morse_inequality-lean4.36.0/`](lean-eval/weak_morse_inequality-lean4.36.0/) | `v4.36.0` |
-| [`lean-eval/weinstein_conjecture_dim3/`](lean-eval/weinstein_conjecture_dim3/) | `v4.36.0` |
+| [`lean-eval/weinstein_conjecture_dim3-lean4.36.0/`](lean-eval/weinstein_conjecture_dim3-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/wieferich_g_three-lean4.32.2/`](lean-eval/wieferich_g_three-lean4.32.2/) | `v4.32.2` |
 | [`lean-eval/wieferich_g_three-lean4.36.0/`](lean-eval/wieferich_g_three-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/wiener_atom_detection-lean4.32.2/`](lean-eval/wiener_atom_detection-lean4.32.2/) | `v4.32.2` |
@@ -481,71 +483,71 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 
 The `DifferentialGeometry` library (also at [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)), used by the Poincaré-conjecture proofs.
 
-- [`geometrization/differential-geometry/`](geometrization/differential-geometry/) (Lean `v4.35.0-rc3`)
+- [`geometrization/differential-geometry-lean4.35.0-rc3/`](geometrization/differential-geometry-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
 
 ### Simon's Geometric Measure Theory (`simon-gmt/`)
 
 Chapters of L. Simon, *Introduction to Geometric Measure Theory*, one workspace per chapter (also at [ZhengyangZhang06/gmt-formalize](https://github.com/ZhengyangZhang06/gmt-formalize)).
 
-- [`simon-gmt/ch01/`](simon-gmt/ch01/) (Lean `v4.35.0-rc3`)
-- [`simon-gmt/ch02/`](simon-gmt/ch02/) (Lean `v4.35.0-rc3`)
-- [`simon-gmt/ch03/`](simon-gmt/ch03/) (Lean `v4.35.0-rc3`)
-- [`simon-gmt/ch04/`](simon-gmt/ch04/) (Lean `v4.35.0-rc3`)
-- [`simon-gmt/ch05/`](simon-gmt/ch05/) (Lean `v4.35.0-rc3`)
-- [`simon-gmt/ch08/`](simon-gmt/ch08/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch01-lean4.35.0-rc3/`](simon-gmt/ch01-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch02-lean4.35.0-rc3/`](simon-gmt/ch02-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch03-lean4.35.0-rc3/`](simon-gmt/ch03-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch04-lean4.35.0-rc3/`](simon-gmt/ch04-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch05-lean4.35.0-rc3/`](simon-gmt/ch05-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
+- [`simon-gmt/ch08-lean4.35.0-rc3/`](simon-gmt/ch08-lean4.35.0-rc3/) (Lean `v4.35.0-rc3`)
 
 ### Quantum information and quantum algorithms (`quantum/`)
 
 The QIT and QAlg benchmarks with their proofs (also at [humanfia/lean-qit-qlg](https://github.com/humanfia/lean-qit-qlg) and the Hugging Face datasets `humanfia-lab/QIT`, `humanfia-lab/QAlg`).
 
-- [`quantum/qalg/`](quantum/qalg/) (Lean `v4.31.0`)
-- [`quantum/qit/`](quantum/qit/) (Lean `v4.30.0`)
+- [`quantum/qalg-lean4.31.0/`](quantum/qalg-lean4.31.0/) (Lean `v4.31.0`)
+- [`quantum/qit-lean4.30.0/`](quantum/qit-lean4.30.0/) (Lean `v4.30.0`)
 
 ### IMO (`imo/`)
 
 IMO 2026 statements and proofs (also at [humanfia/imo2026](https://github.com/humanfia/imo2026) and `humanfia-lab/IMO2026`):
 
-- [`imo/imo2026/`](imo/imo2026/) (Lean `v4.31.0`)
+- [`imo/imo2026-lean4.31.0/`](imo/imo2026-lean4.31.0/) (Lean `v4.31.0`)
 
-IMO 2021–2026 proofs found by our LOT prover, one Lean-Eval-style workspace per problem (`lot-imo<year>_p<n>`, with the Lean version as a suffix where a problem has two). Statements of 2021–2025 are from [dwrensha/compfiles](https://github.com/dwrensha/compfiles) (Apache-2.0; proofs stripped, the answer of a determine problem written into the statement), those of 2026 from [AxiomMath/IMO2026](https://github.com/AxiomMath/IMO2026) (MIT, Copyright (c) 2026 Axiom Math); each workspace carries that license as `STATEMENT_LICENSE`, which covers the statement only. `PROVENANCE.json` names the model and prover run.
+IMO 2021–2026 proofs found by our LOT prover, one Lean-Eval-style workspace per problem (`lot-imo<year>_p<n>-lean<version>`). Statements of 2021–2025 are from [dwrensha/compfiles](https://github.com/dwrensha/compfiles) (Apache-2.0; proofs stripped, the answer of a determine problem written into the statement), those of 2026 from [AxiomMath/IMO2026](https://github.com/AxiomMath/IMO2026) (MIT, Copyright (c) 2026 Axiom Math); each workspace carries that license as `STATEMENT_LICENSE`, which covers the statement only. `PROVENANCE.json` names the model and prover run.
 
 | Directory | Lean |
 |---|---|
-| [`imo/lot-imo2021_p1/`](imo/lot-imo2021_p1/) | `v4.35.0` |
-| [`imo/lot-imo2021_p2/`](imo/lot-imo2021_p2/) | `v4.35.0` |
-| [`imo/lot-imo2021_p3/`](imo/lot-imo2021_p3/) | `v4.35.0` |
-| [`imo/lot-imo2021_p4/`](imo/lot-imo2021_p4/) | `v4.35.0` |
-| [`imo/lot-imo2021_p5/`](imo/lot-imo2021_p5/) | `v4.35.0` |
-| [`imo/lot-imo2021_p6/`](imo/lot-imo2021_p6/) | `v4.35.0` |
-| [`imo/lot-imo2022_p1/`](imo/lot-imo2022_p1/) | `v4.35.0` |
-| [`imo/lot-imo2022_p2/`](imo/lot-imo2022_p2/) | `v4.35.0` |
-| [`imo/lot-imo2022_p3/`](imo/lot-imo2022_p3/) | `v4.35.0` |
-| [`imo/lot-imo2022_p4/`](imo/lot-imo2022_p4/) | `v4.35.0` |
-| [`imo/lot-imo2022_p5/`](imo/lot-imo2022_p5/) | `v4.35.0` |
-| [`imo/lot-imo2022_p6/`](imo/lot-imo2022_p6/) | `v4.35.0` |
-| [`imo/lot-imo2023_p1/`](imo/lot-imo2023_p1/) | `v4.35.0` |
-| [`imo/lot-imo2023_p2/`](imo/lot-imo2023_p2/) | `v4.35.0` |
-| [`imo/lot-imo2023_p3/`](imo/lot-imo2023_p3/) | `v4.35.0` |
-| [`imo/lot-imo2023_p4/`](imo/lot-imo2023_p4/) | `v4.35.0` |
-| [`imo/lot-imo2023_p5/`](imo/lot-imo2023_p5/) | `v4.35.0` |
-| [`imo/lot-imo2023_p6/`](imo/lot-imo2023_p6/) | `v4.35.0` |
-| [`imo/lot-imo2024_p1/`](imo/lot-imo2024_p1/) | `v4.35.0` |
-| [`imo/lot-imo2024_p2/`](imo/lot-imo2024_p2/) | `v4.35.0` |
-| [`imo/lot-imo2024_p3/`](imo/lot-imo2024_p3/) | `v4.35.0` |
-| [`imo/lot-imo2024_p4/`](imo/lot-imo2024_p4/) | `v4.35.0` |
-| [`imo/lot-imo2024_p5/`](imo/lot-imo2024_p5/) | `v4.35.0` |
-| [`imo/lot-imo2024_p6/`](imo/lot-imo2024_p6/) | `v4.35.0` |
-| [`imo/lot-imo2025_p1/`](imo/lot-imo2025_p1/) | `v4.35.0` |
-| [`imo/lot-imo2025_p2/`](imo/lot-imo2025_p2/) | `v4.35.0` |
-| [`imo/lot-imo2025_p3/`](imo/lot-imo2025_p3/) | `v4.35.0` |
-| [`imo/lot-imo2025_p4/`](imo/lot-imo2025_p4/) | `v4.35.0` |
-| [`imo/lot-imo2025_p5/`](imo/lot-imo2025_p5/) | `v4.35.0` |
-| [`imo/lot-imo2025_p6/`](imo/lot-imo2025_p6/) | `v4.35.0` |
+| [`imo/lot-imo2021_p1-lean4.35.0/`](imo/lot-imo2021_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2021_p2-lean4.35.0/`](imo/lot-imo2021_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2021_p3-lean4.35.0/`](imo/lot-imo2021_p3-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2021_p4-lean4.35.0/`](imo/lot-imo2021_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2021_p5-lean4.35.0/`](imo/lot-imo2021_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2021_p6-lean4.35.0/`](imo/lot-imo2021_p6-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p1-lean4.35.0/`](imo/lot-imo2022_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p2-lean4.35.0/`](imo/lot-imo2022_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p3-lean4.35.0/`](imo/lot-imo2022_p3-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p4-lean4.35.0/`](imo/lot-imo2022_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p5-lean4.35.0/`](imo/lot-imo2022_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2022_p6-lean4.35.0/`](imo/lot-imo2022_p6-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p1-lean4.35.0/`](imo/lot-imo2023_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p2-lean4.35.0/`](imo/lot-imo2023_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p3-lean4.35.0/`](imo/lot-imo2023_p3-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p4-lean4.35.0/`](imo/lot-imo2023_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p5-lean4.35.0/`](imo/lot-imo2023_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2023_p6-lean4.35.0/`](imo/lot-imo2023_p6-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p1-lean4.35.0/`](imo/lot-imo2024_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p2-lean4.35.0/`](imo/lot-imo2024_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p3-lean4.35.0/`](imo/lot-imo2024_p3-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p4-lean4.35.0/`](imo/lot-imo2024_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p5-lean4.35.0/`](imo/lot-imo2024_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2024_p6-lean4.35.0/`](imo/lot-imo2024_p6-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p1-lean4.35.0/`](imo/lot-imo2025_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p2-lean4.35.0/`](imo/lot-imo2025_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p3-lean4.35.0/`](imo/lot-imo2025_p3-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p4-lean4.35.0/`](imo/lot-imo2025_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p5-lean4.35.0/`](imo/lot-imo2025_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2025_p6-lean4.35.0/`](imo/lot-imo2025_p6-lean4.35.0/) | `v4.35.0` |
 | [`imo/lot-imo2026_p1-lean4.33.0/`](imo/lot-imo2026_p1-lean4.33.0/) | `v4.33.0` |
 | [`imo/lot-imo2026_p1-lean4.35.0/`](imo/lot-imo2026_p1-lean4.35.0/) | `v4.35.0` |
 | [`imo/lot-imo2026_p2-lean4.33.0/`](imo/lot-imo2026_p2-lean4.33.0/) | `v4.33.0` |
 | [`imo/lot-imo2026_p2-lean4.35.0/`](imo/lot-imo2026_p2-lean4.35.0/) | `v4.35.0` |
-| [`imo/lot-imo2026_p3/`](imo/lot-imo2026_p3/) | `v4.35.0` |
+| [`imo/lot-imo2026_p3-lean4.35.0/`](imo/lot-imo2026_p3-lean4.35.0/) | `v4.35.0` |
 | [`imo/lot-imo2026_p4-lean4.33.0/`](imo/lot-imo2026_p4-lean4.33.0/) | `v4.33.0` |
 | [`imo/lot-imo2026_p4-lean4.35.0/`](imo/lot-imo2026_p4-lean4.35.0/) | `v4.35.0` |
 | [`imo/lot-imo2026_p5-lean4.33.0/`](imo/lot-imo2026_p5-lean4.33.0/) | `v4.33.0` |
@@ -559,11 +561,11 @@ Not original work of ours: each project under `_ports/<source>/<project>/` is so
 
 | Directory | Upstream | License | Our change |
 |---|---|---|---|
-| [`_ports/grh/lsernau-grh/`](_ports/grh/lsernau-grh/) | [lsernau/grh-lean](https://github.com/lsernau/grh-lean) `72fead1`, readable edition (Lean v4.35.0) | Apache-2.0 | ported to Lean v4.36.0 / Mathlib v4.36.0 |
-| [`_ports/grh/lsernau-grh-compact/`](_ports/grh/lsernau-grh-compact/) | [lsernau/grh-lean](https://github.com/lsernau/grh-lean) `72fead1`, compact edition (Lean v4.35.0) | Apache-2.0 | ported to Lean v4.36.0 / Mathlib v4.36.0 |
-| [`_ports/grh/alpoge-grh/`](_ports/grh/alpoge-grh/) | Levent Alpöge's GRH proof, `lean/` of the archive at [alpo.ge](https://alpo.ge/remark.pdf) (Lean v4.33.1) | **none** (upstream has no license; see its `LICENSE`) | ported to Lean v4.36.0 / Mathlib v4.36.0 |
-| [`_ports/lean-eval/faltings/`](_ports/lean-eval/faltings/) | [AxiomMath/Mordell](https://github.com/AxiomMath/Mordell) `82a30cb` | Apache-2.0 | vendored into the Lean-Eval `faltings` workspace (Lean v4.35.0) |
-| [`_ports/lean-eval/classification_finite_simple_groups/`](_ports/lean-eval/classification_finite_simple_groups/) | [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG) `965a077` | Apache-2.0 | the Lean-Eval hole closed by importing CFSG's theorem (Lean v4.35.0) |
+| [`_ports/grh/lsernau-grh-lean4.36.0/`](_ports/grh/lsernau-grh-lean4.36.0/) | [lsernau/grh-lean](https://github.com/lsernau/grh-lean) `72fead1`, readable edition (Lean v4.35.0) | Apache-2.0 | ported to Lean v4.36.0 / Mathlib v4.36.0 |
+| [`_ports/grh/lsernau-grh-compact-lean4.36.0/`](_ports/grh/lsernau-grh-compact-lean4.36.0/) | [lsernau/grh-lean](https://github.com/lsernau/grh-lean) `72fead1`, compact edition (Lean v4.35.0) | Apache-2.0 | ported to Lean v4.36.0 / Mathlib v4.36.0 |
+| [`_ports/grh/alpoge-grh-lean4.36.0/`](_ports/grh/alpoge-grh-lean4.36.0/) | Levent Alpöge's GRH proof, `lean/` of the archive at [alpo.ge](https://alpo.ge/remark.pdf) (Lean v4.33.1) | **none** (upstream has no license; see its `LICENSE`) | ported to Lean v4.36.0 / Mathlib v4.36.0 |
+| [`_ports/lean-eval/faltings-lean4.35.0/`](_ports/lean-eval/faltings-lean4.35.0/) | [AxiomMath/Mordell](https://github.com/AxiomMath/Mordell) `82a30cb` | Apache-2.0 | vendored into the Lean-Eval `faltings` workspace (Lean v4.35.0) |
+| [`_ports/lean-eval/classification_finite_simple_groups-lean4.35.0/`](_ports/lean-eval/classification_finite_simple_groups-lean4.35.0/) | [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG) `965a077` | Apache-2.0 | the Lean-Eval hole closed by importing CFSG's theorem (Lean v4.35.0) |
 
 ## Quick Verification
 
