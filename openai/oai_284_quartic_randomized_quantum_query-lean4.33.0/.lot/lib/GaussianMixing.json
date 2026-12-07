@@ -1,0 +1,13 @@
+{
+  "name": "GaussianMixing",
+  "module": "Submission.Lib.GaussianMixing",
+  "files": [
+    "Submission/Lib/GaussianMixing.lean"
+  ],
+  "by": "x0084",
+  "gid": "g00071",
+  "from": "here:o001",
+  "purpose": "",
+  "at": 1792985194.5349586,
+  "sha": "acfce341f2d230e1430d44869c5d67f133218046"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "PermutationPotentials",
+  "module": "Submission.Lib.PermutationPotentials",
+  "files": [
+    "Submission/Lib/PermutationPotentials.lean",
+    "Submission/Lib/PermutationPotentials/CycleSwaps.lean"
+  ],
+  "by": "x0082",
+  "gid": "g00078",
+  "from": "here:o024",
+  "purpose": "Group-valued potentials on finite permutation cycles",
+  "at": 1792971991.0657346,
+  "sha": "7fe069ebe33379446e1de1c11c2b4a24b6ac4376"
+}

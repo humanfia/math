@@ -1,0 +1,21 @@
+faltings: a Lean-Eval workspace proving Faltings's theorem (Mordell conjecture)
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is not original work of ours. The proof is AxiomMath/Mordell (https://github.com/AxiomMath/Mordell),
+commit 82a30cb7857f, Apache License, Version 2.0 (LICENSES/Mordell/LICENSE), vendored under Submission/Mordell/
+(382 Lean files). Our changes, Lean-level only: imports of `Mordell.*` renamed to `Submission.Mordell.*`;
+`set_option maxSynthPendingDepth 3` (which Mordell's lakefile.toml sets for the whole library) added after
+each header; a comment naming the source file added to each file. Submission.lean holds the proofs of
+Mordell/LeanEval/Faltings.lean of the same commit, rearranged around the problem's generated stub (its
+header comment lists the changes). Built on Lean v4.35.0. The Stacks dependency (AxiomMath/Stacks,
+Apache-2.0) is imported, not copied.
+
+The workspace files lean-toolchain, lakefile.toml, Challenge.lean, Solution.lean, WorkspaceTest.lean,
+config.json, holes.json, README.md, ChallengeDeps.lean are those of the Lean-Eval benchmark problem `faltings`
+(https://github.com/leanprover/lean-eval, generated/faltings), Copyright 2026 Lean FRO, LLC, Apache License,
+Version 2.0 (LICENSES/lean-eval/LICENSE); lake-manifest.json is what `lake update` resolves for them.
+
+This project depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies (Apache-2.0; Cli under MIT), fetched by Lake at the revisions pinned in lake-manifest.json.

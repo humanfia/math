@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/oai-traj/lean/oai_332_metric_markov_cotype_l1/zysrch-332-r3 (teammate root, per hmzprover/lean-check-24 INDEX)",
+  "lean_version": "4.33.0",
+  "other_versions_of_same_problem": [
+    "oai_332_metric_markov_cotype_l1-lean4.35.0-rc3"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "RibbonPermutation",
+  "module": "Submission.Lib.RibbonPermutation",
+  "files": [
+    "Submission/Lib/RibbonPermutation.lean",
+    "Submission/Lib/RibbonPermutation/Bypass.lean",
+    "Submission/Lib/RibbonPermutation/Components.lean",
+    "Submission/Lib/RibbonPermutation/Counting.lean",
+    "Submission/Lib/RibbonPermutation/CycleSurgery.lean",
+    "Submission/Lib/RibbonPermutation/Euler.lean",
+    "Submission/Lib/RibbonPermutation/MergeClasses.lean",
+    "Submission/Lib/RibbonPermutation/OptionClasses.lean",
+    "Submission/Lib/RibbonPermutation/Subpairing.lean",
+    "Submission/Lib/RibbonPermutation/SwapCycles.lean"
+  ],
+  "by": "x0081",
+  "gid": "g00084",
+  "from": "here:o023",
+  "purpose": "Ribbon permutation bookkeeping",
+  "at": 1792972334.831939,
+  "sha": "3f2487d443751c7a0e6708bafaa226308c3891bd"
+}

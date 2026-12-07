@@ -1,0 +1,17 @@
+{
+  "name": "QuarticCertificate",
+  "module": "Submission.Lib.QuarticCertificate",
+  "files": [
+    "Submission/Lib/QuarticCertificate.lean",
+    "Submission/Lib/QuarticCertificate/Comparison.lean",
+    "Submission/Lib/QuarticCertificate/Definitions.lean",
+    "Submission/Lib/QuarticCertificate/LocalTests.lean",
+    "Submission/Lib/QuarticCertificate/Trees.lean"
+  ],
+  "by": "x0013",
+  "gid": "g00013",
+  "from": "here:o004",
+  "purpose": "Exact addressed certificates and probabilistic column comparisons",
+  "at": 1792980543.190375,
+  "sha": "22d544933e16f924485b3a4df7c79376ef7b0cf0"
+}

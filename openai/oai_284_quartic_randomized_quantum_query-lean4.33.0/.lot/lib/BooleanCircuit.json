@@ -1,0 +1,17 @@
+{
+  "name": "BooleanCircuit",
+  "module": "Submission.Lib.BooleanCircuit",
+  "files": [
+    "Submission/Lib/BooleanCircuit.lean",
+    "Submission/Lib/BooleanCircuit/Basic.lean",
+    "Submission/Lib/BooleanCircuit/Network.lean",
+    "Submission/Lib/BooleanCircuit/Table.lean",
+    "Submission/Lib/BooleanCircuit/Transcript.lean"
+  ],
+  "by": "x0012",
+  "gid": "g00010",
+  "from": "here:o002",
+  "purpose": "",
+  "at": 1792980490.875069,
+  "sha": "20f23bd2f9ac402f829cff1b9871c339c5a9f8b1"
+}

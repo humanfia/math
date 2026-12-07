@@ -1,0 +1,16 @@
+{
+  "name": "DeploymentCore",
+  "module": "Submission.Lib.DeploymentCore",
+  "files": [
+    "Submission/Lib/DeploymentCore.lean",
+    "Submission/Lib/DeploymentCore/ClassMass.lean",
+    "Submission/Lib/DeploymentCore/CostBounds.lean",
+    "Submission/Lib/DeploymentCore/Relations.lean"
+  ],
+  "by": "x0012",
+  "gid": "g00011",
+  "from": "here:o002",
+  "purpose": "",
+  "at": 1792968457.9850826,
+  "sha": "c5077416ea4146534eb8bf6e4de02a0bdb400f07"
+}

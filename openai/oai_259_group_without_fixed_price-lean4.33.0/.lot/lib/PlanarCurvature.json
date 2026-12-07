@@ -1,0 +1,13 @@
+{
+  "name": "PlanarCurvature",
+  "module": "Submission.Lib.PlanarCurvature",
+  "files": [
+    "Submission/Lib/PlanarCurvature.lean"
+  ],
+  "by": "x0019",
+  "gid": "g00016",
+  "from": null,
+  "purpose": "The numerical part of the corner count in Section 6. We use the paper's",
+  "at": 1792968597.6716998,
+  "sha": "80aeca64c540b0d69a5729ffa1f728c5e46dc494"
+}

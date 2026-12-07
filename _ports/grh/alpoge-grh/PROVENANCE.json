@@ -1,0 +1,6 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@79b1ea5e9a02dffbf680b44e460dc813a10de926, row grh_original (id grh_original)",
+  "statement_source": "Levent Alpöge's published Lean proof of the generalized Riemann hypothesis (lean/ folder of the archive at alpo.ge, Lean v4.33.1)",
+  "our_work": "version migration to Lean v4.36.0 / Mathlib v4.36.0 (proof repairs, src/BuildAid/OldIsLattice.lean added; src/Statements.lean and src/Main.lean unchanged)",
+  "files": 175191
+}

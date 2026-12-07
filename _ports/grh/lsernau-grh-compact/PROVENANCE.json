@@ -1,0 +1,5 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row grh_compact",
+  "statement_source": "github:lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207 (compact edition, Lean v4.35.0)",
+  "our_work": "version migration to Lean v4.36.0 / Mathlib v4.36.0 (proof repairs; src/Statements.lean, src/Main.lean and Challenge.lean unchanged)"
+}

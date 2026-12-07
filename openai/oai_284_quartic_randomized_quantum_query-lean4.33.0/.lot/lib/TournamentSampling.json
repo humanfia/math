@@ -1,0 +1,13 @@
+{
+  "name": "TournamentSampling",
+  "module": "Submission.Lib.TournamentSampling",
+  "files": [
+    "Submission/Lib/TournamentSampling.lean"
+  ],
+  "by": "x0016",
+  "gid": "g00006",
+  "from": null,
+  "purpose": "Finite sampling analysis for probabilistic tournaments",
+  "at": 1792980338.2028875,
+  "sha": "98ed43f20fb6327dbb461b8b8935a2128400544e"
+}

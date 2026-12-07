@@ -1,0 +1,19 @@
+classification_finite_simple_groups: a Lean-Eval workspace proving the classification of finite simple groups
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is not original work of ours. The proof is AxiomMath/CFSG's `CFSG.classification_finite_simple_groups`
+(https://github.com/AxiomMath/CFSG, commit 965a0775e82217494217503621b843e1b0e1e337, file CFSG/Statement.lean,
+Apache License, Version 2.0). It is imported from the `cfsg` package pinned in lakefile.toml, not copied.
+Our change, Lean-level only: Submission.lean, which states the Lean-Eval hole and closes it with that theorem,
+on Lean v4.35.0 and the Lean-Eval `previous-stable` pins. The statement uses TauCetiProject/TauCeti
+(Apache-2.0), also imported, not copied.
+
+The workspace files lean-toolchain, lakefile.toml, Challenge.lean, Solution.lean, WorkspaceTest.lean,
+config.json, holes.json, README.md are those of the Lean-Eval benchmark problem `classification_finite_simple_groups`
+(https://github.com/leanprover/lean-eval, generated/classification_finite_simple_groups), Copyright 2026 Lean FRO, LLC, Apache License,
+Version 2.0 (LICENSES/lean-eval/LICENSE); lake-manifest.json is what `lake update` resolves for them.
+
+This project depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies (Apache-2.0; Cli under MIT), fetched by Lake at the revisions pinned in lake-manifest.json.
