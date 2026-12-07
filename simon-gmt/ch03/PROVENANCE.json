@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/proofs-zhengyang/04-gmt-book/chapters/ch03",
+  "note": "requires the earlier SimonGMT library from github:ZhengyangZhang06/gmt-formalize (pinned in lakefile)",
+  "added": [
+    "GMT.lean (root module of lean_lib GMT, imports the chapter Submission; Contract.lean is the frozen sorry statement and is not imported)"
+  ]
+}

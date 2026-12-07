@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@79b1ea5e9a row lean_eval_alternating_sign_matrix_count",
+  "lean_version": "4.32.2",
+  "other_versions_of_same_problem": [
+    "alternating_sign_matrix_count-lean4.32.0-rc1",
+    "alternating_sign_matrix_count-lean4.36.0"
+  ]
+}

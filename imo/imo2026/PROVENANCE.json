@@ -1,0 +1,8 @@
+{
+  "origin": "github:humanfia/imo2026@a8b94066fbc7a16cc0eca1cb6b416465af7bb162",
+  "note": "base/ workspace + gpt-5.6-solution (final selected set) as lib Solutions; IMO2026/Qn/problem.lean are the statements",
+  "added": [
+    "MathFlowBench.lean (missing root module of lean_lib MathFlowBench)",
+    "Solutions/ (gpt-5.6-solution) + lean_lib Solutions"
+  ]
+}

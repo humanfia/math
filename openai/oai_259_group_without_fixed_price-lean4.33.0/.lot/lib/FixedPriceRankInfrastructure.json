@@ -1,0 +1,18 @@
+{
+  "name": "FixedPriceRankInfrastructure",
+  "module": "Submission.Lib.FixedPriceRankInfrastructure",
+  "files": [
+    "Submission/Lib/FixedPriceRankInfrastructure.lean",
+    "Submission/Lib/FixedPriceRankInfrastructure/RelativePresentation.lean",
+    "Submission/Lib/FixedPriceRankInfrastructure/RelativeRows.lean",
+    "Submission/Lib/FixedPriceRankInfrastructure/RowSystem.lean",
+    "Submission/Lib/FixedPriceRankInfrastructure/Saturation.lean",
+    "Submission/Lib/FixedPriceRankInfrastructure/WordSaturation.lean"
+  ],
+  "by": "x0013",
+  "gid": "g00012",
+  "from": null,
+  "purpose": "Infrastructure for deterministic rank bounds",
+  "at": 1792968356.4076505,
+  "sha": "8e7fc10813dde3be32daf6f367bed65a8be6321d"
+}

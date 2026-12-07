@@ -1,0 +1,17 @@
+{
+  "name": "GraphingTools",
+  "module": "Submission.Lib.GraphingTools",
+  "files": [
+    "Submission/Lib/GraphingTools.lean",
+    "Submission/Lib/GraphingTools/Enumeration.lean",
+    "Submission/Lib/GraphingTools/Families.lean",
+    "Submission/Lib/GraphingTools/Partial.lean",
+    "Submission/Lib/GraphingTools/Translations.lean"
+  ],
+  "by": "x0017",
+  "gid": "g00014",
+  "from": "here:o002",
+  "purpose": "",
+  "at": 1792968585.68123,
+  "sha": "54ce1565ba17edaaf5bfc7b355005b4e0e4ff6d7"
+}

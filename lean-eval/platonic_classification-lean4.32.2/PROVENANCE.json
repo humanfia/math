@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@79b1ea5e9a row lean_eval_platonic_classification",
+  "lean_version": "4.32.2",
+  "other_versions_of_same_problem": [
+    "platonic_classification-lean4.32.0-rc1",
+    "platonic_classification-lean4.36.0"
+  ]
+}

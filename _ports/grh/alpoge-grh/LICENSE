@@ -1,0 +1,10 @@
+No license.
+
+The Lean proof in this project is Levent Alpöge's, published as the archive
+https://alpo.ge/lean.tar.gz.part01 ... https://alpo.ge/lean.tar.gz.part14 (folder lean/), linked from
+https://alpo.ge/remark.pdf. That archive carries no license file and none of its source files carries a
+copyright or license notice. No license to use, copy, modify or redistribute it has been granted by its author,
+and none is granted here; copyright remains with its author.
+
+The Humanfia team's changes (see NOTICE) are Lean-level only and are offered under the same terms as the work
+they modify.

@@ -1,0 +1,16 @@
+{
+  "name": "GaussianCalculus",
+  "module": "Submission.Lib.GaussianCalculus",
+  "files": [
+    "Submission/Lib/GaussianCalculus.lean",
+    "Submission/Lib/GaussianCalculus/Basic.lean",
+    "Submission/Lib/GaussianCalculus/Correlation.lean",
+    "Submission/Lib/GaussianCalculus/LinearForms.lean"
+  ],
+  "by": "x0040",
+  "gid": "g00066",
+  "from": "here:o011",
+  "purpose": "Gaussian CDF derivatives, integration by parts, and a quantitative covariance lower bound.",
+  "at": 1792984910.0786197,
+  "sha": "669f20aeca1786b1255a1e7a642b3810b2e33ed4"
+}

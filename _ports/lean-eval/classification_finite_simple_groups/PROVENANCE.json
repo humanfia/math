@@ -1,0 +1,4 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@79b1ea5e9a02dffbf680b44e460dc813a10de926 row lean_eval_classification_finite_simple_groups",
+  "note": "zero-model port: completed by porting an existing public formalization to the problem toolchain (see hmzprover/lean-eval-proof README, proved_local)"
+}

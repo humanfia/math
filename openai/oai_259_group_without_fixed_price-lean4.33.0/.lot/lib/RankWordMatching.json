@@ -1,0 +1,26 @@
+{
+  "name": "RankWordMatching",
+  "module": "Submission.Lib.RankWordMatching",
+  "files": [
+    "Submission/Lib/RankWordMatching.lean",
+    "Submission/Lib/RankWordMatching/BackBlocks.lean",
+    "Submission/Lib/RankWordMatching/BlockSelection.lean",
+    "Submission/Lib/RankWordMatching/Blocks.lean",
+    "Submission/Lib/RankWordMatching/CutWords.lean",
+    "Submission/Lib/RankWordMatching/CycleLists.lean",
+    "Submission/Lib/RankWordMatching/CyclicPositions.lean",
+    "Submission/Lib/RankWordMatching/Linearize.lean",
+    "Submission/Lib/RankWordMatching/Matches.lean",
+    "Submission/Lib/RankWordMatching/OrbitSelection.lean",
+    "Submission/Lib/RankWordMatching/PortBlocks.lean",
+    "Submission/Lib/RankWordMatching/RowWords.lean",
+    "Submission/Lib/RankWordMatching/Shortening.lean",
+    "Submission/Lib/RankWordMatching/Words.lean"
+  ],
+  "by": "x0088",
+  "gid": "g00077",
+  "from": "here:o007",
+  "purpose": "Signed words, coefficient-sensitive matches, and row shortening",
+  "at": 1792971989.7657795,
+  "sha": "c822e91cce318c6390b4aac75c4b25bbb9b32868"
+}

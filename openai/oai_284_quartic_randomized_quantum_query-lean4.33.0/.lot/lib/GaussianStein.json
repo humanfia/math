@@ -1,0 +1,21 @@
+{
+  "name": "GaussianStein",
+  "module": "Submission.Lib.GaussianStein",
+  "files": [
+    "Submission/Lib/GaussianStein.lean",
+    "Submission/Lib/GaussianStein/Chain.lean",
+    "Submission/Lib/GaussianStein/CoordinateCalculus.lean",
+    "Submission/Lib/GaussianStein/GaussianBounded.lean",
+    "Submission/Lib/GaussianStein/GaussianCDFIntegration.lean",
+    "Submission/Lib/GaussianStein/GaussianCDFStein.lean",
+    "Submission/Lib/GaussianStein/GaussianIntegration.lean",
+    "Submission/Lib/GaussianStein/GaussianProductIntegration.lean",
+    "Submission/Lib/GaussianStein/Paths.lean"
+  ],
+  "by": "x0041",
+  "gid": "g00062",
+  "from": "here:o012",
+  "purpose": "Gaussian Stein identities and finite path sums",
+  "at": 1792984643.8217146,
+  "sha": "64c4fe65a54a32d978310ca61d622abf8f2f3f0b"
+}

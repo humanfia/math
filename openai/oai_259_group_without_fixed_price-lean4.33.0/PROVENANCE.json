@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/oai-traj/lean/oai_259_group_without_fixed_price/zysrch-259-r1 (teammate root, per hmzprover/lean-check-24 INDEX)",
+  "lean_version": "4.33.0",
+  "other_versions_of_same_problem": [
+    "oai_259_group_without_fixed_price-lean4.35.0-rc3"
+  ]
+}

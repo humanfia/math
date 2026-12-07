@@ -1,0 +1,12 @@
+{
+  "id": "oai_284_quartic_randomized_quantum_query",
+  "module": "LeanEval.ComputationalComplexity.QuarticRandomizedQuantumQuery",
+  "holes": [
+    {
+      "name": "theorem_1_1_lower",
+      "basename": "theorem_1_1_lower",
+      "kind": "theorem",
+      "body": "/-- Theorem 1.1 (lower-bound half): for every `\u03b1 < 4` there is no constant `C` with\n`R(f) \u2264 C \u00b7 (1 + Q(f))^\u03b1` for all `n \u2265 1` and all total Boolean functions `f` on `n` bits.\nEquivalently, `\u03b1_tot \u2265 4`. -/\ntheorem theorem_1_1_lower :\n    \u2200 \u03b1 : \u211d, \u03b1 < 4 \u2192 \u2200 C : \u211d,\n      \u2203 (n : \u2115) (f : BoolFun n), 1 \u2264 n \u2227 C * (1 + (Q f : \u211d)) ^ \u03b1 < (R f : \u211d) := by\n  sorry"
+    }
+  ]
+}

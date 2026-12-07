@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_fourier_dirichlet_fejer",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "fourier_dirichlet_fejer-lean4.32.0-rc1"
+  ]
+}

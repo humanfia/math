@@ -1,0 +1,20 @@
+alpoge-grh: Levent Alpöge's Lean proof of the generalized Riemann hypothesis, ported to Lean v4.36.0
+
+This project is not original work of ours. See LICENSE: the upstream work has no license.
+
+Upstream: the lean/ folder of the archive at https://alpo.ge (lean.tar.gz.part01 ... part14, linked from
+https://alpo.ge/remark.pdf), Lean v4.33.1, library `tree`, 175,188 Lean files.
+
+Our changes, Lean-level only (the Humanfia team), porting it to Lean v4.36.0 and Mathlib v4.36.0:
+- lean-toolchain, and the Mathlib requirement in lakefile.toml, updated; lake-manifest.json re-resolved.
+- Proofs repaired where the new Lean and Mathlib no longer accept them. Where a changed Mathlib definition made
+  an internal lemma false as stated, the least hypothesis making it true again was added (e.g. measurability,
+  which eLpNorm and Measure.map now need).
+- src/BuildAid/OldIsLattice.lean added (the former Submodule.IsLattice, whose meaning changed in Mathlib).
+- The private lemma inf_one in PartUR2Fix renamed, because Mathlib now has a root inf_one.
+- Only per-declaration `set_option ... in` raising synthInstance.maxHeartbeats, maxRecDepth or maxHeartbeats added.
+src/Statements.lean and src/Main.lean are unchanged. The main theorems depend on no axiom beyond propext,
+Classical.choice and Quot.sound; the workspace contains no sorry, admit, axiom or native_decide.
+
+This project depends on, but does not include, Lean 4 and Mathlib (Apache License, Version 2.0) and Mathlib's
+dependencies, fetched by Lake at the revisions pinned in lake-manifest.json.

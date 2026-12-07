@@ -1,0 +1,72 @@
+module
+
+public import Poincare.Geometrization.Chapter03.MetricBasics
+public import Poincare.Geometrization.Chapter03.CurveCompactness
+public import Poincare.Geometrization.Chapter03.HopfRinow
+public import Poincare.Geometrization.Chapter03.FiniteNets
+public import Poincare.Geometrization.Chapter03.LipschitzEnvelope
+public import Poincare.Geometrization.Chapter03.CompactGH
+public import Poincare.Geometrization.Chapter03.Correspondence
+public import Poincare.Geometrization.Chapter03.CorrespondenceFormula
+public import Poincare.Geometrization.Chapter03.GlobalApproximation
+public import Poincare.Geometrization.Chapter03.PointedApproximation
+public import Poincare.Geometrization.Chapter03.ScaleRecenter
+public import Poincare.Geometrization.Chapter03.PointedConvergence
+public import Poincare.Geometrization.Chapter03.CompactPrecompactness
+public import Poincare.Geometrization.Chapter03.PointedPrecompactness
+public import Poincare.Geometrization.Chapter03.MidpointTransfer
+public import Poincare.Geometrization.Chapter03.ApproximateMidpointCriterion
+public import Poincare.Geometrization.Chapter03.ProperMidpointGeodesic
+public import Poincare.Geometrization.Chapter03.PointedLimitUniqueness
+public import Poincare.Geometrization.Chapter03.LimitStructure
+public import Poincare.Geometrization.Chapter03.ClosedBallConvergence
+public import Poincare.Geometrization.Chapter03.ShrinkingCompactFactor
+public import Poincare.Geometrization.Chapter03.SmoothMetricBridge
+public import Poincare.Geometrization.Chapter04.ComparisonPacking
+public import Poincare.Geometrization.Chapter04.LocalCompactness
+public import Poincare.Geometrization.Chapter04.ControlledRadius
+public import Poincare.Geometrization.Chapter04.RadialContraction
+public import Poincare.Geometrization.Chapter04.ChartCovering
+public import Poincare.Geometrization.Chapter04.SmoothChart
+public import Poincare.Geometrization.Chapter04.SmoothEventualNets
+public import Poincare.Geometrization.Chapter04.LocalStructure
+public import Poincare.Geometrization.Chapter04.GeneralExtraction
+public import Poincare.Geometrization.Chapter04.ShortHinge
+public import Poincare.Geometrization.Chapter04.DistanceCoordinates
+public import Poincare.Geometrization.Chapter04.StrutMargin
+public import Poincare.Geometrization.Chapter04.ConditionalChart
+public import Poincare.Geometrization.Chapter04.IntrinsicLocalCompleteness
+public import Poincare.Geometrization.Chapter04.BufferedCorrection
+public import Poincare.Geometrization.Chapter04.OpenImageRank
+public import Poincare.Geometrization.Chapter04.LocalRoughDimension
+public import Poincare.Geometrization.Chapter04.RoughCompactness
+public import Poincare.Geometrization.Chapter04.ZeroDimensional
+public import Poincare.Geometrization.Chapter04.HyperbolicFiniteDifference
+public import Poincare.Geometrization.Chapter04.AlmostRadialPoint
+public import Poincare.Geometrization.Chapter04.PairedCorrection
+public import Poincare.Geometrization.Chapter04.ResidualCorrection
+public import Poincare.Geometrization.Chapter04.LocalDistanceOpenness
+public import Poincare.Geometrization.Chapter04.AngleReversal
+public import Poincare.Geometrization.Chapter04.BalancedMidpoint
+public import Poincare.Geometrization.Chapter04.RankIncrease
+public import Poincare.Geometrization.Chapter04.RankExclusionChart
+public import Poincare.Geometrization.Chapter04.FiniteRankChart
+public import Poincare.Geometrization.Chapter04.NearbyAmbientChart
+public import Poincare.Geometrization.Chapter04.FiniteRadialComparison
+public import Poincare.Geometrization.Chapter04.FinitePackingTransport
+public import Poincare.Geometrization.Chapter04.LocalRoughDimensionProduction
+public import Poincare.Geometrization.Chapter04.FiniteConfigurationLifting
+public import Poincare.Geometrization.Chapter04.CurvatureZeroComparison
+public import Poincare.Geometrization.Chapter04.NonpositiveCurvatureComparison
+public import Poincare.Geometrization.Chapter04.BufferedFourPointComparison
+public import Poincare.Geometrization.Chapter04.ExtractedLimitComparison
+
+@[expose] public section
+
+/-!
+# Geometrization blueprint formalization
+
+Faithful, source-ordered formalization of the mathematical statements in
+`master207A.tex` and `master207B.tex`.  This namespace is separate from the
+older bounded executable schemas in `Master207A.lean` and `Master207B.lean`.
+-/
