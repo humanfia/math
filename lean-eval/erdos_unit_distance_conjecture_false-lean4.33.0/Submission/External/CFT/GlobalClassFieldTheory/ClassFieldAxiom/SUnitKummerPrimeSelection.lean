@@ -1,0 +1,18 @@
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.FinitePlaceDecomposition
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.RestrictionKernel
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.BasePlaceSelection
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.CoordinatePlaces
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.PrimeSet
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.DecompositionFields
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.SUnitKummerPrimeSelection.Conclusion
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+/-!
+# S-unit Kummer prime selection
+
+This aggregate module exposes the restriction-kernel construction, prime
+selection, decomposition-field identifications, and the final local-power
+kernel theorem.
+-/

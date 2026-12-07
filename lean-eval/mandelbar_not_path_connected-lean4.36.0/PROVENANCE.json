@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_mandelbar_not_path_connected",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "mandelbar_not_path_connected-lean4.35.0-rc3"
+  ]
+}

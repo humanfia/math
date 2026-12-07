@@ -1,0 +1,633 @@
+-- Copied from qinz1yang/differential-geometry@fd2f07fb (Apache-2.0; see NOTICE and
+-- LICENSES/differential-geometry/): DifferentialGeometry/Geometry/Connection/LeviCivita/Divergence/FrameInvariance.lean, DifferentialGeometry/Geometry/Operator/Laplacian/LeviCivitaIdentification.lean.
+-- Changed: module names DifferentialGeometry.* -> Submission.DG.* in imports and `from`; `set_option maxSynthPendingDepth 3` (the library's lakefile option) added; files concatenated in import order, each in its own `section`.
+import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+import Submission.DG.Geometry.Connection.DivergenceCovariantTrace
+import Submission.DG.Geometry.Operator.Laplacian.Rough
+import Submission.DG.Geometry.Coordinates.Frame.Coordinate
+import Submission.DG.Geometry.Coordinates.Connection.Christoffel
+import Submission.DG.Geometry.Coordinates.MetricCompatibility.Inverse
+import Submission.DG.Geometry.Connection.TensorNabla.InducedConnection
+import Submission.DG.Geometry.Operator.Laplacian.Basic
+import Submission.DG.Geometry.Operator.Hessian.Trace.Realization
+
+set_option maxSynthPendingDepth 3
+
+-- ====== begin DifferentialGeometry/Geometry/Connection/LeviCivita/Divergence/FrameInvariance.lean ======
+section
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+
+noncomputable section
+
+
+
+open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
+open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
+
+
+namespace DifferentialGeometry.Geometry.Connection
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Tensor
+open DifferentialGeometry.Tensor0SBundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+def nablaCovTensor (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
+    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 b :=
+  (((continuousMultilinearCurryFin1 ℝ (TangentSpace I b) ℝ).symm.toContinuousLinearMap).comp
+    ((g.inner b).comp ((LeviCivita (I := I) g).toFun Z.toFun b))).uncurryLeft
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [T2Space M] [SigmaCompactSpace M] in
+@[simp] lemma nablaCovTensor_apply (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M)
+    (v : Fin 2 → TangentSpace I b) :
+    nablaCovTensor (I := I) g Z b v =
+      g.inner b ((LeviCivita (I := I) g).toFun Z.toFun b (v 0)) (v 1) := by
+  simp only [nablaCovTensor]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma chartInvGram_metricInverse (g : SmoothRiemannianMetric I M) (α : M) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    MetricInverseInBasis (I := I) g b (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb)
+      (fun m n => chartInvGramMatrix (I := I) g α b m n) := by
+  intro i j
+  refine ⟨?_, ?_⟩
+  · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g α hb
+    have hentry : (chartInvGramMatrix (I := I) g α b * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b) i j
+        = (1 : Matrix _ _ ℝ) i j := by rw [hmul]
+    rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+    rw [← hentry]
+    exact Finset.sum_congr rfl fun k _ => by
+      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+  · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hb
+    have hentry : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b * chartInvGramMatrix (I := I) g α b) i j
+        = (1 : Matrix _ _ ℝ) i j := by rw [hmul]
+    rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+    rw [← hentry]
+    exact Finset.sum_congr rfl fun k _ => by
+      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [T2Space M] [SigmaCompactSpace M] in
+private lemma metricTracePair0SAt_nablaCov_eq_chartSum
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    metricTracePair0SAt (I := I) g (nablaCovTensor (I := I) g Z b) =
+      ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
+        chartInvGramMatrix (I := I) g α b m n *
+          g.inner b
+            ((LeviCivita (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b) := by
+  rw [metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb)
+    (fun m n => chartInvGramMatrix (I := I) g α b m n)
+    (chartInvGram_metricInverse (I := I) g α hb)]
+  refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
+  rw [nablaCovTensor_apply]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+  simp only [vec2]
+  norm_num
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma self_mem_goodSet (x : M) :
+    x ∈ chartLeviCivitaGoodSet (I := I) x := by
+  rw [mem_chartLeviCivitaGoodSet_iff]
+  refine ⟨mem_extChartAt_source (I := I) x,
+    mem_baseSet_trivializationAt E (TangentSpace I) x, ?_⟩
+  rw [(isOpen_extChartAt_target (I := I) x).interior_eq]
+  exact (extChartAt I x).map_source (mem_extChartAt_source (I := I) x)
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+theorem metricTracePair0SAt_nablaCov_eq_divergence
+    (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    metricTracePair0SAt (I := I) g (nablaCovTensor (I := I) g Z x) =
+      divergenceG (I := I) g Z x := by
+  classical
+  have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x := self_mem_goodSet (I := I) x
+  have hx_base : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
+  have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
+  rw [metricTracePair0SAt_nablaCov_eq_chartSum (I := I) g x Z hx_base]
+  rw [metricTrace_eq_coord_covariant_divergence (I := I) g x Z hx_good]
+  rw [voss_weyl_divergence_formula (I := I) g x Z hx_source]
+  rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hx_good]
+  rw [Finset.sum_add_distrib]
+  congr 1
+  rw [show (∑ i : Fin (Module.finrank ℝ E),
+          chartCoeffOnE (I := I) x Z i (extChartAt I x x) *
+            ∑ k : Fin (Module.finrank ℝ E),
+              chartChristoffel (I := I) g x i k k (extChartAt I x x)) =
+        ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
+          chartChristoffel (I := I) g x i k k (extChartAt I x x) *
+            chartCoeffOnE (I := I) x Z i (extChartAt I x x) from by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      ring]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  rw [chartChristoffel_symm (I := I) g x k i k]
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+theorem divergence_g_eq_finBasis_metricTrace
+    (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    divergenceG (I := I) g Z x =
+      ∑ i : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+              (I := I) g x i j (extChartAt I x x) *
+            g.inner x
+              ((LeviCivita (I := I) g).toFun Z.toFun x
+                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x))
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x) := by
+  classical
+  rw [← metricTracePair0SAt_nablaCov_eq_divergence (I := I) g Z x]
+  rw [metricTracePair0SAt_eq_sum_basis (I := I) g
+    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun i j => DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      (I := I) g x i j (extChartAt I x x))
+    (Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+      (I := I) g x)]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [nablaCovTensor_apply]
+  rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply,
+    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+  simp only [vec2]
+  norm_num
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma coeff_cov_eq_deriv_add_christoffel
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+    (x₀ : M) (i k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff k
+      x₀
+        ((cov Z.toFun x₀) (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ i
+          x₀)) =
+      mvfderiv (I := I)
+          (fun y : M =>
+            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+              x₀).coeff k y (Z.toFun y))
+          x₀ (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ i x₀) +
+        ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀)
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                x₀) x₀ i l k *
+            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+              x₀).coeff l x₀ (Z.toFun x₀) := by
+  classical
+  set hframe := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+    x₀ with hframe_def
+  set frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ with hfr_def
+  set u := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀ with hu_def
+  have hx₀ : x₀ ∈ u := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀
+  have hu_open : IsOpen u := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open
+    (I := I) x₀
+  have hu_nhds : u ∈ 𝓝 x₀ := hu_open.mem_nhds hx₀
+  have hZ1 : ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
+      (fun y : M => (⟨y, Z.toFun y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
+    (Z.contMDiff x₀).of_le (by norm_num)
+  set Zc : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> M -> Real :=
+    fun l y => hframe.coeff l y (Z.toFun y) with hZc_def
+  have hZc_diff : ∀ l, MDifferentiableAt I 𝓘(Real, Real) (Zc l) x₀ := by
+    intro l
+    set e := DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt (I := I) x₀ with
+      he_def
+    have hxe : x₀ ∈ e.baseSet := by
+      simp [e, DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt]
+    have hraw :=
+      contMDiffAt_localFrameCoeff
+        (I := I) (V := TangentSpace I) (e := e)
+        (b := Module.finBasis Real E) (s := Z.toFun)
+        (k := (1 : WithTop ℕ∞)) hxe hZ1 l
+    have hcoeff : ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞) (Zc l) x₀ := by
+      change ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
+        (fun y => (Trivialization.localFrameCoeff I e (Module.finBasis Real E) l y) (Z.toFun y)) x₀
+      exact hraw
+    exact hcoeff.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
+  have hframevec_diff : ∀ l,
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, frame l y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
+    fun l => DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mdifferentiableAt (I := I) x₀
+               l
+  have hZdiff :
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, Z.toFun y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
+    Z.mdifferentiableAt
+  have hZexp : ∀ᶠ y in 𝓝 x₀, Z.toFun y = ∑ l, Zc l y • frame l y := by
+    filter_upwards [hu_nhds] with y hy
+    exact hframe.coeff_sum_eq (fun z => Z.toFun z) hy
+  have hsummand_diff : ∀ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, Zc l y • frame l y⟩ :
+          TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
+    intro l
+    exact (hZc_diff l).smul_section (hframevec_diff l)
+  have hpartial_diff : ∀ (s : Finset
+    (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)),
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, ∑ l ∈ s, Zc l y • frame l y⟩ :
+          TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        have hz : MDifferentiableAt I (I.prod 𝓘(Real, E))
+            (fun y : M => (⟨y, (0 : TangentSpace I y)⟩ :
+              TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
+          mdifferentiableAt_zeroSection (𝕜 := Real) (E := (TangentSpace I : M → Type _))
+            (F := E) (IB := I) (x := x₀)
+        simpa using hz
+    | insert a s ha ih =>
+        have heq : (fun y : M => (⟨y, ∑ l ∈ insert a s, Zc l y • frame l y⟩ :
+              TotalSpace E (TangentSpace I : M -> Type _))) =
+            (fun y : M => (⟨y, Zc a y • frame a y + ∑ l ∈ s, Zc l y • frame l y⟩ :
+              TotalSpace E (TangentSpace I : M -> Type _))) := by
+          funext y; rw [Finset.sum_insert ha]
+        rw [heq]
+        exact mdifferentiableAt_add_section (hsummand_diff a) ih
+  have hcov_sum :
+      cov (fun y : M => ∑ l, Zc l y • frame l y) x₀ =
+        ∑ l, (Zc l x₀ • cov (frame l) x₀ +
+          (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
+    classical
+    have hadd : ∀ (s : Finset
+      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)),
+        cov (fun y : M => ∑ l ∈ s, Zc l y • frame l y) x₀ =
+          ∑ l ∈ s, (Zc l x₀ • cov (frame l) x₀ +
+            (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+          simp only [Finset.sum_empty]
+          exact cov.isCovariantDerivativeOnUniv.zero
+      | insert a s ha ih =>
+          have heqfun : (fun y : M => ∑ l ∈ insert a s, Zc l y • frame l y) =
+              ((fun y : M => Zc a y • frame a y) + fun y : M => ∑ l ∈ s, Zc l y • frame l y) := by
+            funext y; simp only [Pi.add_apply]; rw [Finset.sum_insert ha]
+          rw [heqfun]
+          rw [cov.isCovariantDerivativeOnUniv.add (hsummand_diff a) (hpartial_diff s)]
+          rw [Finset.sum_insert ha, ih]
+          congr 1
+          have hleib := cov.isCovariantDerivativeOnUniv.leibniz
+            (σ := fun y => frame a y) (g := Zc a) (hframevec_diff a) (hZc_diff a)
+          have hsmul_eq : (fun y : M => Zc a y • frame a y) = Zc a • (fun y => frame a y) := rfl
+          rw [hsmul_eq, hleib]
+    simpa using hadd Finset.univ
+  have hcovZ :
+      cov Z.toFun x₀ =
+        ∑ l, (Zc l x₀ • cov (frame l) x₀ +
+          (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
+    rw [← hcov_sum]
+    exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hZdiff
+      (by
+        have hsumdiff := hpartial_diff (Finset.univ)
+        simpa using hsumdiff)
+      univ_mem hZexp
+  rw [hcovZ]
+  rw [sum_apply]
+  rw [map_sum]
+  have hk_each : ∀ l,
+      hframe.coeff k x₀
+          ((Zc l x₀ • cov (frame l) x₀ +
+            (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) (frame i x₀)) =
+        Zc l x₀ *
+            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x₀ i l
+              k +
+          (if k = l then mvfderiv (I := I) (Zc k) x₀ (frame i x₀) else 0) := by
+    intro l
+    rw [add_apply, smul_apply,
+      ContinuousLinearMap.smulRight_apply, map_add]
+    congr 1
+    · rw [map_smul, smul_eq_mul]
+      congr 1
+    · rw [map_smul, smul_eq_mul]
+      have hcoeff_frame : hframe.coeff k x₀ (frame l x₀) = (if k = l then (1 : Real) else 0) := by
+        rw [IsLocalFrameOn.coeff_apply_of_mem hframe hx₀]
+        rw [show frame l x₀ = (hframe.toBasisAt hx₀) l from
+          (IsLocalFrameOn.toBasisAt_coe hframe hx₀ l).symm]
+        rw [Module.Basis.repr_self_apply]
+        by_cases hlk : l = k
+        · simp [hlk]
+        · rw [ite_eq_right hlk, ite_eq_right (fun h => hlk h.symm)]
+      rw [hcoeff_frame]
+      by_cases hkl : k = l
+      · simp [hkl]
+      · simp [hkl]
+  rw [Finset.sum_congr rfl fun l _ => hk_each l]
+  rw [Finset.sum_add_distrib]
+  rw [add_comm]
+  congr 1
+  · rw [Finset.sum_ite_eq Finset.univ k (fun _ => mvfderiv (I := I) (Zc k) x₀ (frame i x₀))]
+    rw [ite_eq_left (Finset.mem_univ k)]
+  · refine Finset.sum_congr rfl fun l _ => ?_
+    rw [hZc_def]
+    ring
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma inner_cov_frame_eq
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+    (x₀ : M) (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    g.inner x₀ ((cov Z.toFun x₀)
+      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ i x₀))
+        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ j x₀) =
+      ∑ k : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        (mvfderiv (I := I)
+            (fun y : M =>
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                x₀).coeff k y (Z.toFun y))
+            x₀ (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ i x₀) +
+          ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov
+                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀)
+                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                  x₀) x₀ i l k *
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                x₀).coeff l x₀ (Z.toFun x₀)) *
+        g.inner x₀ (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ k x₀)
+          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ j x₀) := by
+  classical
+  set hframe := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+    x₀ with hframe_def
+  set frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x₀ with hfr_def
+  have hx₀ : x₀ ∈ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x₀ :=
+    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x₀
+  have hexpand : (cov Z.toFun x₀) (frame i x₀) =
+      ∑ k, hframe.coeff k x₀ ((cov Z.toFun x₀) (frame i x₀)) • frame k x₀ :=
+    hframe.coeff_sum_eq (fun _ => (cov Z.toFun x₀) (frame i x₀)) hx₀
+  rw [hexpand]
+  rw [map_sum, sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [map_smul, smul_apply, smul_eq_mul]
+  rw [coeff_cov_eq_deriv_add_christoffel cov Z x₀ i k]
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+theorem divergence_g_eq_coordinateFrame_covariant_divergence
+    (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    divergenceG (I := I) g Z x =
+      ∑ p : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+        (mvfderiv (I := I)
+            (fun y : M =>
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                x).coeff p y (Z.toFun y))
+            x (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x p x) +
+          ∑ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame (LeviCivita (I := I) g)
+                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
+                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                  x) x p l p *
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+                x).coeff l x (Z.toFun x)) := by
+  classical
+  set frame := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x with hfr_def
+  set hfo := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x
+    with hfo_def
+  set gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+    fun i j => DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      (I := I) g x i j (extChartAt I x x) with hgInv_def
+  have hinv :=
+    Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+    (I := I) g x
+  set hfb := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x with
+    hfb_def
+  have hbasis_app : ∀ q, hfb q = frame q x := fun q =>
+    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply (I := I) x q
+  set C : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+    fun i k =>
+      mvfderiv (I := I) (fun y : M => hfo.coeff k y (Z.toFun y)) x (frame i x) +
+        ∑ l, DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
+          (LeviCivita (I := I) g)
+            frame hfo x i l k * hfo.coeff l x (Z.toFun x) with hC_def
+  rw [divergence_g_eq_finBasis_metricTrace (I := I) g Z x]
+  have hcontract : ∀ i k,
+      (∑ j, gInv i j * g.inner x (frame k x) (frame j x)) = (if i = k then (1 : Real) else 0) := by
+    intro i k
+    have h := (hinv i k).1
+    calc (∑ j, gInv i j * g.inner x (frame k x) (frame j x))
+        = ∑ j, gInv i j * g.inner x (hfb j) (hfb k) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [hbasis_app j, hbasis_app k, g.symm x (frame k x) (frame j x)]
+      _ = if i = k then (1 : Real) else 0 := h
+  calc (∑ i, ∑ j, gInv i j * g.inner x ((LeviCivita (I := I) g).toFun Z.toFun x (frame i x))
+    (frame j x))
+      = ∑ i, ∑ j, gInv i j * ∑ k, C i k * g.inner x (frame k x) (frame j x) := by
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+        rw [inner_cov_frame_eq (LeviCivita (I := I) g) g Z x i j]
+    _ = ∑ i, ∑ k, C i k * (∑ j, gInv i j * g.inner x (frame k x) (frame j x)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [show (∑ j, gInv i j * ∑ k, C i k * g.inner x (frame k x) (frame j x)) =
+              ∑ j, ∑ k, gInv i j * (C i k * g.inner x (frame k x) (frame j x)) from by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [Finset.mul_sum]]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        ring
+    _ = ∑ i, ∑ k, C i k * (if i = k then (1 : Real) else 0) := by
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
+        rw [hcontract i k]
+    _ = ∑ i, C i i := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.sum_eq_single i]
+        · rw [ite_eq_left rfl, mul_one]
+        · intro k _ hki; rw [ite_eq_right (fun h => hki h.symm), mul_zero]
+        · intro hi; exact absurd (Finset.mem_univ i) hi
+
+end DifferentialGeometry.Geometry.Connection
+end
+end
+-- ====== end DifferentialGeometry/Geometry/Connection/LeviCivita/Divergence/FrameInvariance.lean ======
+
+-- ====== begin DifferentialGeometry/Geometry/Operator/Laplacian/LeviCivitaIdentification.lean ======
+section
+
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+
+set_option autoImplicit false
+
+noncomputable section
+
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff BigOperators
+
+namespace DifferentialGeometry.Geometry.Operator
+
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Tensor0SBundle
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+variable {H : Type uH} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+variable [T2Space M] [SigmaCompactSpace M]
+
+omit [NeZero (Module.finrank Real E)] in
+omit [CompactSpace M] in
+omit [SigmaCompactSpace M] in
+theorem divergence_levi_eq
+    (g : SmoothRiemannianMetric I M)
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
+    divergence (I := I) (LeviCivita (I := I) g) Z.toFun x =
+      divergenceG (I := I) g Z x := by
+  classical
+  by_cases hdim : Module.finrank Real E = 0
+  · have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
+    let : Subsingleton (TangentSpace I x) :=
+      Module.finrank_zero_iff.mp htang
+    rw [divergence_eq]
+    rw [Subsingleton.elim (LeviCivita (I := I) g Z.toFun x).toLinearMap 0]
+    simp only [map_zero, divergence_g_def, localDivergence_def]
+    change 0 = (∑ _i : Fin (Module.finrank Real E), _) / _
+    have huniv : (Finset.univ : Finset (Fin (Module.finrank Real E))) = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro i _
+      have hi0 : i.val < 0 := by
+        simpa only [hdim] using i.isLt
+      exact (Nat.not_lt_zero _ hi0).elim
+    rw [huniv]
+    simp
+  let : NeZero (Module.finrank Real E) := ⟨hdim⟩
+  let D := (tangentMetricData (I := I) g x).metric
+  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
+  let : InnerProductSpace Real (TangentSpace I x) :=
+    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
+  let ob := stdOrthonormalBasis Real (TangentSpace I x)
+  let basis := ob.toBasis
+  have hON : ∀ i j, g.inner x (basis i) (basis j) =
+      if i = j then (1 : Real) else 0 := by
+    intro i j
+    have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
+      MetricFiberData.toCore_inner D (ob i) (ob j)
+    have hob := ob.inner_eq_ite i j
+    change g.inner x (ob.toBasis i) (ob.toBasis j) =
+      if i = j then (1 : Real) else 0
+    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+      (ob.toBasis i) (ob.toBasis j)]
+    change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
+    rw [← hinner]
+    exact hob
+  have hinv : MetricInverseInBasis (I := I) g x basis
+      (fun i j => if i = j then (1 : Real) else 0) := by
+    intro i j
+    constructor <;> simp [hON]
+  rw [divergence_eq]
+  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
+    (fun i j => if i = j then 1 else 0) hinv]
+  rw [← metricTracePair0SAt_nablaCov_eq_divergence (I := I) g Z x]
+  rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
+    (fun i j => if i = j then 1 else 0) hinv]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [nablaCovTensor_apply]
+  simp only [vec2]
+  norm_num
+
+omit [NeZero (Module.finrank Real E)] in
+omit [CompactSpace M] in
+omit [SigmaCompactSpace M] in
+theorem laplacian_levi_eq
+    (g : SmoothRiemannianMetric I M) {f : M → Real}
+    (hf : ContMDiff I 𝓘(Real, Real) ∞ f) (x : M) :
+    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+      ΔG (I := I) g ⟨_, hf⟩ x := by
+  have hdiv := divergence_levi_eq (I := I) g (gradG (I := I) g ⟨_, hf⟩) x
+  unfold laplacian ΔG
+  have hgrad : gradientFun (I := I) g f = (gradG (I := I) g ⟨f, hf⟩).toFun := by
+    funext y
+    unfold gradientFun gradG gradFun mvfderiv
+    rfl
+  rw [hgrad]
+  exact hdiv
+
+omit [NeZero (Module.finrank Real E)] in
+omit [CompactSpace M] in
+omit [SigmaCompactSpace M] in
+theorem Δ_g_congr_of_eventuallyEq
+    (g : SmoothRiemannianMetric I M) {f h : M → Real} {x : M}
+    (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
+    (hh : ContMDiff I 𝓘(Real, Real) ∞ h)
+    (heq : f =ᶠ[nhds x] h) :
+    ΔG (I := I) g ⟨f, hf⟩ x = ΔG (I := I) g ⟨h, hh⟩ x := by
+  rw [← laplacian_levi_eq (I := I) g hf x]
+  rw [← laplacian_levi_eq (I := I) g hh x]
+  exact laplacian_congr_of_eventuallyEq (I := I)
+    (LeviCivita (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
+
+omit [NeZero (Module.finrank Real E)] in
+omit [CompactSpace M] in
+omit [SigmaCompactSpace M] in
+omit [T2Space M] in
+theorem Δ_g_neg
+    (g : SmoothRiemannianMetric I M) {f : M → Real} {x : M}
+    (hf : ContMDiff I 𝓘(Real, Real) ∞ f) :
+    ΔG (I := I) g ⟨fun y => -f y, hf.neg⟩ x =
+      -ΔG (I := I) g ⟨f, hf⟩ x := by
+  classical
+  let F : C^∞⟮I, M; ℝ⟯ := ⟨f, hf⟩
+  have hadd := Δ_g_add (I := I) g F (-F) x
+  have hcancel : ΔG (I := I) g (F + -F) x = 0 := by
+    rw [add_neg_cancel]
+    exact Δ_g_const (I := I) g (0 : Real) x
+  change ΔG (I := I) g (-F) x = -ΔG (I := I) g F x
+  linarith
+
+omit [NeZero (Module.finrank Real E)] in
+omit [CompactSpace M] in
+omit [SigmaCompactSpace M] in
+theorem laplacianAt_eq_delta
+    (G : MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
+    {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
+    (hconn : G.connection t = LeviCivita (I := I) (G.metric t)) (x : M) :
+    laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
+  unfold laplacianAt
+  rw [hconn]
+  exact laplacian_levi_eq (I := I) (G.metric t) hf x
+
+end DifferentialGeometry.Geometry.Operator
+
+end
+end
+-- ====== end DifferentialGeometry/Geometry/Operator/Laplacian/LeviCivitaIdentification.lean ======

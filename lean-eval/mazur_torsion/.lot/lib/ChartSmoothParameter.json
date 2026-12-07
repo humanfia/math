@@ -1,0 +1,14 @@
+{
+  "name": "ChartSmoothParameter",
+  "module": "Submission.Lib.ChartSmoothParameter",
+  "files": [
+    "Submission/Lib/ChartSmoothParameter.lean",
+    "Submission/Lib/ChartSmoothParameter/LocalParameter.lean"
+  ],
+  "by": "x0098",
+  "gid": "g00214",
+  "from": "here:o047",
+  "purpose": "Smoothness near a chart point supplied with an étale reciprocal-line germ.",
+  "at": 1795945959.299769,
+  "sha": "6331b55f124fb7e9f0fbabd161bb78dc609ee113"
+}

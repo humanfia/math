@@ -1,0 +1,15 @@
+{
+  "name": "ComplexUniformization",
+  "module": "Submission.Lib.ComplexUniformization",
+  "files": [
+    "Submission/Lib/ComplexUniformization.lean",
+    "Submission/Lib/ComplexUniformization/UniformizationAnalysis.lean",
+    "Submission/Lib/ComplexUniformization/UniformizationChord.lean"
+  ],
+  "by": "x0042",
+  "gid": "g00087",
+  "from": "here:root",
+  "purpose": "Complex uniformization by the Weierstrass functions",
+  "at": 1795942702.1579452,
+  "sha": "bbb3d849c12f9c9e8b81dd1d783bf8e6fd423933"
+}

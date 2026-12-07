@@ -1,0 +1,188 @@
+-- Copied from qinz1yang/differential-geometry@fd2f07fb (Apache-2.0; see NOTICE and
+-- LICENSES/differential-geometry/): DifferentialGeometry/Analysis/Integration/Lp/BoundedComposition.lean, DifferentialGeometry/Analysis/Sobolev/MetricTarget/WeakCompactness.lean.
+-- Changed: module names DifferentialGeometry.* -> Submission.DG.* in imports and `from`; `set_option maxSynthPendingDepth 3` (the library's lakefile option) added; files concatenated in import order, each in its own `section`.
+import Submission.DG.Analysis.Integration.Lp.BoundedConvergence
+import Submission.DG.Analysis.Sobolev.Euclidean.LipschitzWitness
+import Submission.DG.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+import Submission.DG.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+import Submission.DG.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+
+set_option maxSynthPendingDepth 3
+
+-- ====== begin DifferentialGeometry/Analysis/Integration/Lp/BoundedComposition.lean ======
+section
+
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory
+open scoped ENNReal Topology
+
+namespace MeasureTheory
+
+theorem memLp_and_tendsto_eLpNorm_comp_of_ae_tendsto_of_bounded
+    {α X F : Type*} [MeasurableSpace α] [TopologicalSpace X]
+    [NormedAddCommGroup F] {μ : Measure α} [IsFiniteMeasure μ]
+    {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ⊤)
+    {Φ : X → F} (hΦ : Continuous Φ) {D : ℝ} (hD : ∀ x, ‖Φ x‖ ≤ D)
+    {U : ℕ → α → X} {v : α → X}
+    (hU : ∀ n, AEStronglyMeasurable (Φ ∘ U n) μ)
+    (hlim : ∀ᵐ x ∂μ, Tendsto (fun n => U n x) atTop (𝓝 (v x))) :
+    MemLp (Φ ∘ v) p μ ∧
+      Tendsto (fun n => eLpNorm (fun x => Φ (U n x) - Φ (v x)) p μ) atTop (𝓝 0) := by
+  let : Fact (1 ≤ p) := ⟨hp⟩
+  have hscalar : ∀ᵐ x ∂μ, Tendsto (fun n => Φ (U n x)) atTop (𝓝 (Φ (v x))) :=
+    hlim.mono fun x hx => (hΦ.tendsto (v x)).comp hx
+  have hfm (n : ℕ) : MemLp (Φ ∘ U n) p μ :=
+    MemLp.of_bound (hU n) D (Eventually.of_forall fun x => hD (U n x))
+  have hvm : MemLp (Φ ∘ v) p μ := MemLp.of_bound
+    (aestronglyMeasurable_of_tendsto_ae atTop hU hscalar) D
+    (Eventually.of_forall fun x => hD (v x))
+  have hbound : ∀ n, ∀ᵐ x ∂μ, ‖(hfm n).toLp (Φ ∘ U n) x‖ ≤ D := by
+    intro n
+    filter_upwards [(hfm n).coeFn_toLp] with x hx
+    rw [hx]
+    exact hD (U n x)
+  have hLp : ∀ᵐ x ∂μ, Tendsto (fun n => (hfm n).toLp (Φ ∘ U n) x)
+      atTop (𝓝 (hvm.toLp (Φ ∘ v) x)) := by
+    filter_upwards [hscalar, ae_all_iff.mpr (fun n => (hfm n).coeFn_toLp),
+      hvm.coeFn_toLp] with x hx hn hv
+    simpa only [hn, hv, Function.comp_apply] using hx
+  refine ⟨hvm, ?_⟩
+  exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm''
+    (fun n => Φ ∘ U n) hfm (Φ ∘ v) hvm).mp
+    (Lp.tendsto_of_ae_tendsto_of_ae_norm_le hpt
+      (fun n => (hfm n).toLp (Φ ∘ U n)) (hvm.toLp (Φ ∘ v)) hbound hLp)
+
+end MeasureTheory
+
+end
+
+end
+end
+-- ====== end DifferentialGeometry/Analysis/Integration/Lp/BoundedComposition.lean ======
+
+-- ====== begin DifferentialGeometry/Analysis/Sobolev/MetricTarget/WeakCompactness.lean ======
+section
+
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ENNReal NNReal Topology
+
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+theorem exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
+    {X : Type*} [TopologicalSpace X] {Ω : Set E}
+    [IsFiniteMeasure (volume.restrict Ω)]
+    {Φ : X → ℝ} (hΦ : Continuous Φ) {D : ℝ} (hD : ∀ p, ‖Φ p‖ ≤ D)
+    (U : ℕ → E → X) (v : E → X)
+    (hLip : ∀ n, ∃ K : ℝ≥0, LipschitzWith K (Φ ∘ U n))
+    (hae : ∀ᵐ x ∂volume.restrict Ω,
+      Tendsto (fun n => U n x) atTop (𝓝 (v x)))
+    {B : ℝ} (hB : ∀ n, (∫ x in Ω, ‖fderiv ℝ (Φ ∘ U n) x‖ ^ 2) ≤ B) :
+    ∃ (hs : ∀ n, DeGiorgi.MemW1pWitness 2 (Φ ∘ U n) Ω)
+      (σ : ℕ → ℕ) (hv : DeGiorgi.MemW1pWitness 2 (Φ ∘ v) Ω),
+      (∀ n x i, (hs n).weakGrad x i =
+        fderiv ℝ (Φ ∘ U n) x (EuclideanSpace.single i 1)) ∧
+      StrictMono σ ∧
+      Tendsto (fun n => eLpNorm (fun x => Φ (U n x) - Φ (v x))
+        2 (volume.restrict Ω)) atTop (𝓝 0) ∧
+      ‖DeGiorgi.gradLpOfWitness hv‖ ≤ Real.sqrt B ∧
+      (∀ z : Lp E 2 (volume.restrict Ω),
+        Tendsto (fun n => inner ℝ (DeGiorgi.gradLpOfWitness (hs (σ n))) z) atTop
+          (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness hv) z))) ∧
+      (∫ x in Ω, ‖hv.weakGrad x‖ ^ 2) ≤
+        liminf (fun n => ∫ x in Ω, ‖fderiv ℝ (Φ ∘ U n) x‖ ^ 2) atTop := by
+  choose K hK using hLip
+  have hfm (n : ℕ) : MemLp (Φ ∘ U n) 2 (volume.restrict Ω) :=
+    MemLp.of_bound (hK n).continuous.aestronglyMeasurable D
+      (Eventually.of_forall fun x => hD (U n x))
+  have hdfm (n : ℕ) : MemLp (fderiv ℝ (Φ ∘ U n)) 2 (volume.restrict Ω) :=
+    MemLp.of_bound (measurable_fderiv ℝ (Φ ∘ U n)).aestronglyMeasurable (K n)
+      (Eventually.of_forall fun x => norm_fderiv_le_of_lipschitz ℝ (hK n))
+  choose hs hrep hnorm using fun n =>
+    exists_memW1pWitness_fderiv_of_lipschitz (hK n) (hfm n) (hdfm n)
+  have hbound (n : ℕ) : ‖DeGiorgi.gradLpOfWitness (hs n)‖ ≤ Real.sqrt B := by
+    rw [DeGiorgi.gradLpOfWitness, Lp.norm_toLp, hnorm n]
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top
+      (Analysis.Integration.eLpNorm_two_le_of_integral_norm_sq_le (hdfm n) (hB n))).trans_eq
+      (ENNReal.toReal_ofReal (Real.sqrt_nonneg B))
+  obtain ⟨hvm, hL2⟩ := MeasureTheory.memLp_and_tendsto_eLpNorm_comp_of_ae_tendsto_of_bounded
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
+    hΦ hD (fun n => (hfm n).aestronglyMeasurable) hae
+  let q : ℕ → ℝ := fun n => ∫ x in Ω, ‖fderiv ℝ (Φ ∘ U n) x‖ ^ 2
+  have hqlo : IsBoundedUnder (· ≥ ·) atTop q := by
+    refine ⟨0, ?_⟩
+    change ∀ᶠ n in atTop, 0 ≤ q n
+    exact Eventually.of_forall fun n => integral_nonneg fun x => sq_nonneg _
+  have hqhi : IsCoboundedUnder (· ≥ ·) atTop q :=
+    isCoboundedUnder_ge_of_eventually_le atTop (Eventually.of_forall hB)
+  obtain ⟨ρ, hρq, hρ⟩ := exists_seq_tendsto_liminf hqhi hqlo
+  obtain ⟨θ, hθ, hρθ⟩ := strictMono_subseq_of_tendsto_atTop hρ
+  let τ := ρ ∘ θ
+  have hτ : StrictMono τ := hρθ
+  have hτq : Tendsto (fun n => q (τ n)) atTop (𝓝 (liminf q atTop)) :=
+    hρq.comp hθ.tendsto_atTop
+  obtain ⟨ψ, hv, hψ, hvbound, hweak⟩ :=
+    exists_memW1pWitness_of_tendsto_L2_norm_bounded
+      (fun n => hs (τ n)) hvm (fun n => hbound (τ n)) (hL2.comp hτ.tendsto_atTop)
+  let σ := τ ∘ ψ
+  have hσ : StrictMono σ := hτ.comp hψ
+  refine ⟨hs, σ, hv, hrep, hσ, hL2, hvbound, hweak, ?_⟩
+  let Q : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
+  have hdual (F : Lp E 2 (volume.restrict Ω) →L[ℝ] ℝ) :
+      Tendsto (fun n => F (DeGiorgi.gradLpOfWitness (hs (σ n)))) atTop
+        (𝓝 (F (DeGiorgi.gradLpOfWitness hv))) := by
+    have hF (w : Lp E 2 (volume.restrict Ω)) :
+        F w = inner ℝ w ((_root_.InnerProductSpace.toDual ℝ _).symm F) := by
+      rw [real_inner_comm, _root_.InnerProductSpace.toDual_symm_apply]
+    simpa only [hF, σ, Function.comp_apply] using
+      hweak ((_root_.InnerProductSpace.toDual ℝ _).symm F)
+  have hlsc := integral_quadratic_le_liminf_of_weak (μ := volume.restrict Ω)
+    (fun _ _ => Q) (fun _ => Q)
+    (fun _ _ _ => aestronglyMeasurable_const) (fun _ _ => aestronglyMeasurable_const)
+    (fun _ => ‖Q‖) ‖Q‖ (fun _ => Eventually.of_forall fun _ => le_rfl)
+    (Eventually.of_forall fun _ => le_rfl)
+    (fun δ hδ => Eventually.of_forall fun _ => Eventually.of_forall fun _ => by
+      have he : Q - Q = 0 := by
+        ext x y
+        change Q x y - Q x y = 0
+        exact sub_self _
+      rw [he]
+      exact (ContinuousLinearMap.opNorm_zero : ‖(0 : E →L[ℝ] E →L[ℝ] ℝ)‖ = 0).le.trans hδ.le)
+    (fun _ => Eventually.of_forall fun _ x => by
+      change 0 ≤ inner ℝ x x
+      exact real_inner_self_nonneg)
+    (fun n => DeGiorgi.gradLpOfWitness (hs (σ n))) (DeGiorgi.gradLpOfWitness hv) hdual
+  have hQ (w : Lp E 2 (volume.restrict Ω)) :
+      (∫ x in Ω, Q (w x) (w x)) = ‖w‖ ^ 2 := by
+    change inner ℝ w w = ‖w‖ ^ 2
+    exact real_inner_self_eq_norm_sq w
+  have henergy (n : ℕ) : ‖DeGiorgi.gradLpOfWitness (hs n)‖ ^ 2 = q n := by
+    rw [DeGiorgi.gradLpOfWitness, Lp.norm_toLp, hnorm n]
+    simpa only [q, eLpNorm_norm _ (hdfm n).aestronglyMeasurable] using
+      (Analysis.Integration.integral_sq_eq_l2 (hdfm n).norm).symm
+  simp only [hQ, henergy] at hlsc
+  have hσq : Tendsto (fun n => q (σ n)) atTop (𝓝 (liminf q atTop)) := by
+    simpa only [σ, Function.comp_def] using hτq.comp hψ.tendsto_atTop
+  rw [hσq.liminf_eq] at hlsc
+  rw [norm_gradLpOfWitness_sq_eq_integral] at hlsc
+  exact hlsc
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+end
+
+end
+end
+-- ====== end DifferentialGeometry/Analysis/Sobolev/MetricTarget/WeakCompactness.lean ======

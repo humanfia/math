@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_ProjectiveCartesian
+import Mathlib.Tactic
+
+open Geometry.Equichordal Set Topology

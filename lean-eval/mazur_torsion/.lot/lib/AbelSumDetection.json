@@ -1,0 +1,21 @@
+{
+  "name": "AbelSumDetection",
+  "module": "Submission.Lib.AbelSumDetection",
+  "files": [
+    "Submission/Lib/AbelSumDetection.lean",
+    "Submission/Lib/AbelSumDetection/CotangentClasses.lean",
+    "Submission/Lib/AbelSumDetection/Difference.lean",
+    "Submission/Lib/AbelSumDetection/FiberPoints.lean",
+    "Submission/Lib/AbelSumDetection/JetDetection.lean",
+    "Submission/Lib/AbelSumDetection/RelativeDifferential.lean",
+    "Submission/Lib/AbelSumDetection/SmoothAbelJets.lean",
+    "Submission/Lib/AbelSumDetection/SmoothLifting.lean",
+    "Submission/Lib/AbelSumDetection/SpecialPullback.lean"
+  ],
+  "by": "x0125",
+  "gid": "g00199",
+  "from": "here:o058",
+  "purpose": "Detection of invariant differentials at the special cusp by a smooth Abel sum.",
+  "at": 1795945484.100766,
+  "sha": "4458653a43a6bc6e3b4449415fd150ec18bfdca9"
+}

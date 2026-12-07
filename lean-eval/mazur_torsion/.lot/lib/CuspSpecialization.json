@@ -1,0 +1,14 @@
+{
+  "name": "CuspSpecialization",
+  "module": "Submission.Lib.CuspSpecialization",
+  "files": [
+    "Submission/Lib/CuspSpecialization.lean",
+    "Submission/Lib/CuspSpecialization/Torsion.lean"
+  ],
+  "by": "x0005",
+  "gid": "g00017",
+  "from": "here:o007",
+  "purpose": "",
+  "at": 1795939980.8549469,
+  "sha": "4eac2b1756a3abf641b9751d8a93020808ce76de"
+}

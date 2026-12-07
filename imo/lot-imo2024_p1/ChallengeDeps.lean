@@ -1,0 +1,26 @@
+import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import Mathlib.Tactic
+
+/-
+Copyright (c) 2024 The Compfiles Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Myers
+-/
+
+/-!
+# International Mathematical Olympiad 2024, Problem 1
+
+Determine all real numbers α such that, for every positive integer n, the
+integer
+
+     ⌊α⌋ + ⌊2α⌋ + ... + ⌊nα⌋
+
+is a multiple of n.
+-/
+
+namespace Imo2024P1
+
+set_option linter.unusedVariables false in
+abbrev solutionSet : Set ℝ := {α : ℝ | ∃ m : ℤ, α = 2 * m}
+
+end Imo2024P1

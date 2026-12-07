@@ -1,0 +1,16 @@
+{
+  "name": "HeckeCuspDisk",
+  "module": "Submission.Lib.HeckeCuspDisk",
+  "files": [
+    "Submission/Lib/HeckeCuspDisk.lean",
+    "Submission/Lib/HeckeCuspDisk/DiskTrace.lean",
+    "Submission/Lib/HeckeCuspDisk/JetProduct.lean",
+    "Submission/Lib/HeckeCuspDisk/Substitution.lean"
+  ],
+  "by": "x0126",
+  "gid": "g00169",
+  "from": "here:o059",
+  "purpose": "The formal branches of the integral weight-two Hecke correspondence.",
+  "at": 1795944478.992844,
+  "sha": "5a1f18b88ef5f279090237c9714d1577fc2ec4dc"
+}

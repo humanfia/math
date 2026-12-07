@@ -1,0 +1,15 @@
+{
+  "name": "AbelianHomExtension",
+  "module": "Submission.Lib.AbelianHomExtension",
+  "files": [
+    "Submission/Lib/AbelianHomExtension.lean",
+    "Submission/Lib/AbelianHomExtension/GroupIrreducible.lean",
+    "Submission/Lib/AbelianHomExtension/SmoothFiber.lean"
+  ],
+  "by": "x0075",
+  "gid": "g00140",
+  "from": "here:o035",
+  "purpose": "Integral group models and extension from their generic fibers.",
+  "at": 1795944024.036984,
+  "sha": "46e2d3a53af34724ff0fb79e0e195052bf653e96"
+}

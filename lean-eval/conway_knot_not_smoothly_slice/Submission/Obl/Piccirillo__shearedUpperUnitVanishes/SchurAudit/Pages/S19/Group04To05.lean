@@ -1,0 +1,44 @@
+-- Adapted from LOT o145, 15bdda61 at 15bdda615153, Submission/Obl/Piccirillo__shearedGridReducedLeeRank/SchurAudit/Pages/S19/Group04To05.lean.
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.SchurAudit.Pages.S19.Base
+
+section
+
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S19
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 32000000
+
+theorem expanded16 : expandedBlock 1024 64 = true := by decide +kernel
+
+theorem reduced16 : reducedBlock 1024 64 = true := by decide +kernel
+
+theorem expanded17 : expandedBlock 1088 64 = true := by decide +kernel
+
+theorem reduced17 : reducedBlock 1088 64 = true := by decide +kernel
+
+theorem expanded18 : expandedBlock 1152 64 = true := by decide +kernel
+
+theorem reduced18 : reducedBlock 1152 64 = true := by decide +kernel
+
+theorem expanded19 : expandedBlock 1216 64 = true := by decide +kernel
+
+theorem reduced19 : reducedBlock 1216 64 = true := by decide +kernel
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S19
+
+end
+
+section
+
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S19
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 32000000
+
+theorem expanded20 : expandedBlock 1280 64 = true := by decide +kernel
+
+theorem reduced20 : reducedBlock 1280 64 = true := by decide +kernel
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S19
+
+end

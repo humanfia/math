@@ -1,0 +1,15 @@
+{
+  "name": "GroupSchemeSpecialization",
+  "module": "Submission.Lib.GroupSchemeSpecialization",
+  "files": [
+    "Submission/Lib/GroupSchemeSpecialization.lean",
+    "Submission/Lib/GroupSchemeSpecialization/Group.lean",
+    "Submission/Lib/GroupSchemeSpecialization/Stalk.lean"
+  ],
+  "by": "x0033",
+  "gid": "g00032",
+  "from": "here:o017",
+  "purpose": "Injectivity of torsion specialization at five",
+  "at": 1795940630.8312616,
+  "sha": "f2f8230ce4fbd5d194d4ac05814ea4eee4275b01"
+}

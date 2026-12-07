@@ -1,0 +1,13 @@
+{
+  "name": "SpecialCuspExpansion",
+  "module": "Submission.Lib.SpecialCuspExpansion",
+  "files": [
+    "Submission/Lib/SpecialCuspExpansion.lean"
+  ],
+  "by": "x0162",
+  "gid": "g00212",
+  "from": "here:o024",
+  "purpose": "The q-expansion principle on the closed cusp stalk and its Kähler differentials.",
+  "at": 1795945853.2037013,
+  "sha": "15d3a4db9aa83165626d62b922982d5342a01dc5"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "EisensteinWeakDescent",
+  "module": "Submission.Lib.EisensteinWeakDescent",
+  "files": [
+    "Submission/Lib/EisensteinWeakDescent.lean",
+    "Submission/Lib/EisensteinWeakDescent/AdicCongruence.lean",
+    "Submission/Lib/EisensteinWeakDescent/AdicGroup.lean",
+    "Submission/Lib/EisensteinWeakDescent/FieldKernel.lean",
+    "Submission/Lib/EisensteinWeakDescent/FilteredIndex.lean",
+    "Submission/Lib/EisensteinWeakDescent/FiniteTestPoints.lean",
+    "Submission/Lib/EisensteinWeakDescent/IsogenyIndices.lean",
+    "Submission/Lib/EisensteinWeakDescent/ProperDescent.lean",
+    "Submission/Lib/EisensteinWeakDescent/ProperIndex.lean",
+    "Submission/Lib/EisensteinWeakDescent/RationalKummer.lean",
+    "Submission/Lib/EisensteinWeakDescent/WeakDescent.lean"
+  ],
+  "by": "x0169",
+  "gid": "g00275",
+  "from": "here:o017",
+  "purpose": "Numerical descent for rational points of proper local group models and",
+  "at": 1795951523.3187356,
+  "sha": "14f039d9ed8b6ae1138dc0fd82267eeb60447c07"
+}

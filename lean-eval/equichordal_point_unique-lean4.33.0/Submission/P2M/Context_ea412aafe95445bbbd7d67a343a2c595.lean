@@ -1,0 +1,3 @@
+import Submission.Definitions.Def_Topology_JordanBrouwer_CubeFixedPointData
+
+open Set Topology.JordanBrouwer

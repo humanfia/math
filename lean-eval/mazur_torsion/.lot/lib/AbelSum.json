@@ -1,0 +1,13 @@
+{
+  "name": "AbelSum",
+  "module": "Submission.Lib.AbelSum",
+  "files": [
+    "Submission/Lib/AbelSum.lean"
+  ],
+  "by": "x0141",
+  "gid": "g00182",
+  "from": null,
+  "purpose": "Finite sums of a curve map to an abelian scheme.",
+  "at": 1795944719.2928572,
+  "sha": "7367195bf84cd9c47bb4df6c34cebae4807cf20f"
+}

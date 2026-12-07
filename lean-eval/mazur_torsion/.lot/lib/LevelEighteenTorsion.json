@@ -1,0 +1,15 @@
+{
+  "name": "LevelEighteenTorsion",
+  "module": "Submission.Lib.LevelEighteenTorsion",
+  "files": [
+    "Submission/Lib/LevelEighteenTorsion.lean",
+    "Submission/Lib/LevelEighteenTorsion/Arithmetic.lean",
+    "Submission/Lib/LevelEighteenTorsion/Reduction.lean"
+  ],
+  "by": "x0007",
+  "gid": "g00048",
+  "from": null,
+  "purpose": "Torsion on the cubic-field quotient of the level-18 curve",
+  "at": 1795941520.6541202,
+  "sha": "11f4e21e58c806938fa0a34af68e34b6cdc2a0f9"
+}

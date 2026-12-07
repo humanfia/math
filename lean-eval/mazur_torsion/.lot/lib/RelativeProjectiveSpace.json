@@ -1,0 +1,13 @@
+{
+  "name": "RelativeProjectiveSpace",
+  "module": "Submission.Lib.RelativeProjectiveSpace",
+  "files": [
+    "Submission/Lib/RelativeProjectiveSpace.lean"
+  ],
+  "by": "x0123",
+  "gid": "g00166",
+  "from": null,
+  "purpose": "Projective space with its structure morphism to the affine base.",
+  "at": 1795944414.2749267,
+  "sha": "a379b6795ecdcbd8c05425688ee24dde90743c12"
+}

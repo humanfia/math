@@ -1,0 +1,15 @@
+{
+  "name": "GeometricCuspOrders",
+  "module": "Submission.Lib.GeometricCuspOrders",
+  "files": [
+    "Submission/Lib/GeometricCuspOrders.lean",
+    "Submission/Lib/GeometricCuspOrders/ChartOrders.lean",
+    "Submission/Lib/GeometricCuspOrders/DiskOrders.lean"
+  ],
+  "by": "x0167",
+  "gid": "g00230",
+  "from": "here:o050",
+  "purpose": "Centers of the cusp disks are precisely the geometric points appearing in the cusp divisor.",
+  "at": 1795946449.6382797,
+  "sha": "728810e0d5e4d7268f97c2704890ab83fc8d8598"
+}

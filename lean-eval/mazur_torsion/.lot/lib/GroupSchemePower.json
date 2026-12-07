@@ -1,0 +1,13 @@
+{
+  "name": "GroupSchemePower",
+  "module": "Submission.Lib.GroupSchemePower",
+  "files": [
+    "Submission/Lib/GroupSchemePower.lean"
+  ],
+  "by": "x0119",
+  "gid": "g00165",
+  "from": "here:o061",
+  "purpose": "Power maps prime to the characteristic on proper connected group schemes.",
+  "at": 1795944436.7737308,
+  "sha": "27aca3daabeb3569812beb7e0a4e1b1f9a61aaca"
+}

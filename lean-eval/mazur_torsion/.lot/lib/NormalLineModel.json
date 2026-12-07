@@ -1,0 +1,18 @@
+{
+  "name": "NormalLineModel",
+  "module": "Submission.Lib.NormalLineModel",
+  "files": [
+    "Submission/Lib/NormalLineModel.lean",
+    "Submission/Lib/NormalLineModel/FiniteJFiber.lean",
+    "Submission/Lib/NormalLineModel/FiniteNormalCurve.lean",
+    "Submission/Lib/NormalLineModel/NormalCurve.lean",
+    "Submission/Lib/NormalLineModel/NormalizationFiber.lean",
+    "Submission/Lib/NormalLineModel/NormalizationSmooth.lean"
+  ],
+  "by": "x0179",
+  "gid": "g00256",
+  "from": "here:o024",
+  "purpose": "Smoothness of finite normalizations of a polynomial line over a discrete valuation ring.",
+  "at": 1795948273.3531034,
+  "sha": "09df36c45390185b292259fb9c90b88349092ef2"
+}

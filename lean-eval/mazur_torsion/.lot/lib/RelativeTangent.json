@@ -1,0 +1,13 @@
+{
+  "name": "RelativeTangent",
+  "module": "Submission.Lib.RelativeTangent",
+  "files": [
+    "Submission/Lib/RelativeTangent.lean"
+  ],
+  "by": "x0091",
+  "gid": "g00118",
+  "from": "here:o036",
+  "purpose": "Relative tangent maps with residue-field coefficients.",
+  "at": 1795943121.893725,
+  "sha": "715413e5907755025f51c152262d54139da1a734"
+}

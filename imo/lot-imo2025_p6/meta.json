@@ -1,0 +1,903 @@
+{
+ "id": "imo2025_p6",
+ "competition": "IMO 2025",
+ "problem": 6,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 720.2,
+ "started_utc": "2026-11-14T07:12:17Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "lower_bound"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "upper_bound"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "ub.black_cells"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "ub.saturated_tiles"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "ub.saturated_disjoint"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "ub.border_tiles"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "ub.cross_disjoint"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "ub.coverage"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "deficiency_identity"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "staircase_inequality"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "staircase_chains"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "monotone_chains"
+  },
+  "o013": {
+   "state": "refuted",
+   "lean_name": "chain_choice"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "chain_induction"
+  },
+  "o015": {
+   "state": "accepted",
+   "lean_name": "chain_compress_cells"
+  },
+  "o016": {
+   "state": "accepted",
+   "lean_name": "chain_delete_tiles"
+  },
+  "o017": {
+   "state": "accepted",
+   "lean_name": "chain_inc_compress"
+  },
+  "o018": {
+   "state": "accepted",
+   "lean_name": "chain_dec_compress"
+  },
+  "o019": {
+   "state": "accepted",
+   "lean_name": "max_chains"
+  },
+  "o020": {
+   "state": "superseded",
+   "lean_name": "thin_cell"
+  },
+  "o021": {
+   "state": "superseded",
+   "lean_name": "essential_inc_gain"
+  },
+  "o022": {
+   "state": "superseded",
+   "lean_name": "essential_dec_gain"
+  },
+  "o023": {
+   "state": "superseded",
+   "lean_name": "both_gain"
+  },
+  "o024": {
+   "state": "accepted",
+   "lean_name": "boundary_not_both"
+  },
+  "o025": {
+   "state": "accepted",
+   "lean_name": "corner_gain"
+  },
+  "o026": {
+   "state": "accepted",
+   "lean_name": "kind_pattern"
+  },
+  "o027": {
+   "state": "refuted",
+   "lean_name": "case_one"
+  },
+  "o028": {
+   "state": "refuted",
+   "lean_name": "case_two"
+  },
+  "o029": {
+   "state": "superseded",
+   "lean_name": "corner_k_two"
+  },
+  "o030": {
+   "state": "accepted",
+   "lean_name": "boundary_row_zero"
+  },
+  "o031": {
+   "state": "accepted",
+   "lean_name": "boundary_row_last"
+  },
+  "o032": {
+   "state": "accepted",
+   "lean_name": "boundary_col_zero"
+  },
+  "o033": {
+   "state": "superseded",
+   "lean_name": "boundary_col_last"
+  },
+  "o034": {
+   "state": "superseded",
+   "lean_name": "boundary_order"
+  },
+  "o035": {
+   "state": "superseded",
+   "lean_name": "top_shapes"
+  },
+  "o036": {
+   "state": "superseded",
+   "lean_name": "side_shapes"
+  },
+  "o037": {
+   "state": "superseded",
+   "lean_name": "clash"
+  },
+  "o038": {
+   "state": "superseded",
+   "lean_name": "col_last_splice_inc"
+  },
+  "o039": {
+   "state": "superseded",
+   "lean_name": "col_last_splice_dec"
+  },
+  "o040": {
+   "state": "accepted",
+   "lean_name": "reflect_config"
+  },
+  "o041": {
+   "state": "accepted",
+   "lean_name": "reflect_essential"
+  },
+  "o042": {
+   "state": "accepted",
+   "lean_name": "boundary_order"
+  },
+  "o043": {
+   "state": "accepted",
+   "lean_name": "top_shapes"
+  },
+  "o044": {
+   "state": "accepted",
+   "lean_name": "side_shapes"
+  },
+  "o045": {
+   "state": "refuted",
+   "lean_name": "clash"
+  },
+  "o046": {
+   "state": "superseded",
+   "lean_name": "tile_below_x1"
+  },
+  "o047": {
+   "state": "superseded",
+   "lean_name": "thin_row_zero"
+  },
+  "o048": {
+   "state": "superseded",
+   "lean_name": "tile_above_x2"
+  },
+  "o049": {
+   "state": "superseded",
+   "lean_name": "thin_row_last"
+  },
+  "o050": {
+   "state": "superseded",
+   "lean_name": "chain_order"
+  },
+  "o051": {
+   "state": "superseded",
+   "lean_name": "corner_exclusions"
+  },
+  "o052": {
+   "state": "superseded",
+   "lean_name": "blocking_rows"
+  },
+  "o053": {
+   "state": "superseded",
+   "lean_name": "blocking_cols"
+  },
+  "o054": {
+   "state": "superseded",
+   "lean_name": "col_zero_thin_tile"
+  },
+  "o055": {
+   "state": "superseded",
+   "lean_name": "col_zero_right_tile"
+  },
+  "o056": {
+   "state": "superseded",
+   "lean_name": "col_last_thin_tile"
+  },
+  "o057": {
+   "state": "superseded",
+   "lean_name": "col_last_left_tile"
+  },
+  "o058": {
+   "state": "accepted",
+   "lean_name": "fooling_cells"
+  },
+  "o059": {
+   "state": "accepted",
+   "lean_name": "fooling_cells_tight"
+  },
+  "o060": {
+   "state": "accepted",
+   "lean_name": "fooling_cells_slack"
+  },
+  "o061": {
+   "state": "accepted",
+   "lean_name": "FoolingTight.degree_exists"
+  },
+  "o062": {
+   "state": "accepted",
+   "lean_name": "FoolingTight.degree_separated"
+  },
+  "o063": {
+   "state": "accepted",
+   "lean_name": "fooling_cells_slack_one"
+  },
+  "o064": {
+   "state": "accepted",
+   "lean_name": "fooling_cells_slack_many"
+  },
+  "o065": {
+   "state": "accepted",
+   "lean_name": "TightSep.both_hi"
+  },
+  "o066": {
+   "state": "accepted",
+   "lean_name": "TightSep.both_lo"
+  },
+  "o067": {
+   "state": "accepted",
+   "lean_name": "TightSep.cross_hi_lo"
+  },
+  "o068": {
+   "state": "accepted",
+   "lean_name": "TightSep.cross_lo_hi"
+  },
+  "o069": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.free_case"
+  },
+  "o070": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_case"
+  },
+  "o071": {
+   "state": "superseded",
+   "lean_name": "FoolingTight.degree_set_hall_left"
+  },
+  "o072": {
+   "state": "superseded",
+   "lean_name": "FoolingTight.degree_set_hall_right"
+  },
+  "o073": {
+   "state": "superseded",
+   "lean_name": "FoolingTight.degree_set_hall_mixed"
+  },
+  "o074": {
+   "state": "superseded",
+   "lean_name": "FoolingTight.degree_set_of_hall"
+  },
+  "o075": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.free_compress"
+  },
+  "o076": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.free_repair"
+  },
+  "o077": {
+   "state": "superseded",
+   "lean_name": "TightSep.cross_above_hi"
+  },
+  "o078": {
+   "state": "superseded",
+   "lean_name": "TightSep.cross_below_lo"
+  },
+  "o079": {
+   "state": "superseded",
+   "lean_name": "TightSep.cross_mixed_conflict"
+  },
+  "o080": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_structure"
+  },
+  "o081": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_min_chain"
+  },
+  "o082": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_base"
+  },
+  "o083": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_step"
+  },
+  "o084": {
+   "state": "accepted",
+   "lean_name": "BothHi.col_lt"
+  },
+  "o085": {
+   "state": "accepted",
+   "lean_name": "BothHi.col_gt"
+  },
+  "o086": {
+   "state": "accepted",
+   "lean_name": "CrossLoHi.column_left_not_below"
+  },
+  "o087": {
+   "state": "accepted",
+   "lean_name": "CrossLoHi.column_right_not_above"
+  },
+  "o088": {
+   "state": "accepted",
+   "lean_name": "CrossLoHi.left_column_case"
+  },
+  "o089": {
+   "state": "accepted",
+   "lean_name": "CrossLoHi.right_order_witness"
+  },
+  "o090": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMany.two"
+  },
+  "o091": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMany.meet"
+  },
+  "o092": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMany.disjoint"
+  },
+  "o093": {
+   "state": "accepted",
+   "lean_name": "TightSep.reflect_both_hi"
+  },
+  "o094": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_step_L4"
+  },
+  "o095": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_step_D4"
+  },
+  "o096": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_step_LD5"
+  },
+  "o097": {
+   "state": "accepted",
+   "lean_name": "ColLt.vert_above"
+  },
+  "o098": {
+   "state": "accepted",
+   "lean_name": "ColLt.vert_below"
+  },
+  "o099": {
+   "state": "accepted",
+   "lean_name": "ColLt.horiz"
+  },
+  "o100": {
+   "state": "accepted",
+   "lean_name": "ColLt.assemble"
+  },
+  "o101": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_counts_inc"
+  },
+  "o102": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_counts_dec"
+  },
+  "o103": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_arith"
+  },
+  "o104": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_base_shape"
+  },
+  "o105": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_base_witness"
+  },
+  "o106": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackThree.disjoint_slack3"
+  },
+  "o107": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.disjoint_slack4"
+  },
+  "o108": {
+   "state": "accepted",
+   "lean_name": "CrossLoHi.column_c_not_above"
+  },
+  "o109": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.meet"
+  },
+  "o110": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.disjoint"
+  },
+  "o111": {
+   "state": "accepted",
+   "lean_name": "ColLt.vert_above_I"
+  },
+  "o112": {
+   "state": "accepted",
+   "lean_name": "ColLt.vert_above_J"
+  },
+  "o113": {
+   "state": "accepted",
+   "lean_name": "ColGt.large_col_low_I"
+  },
+  "o114": {
+   "state": "superseded",
+   "lean_name": "ColLt.enum"
+  },
+  "o115": {
+   "state": "superseded",
+   "lean_name": "ColLt.finish"
+  },
+  "o116": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3Disjoint.disjoint_case"
+  },
+  "o117": {
+   "state": "accepted",
+   "lean_name": "FreeSlack.slot"
+  },
+  "o118": {
+   "state": "accepted",
+   "lean_name": "FreeSlack.classify"
+  },
+  "o119": {
+   "state": "accepted",
+   "lean_name": "FreeSlack.star"
+  },
+  "o120": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_base_cond"
+  },
+  "o121": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_base_corner"
+  },
+  "o122": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_base_left"
+  },
+  "o123": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_base_right"
+  },
+  "o124": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMeet.slots"
+  },
+  "o125": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMeet.coverAbove"
+  },
+  "o126": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMeet.coverBelow"
+  },
+  "o127": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3Disjoint.rigid_case"
+  },
+  "o128": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.classify_setup"
+  },
+  "o129": {
+   "state": "accepted",
+   "lean_name": "FreeSlack.classify_easy"
+  },
+  "o130": {
+   "state": "accepted",
+   "lean_name": "FreeSlack.classify_far"
+  },
+  "o131": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.classify_coincide"
+  },
+  "o132": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.star_low"
+  },
+  "o133": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.star_high"
+  },
+  "o134": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.levels"
+  },
+  "o135": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.flags"
+  },
+  "o136": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.sep_cross"
+  },
+  "o137": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.sep_row"
+  },
+  "o138": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.center"
+  },
+  "o139": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_L4_cut"
+  },
+  "o140": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_L4_build"
+  },
+  "o141": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackOne.rigid_L4_sep"
+  },
+  "o142": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.far_left_lo"
+  },
+  "o143": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.far_left_hi"
+  },
+  "o144": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.far_right_lo"
+  },
+  "o145": {
+   "state": "superseded",
+   "lean_name": "FreeSlack.far_right_hi"
+  },
+  "o146": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMeetCover.leftCover"
+  },
+  "o147": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMeetCover.rightCover"
+  },
+  "o148": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_L4_sep_vv"
+  },
+  "o149": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_L4_sep_hh"
+  },
+  "o150": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_L4_sep_vh_same"
+  },
+  "o151": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackOne.rigid_L4_sep_vh_cross"
+  },
+  "o152": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.partition"
+  },
+  "o153": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.level_seg"
+  },
+  "o154": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.quadrant"
+  },
+  "o155": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.boxes"
+  },
+  "o156": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3Rigid.setup"
+  },
+  "o157": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3Rigid.L4"
+  },
+  "o158": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3Rigid.D4"
+  },
+  "o159": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3Rigid.LD5"
+  },
+  "o160": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackCross.boundsI"
+  },
+  "o161": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackCross.boundsJ"
+  },
+  "o162": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackCross.sepU"
+  },
+  "o163": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackCross.sepL"
+  },
+  "o164": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackCross.sepR"
+  },
+  "o165": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackCross.sepD"
+  },
+  "o166": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackLD5.level_I_ne_zero"
+  },
+  "o167": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackLD5.level_J_ne_zero"
+  },
+  "o168": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackLD5.level_I_seg"
+  },
+  "o169": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackLD5.level_J_seg"
+  },
+  "o170": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.strong_st"
+  },
+  "o171": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackLD5.flag_card"
+  },
+  "o172": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackLD5.flag_drops"
+  },
+  "o173": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3RigidL4.cut"
+  },
+  "o174": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3RigidL4.core"
+  },
+  "o175": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3RigidL4.complete"
+  },
+  "o176": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3LD5.cut"
+  },
+  "o177": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3LD5.star"
+  },
+  "o178": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3LD5.sep_row"
+  },
+  "o179": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3LD5.sep_cross"
+  },
+  "o180": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3LD5.free"
+  },
+  "o181": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_free_top"
+  },
+  "o182": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_free_bottom"
+  },
+  "o183": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_inc_forced"
+  },
+  "o184": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_forced"
+  },
+  "o185": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.disjoint_cut"
+  },
+  "o186": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.disjoint_card"
+  },
+  "o187": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.disjoint_sep"
+  },
+  "o188": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.disjoint_star"
+  },
+  "o189": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3RigidL4.cut"
+  },
+  "o190": {
+   "state": "accepted",
+   "lean_name": "FoolingSlack3RigidL4.core"
+  },
+  "o191": {
+   "state": "superseded",
+   "lean_name": "FoolingSlack3RigidL4.complete"
+  },
+  "o192": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_free_top_s5"
+  },
+  "o193": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.bottom_rotate_board"
+  },
+  "o194": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.bottom_rotate_sep"
+  },
+  "o195": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cut"
+  },
+  "o196": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_card"
+  },
+  "o197": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_conflict"
+  },
+  "o198": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover"
+  },
+  "o199": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.vh_above"
+  },
+  "o200": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.vh_below"
+  },
+  "o201": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.slot_count"
+  },
+  "o202": {
+   "state": "accepted",
+   "lean_name": "SlackTwo.free_slot"
+  },
+  "o203": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_card_center"
+  },
+  "o204": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_card_vflags"
+  },
+  "o205": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_card_hflags"
+  },
+  "o206": {
+   "state": "accepted",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_card_sum"
+  },
+  "o207": {
+   "state": "accepted",
+   "lean_name": "SlackStar.sepEasy"
+  },
+  "o208": {
+   "state": "accepted",
+   "lean_name": "SlackStar.exclHi"
+  },
+  "o209": {
+   "state": "accepted",
+   "lean_name": "SlackStar.exclLo"
+  },
+  "o210": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.free_cell_v_above"
+  },
+  "o211": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.free_cell_v_below"
+  },
+  "o212": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.free_cell_h_left"
+  },
+  "o213": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.free_cell_h_right"
+  },
+  "o214": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover_antichain"
+  },
+  "o215": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover_coin_sep"
+  },
+  "o216": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover_chain_source"
+  },
+  "o217": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover_offchain_source"
+  },
+  "o218": {
+   "state": "superseded",
+   "lean_name": "FoolingSlackMore.rigid_top_dec_cover_coin_mem"
+  },
+  "o219": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.disjoint_rigid"
+  },
+  "o220": {
+   "state": "superseded",
+   "lean_name": "SlackTwo.disjoint_collision"
+  }
+ },
+ "decomposed": true,
+ "sessions": 610,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

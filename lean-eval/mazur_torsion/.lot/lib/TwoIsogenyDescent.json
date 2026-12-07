@@ -1,0 +1,15 @@
+{
+  "name": "TwoIsogenyDescent",
+  "module": "Submission.Lib.TwoIsogenyDescent",
+  "files": [
+    "Submission/Lib/TwoIsogenyDescent.lean",
+    "Submission/Lib/TwoIsogenyDescent/Finite.lean",
+    "Submission/Lib/TwoIsogenyDescent/Halving.lean"
+  ],
+  "by": "x0004",
+  "gid": "g00013",
+  "from": "here:root",
+  "purpose": "",
+  "at": 1795939748.9872727,
+  "sha": "ba4bf31b8b4be13c98ea609d8e8b3502d5033540"
+}

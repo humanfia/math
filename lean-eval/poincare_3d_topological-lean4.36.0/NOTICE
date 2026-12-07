@@ -1,0 +1,59 @@
+NOTICE
+
+The submitted source tree of `poincare_3d_topological`.
+
+This submission includes code from qinz1yang/differential-geometry (Apache-2.0) at fd2f07fb
+(https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442).
+Authors of differential-geometry (its CITATION.cff): Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang, Hongzhou Lin, Zijian Zhang, Ligeng Zhu, Peng Lu, Bennett Chow.
+
+Code copied into this tree
+--------------------------
+
+- Submission/DG/**: 14205 files of differential-geometry's DifferentialGeometry/
+  (exactly the import closure of DifferentialGeometry.Topology.ThreeManifold.Poincare), in 7567 Lean files.
+  Changes: module names DifferentialGeometry.* renamed to Submission.DG.* (imports and
+  `open private ... from`); `set_option maxSynthPendingDepth 3` (the option the library's
+  lakefile sets) added after each header; a comment naming the source file(s) added at the
+  top of each file. Groups of files are concatenated into one Lean file each, in
+  import order, each original file's text unchanged inside its own `section ... end`
+  (closing the scopes it leaves open), so that the tree has fewer modules.
+  In 6 files, 6 compile-time axiom-audit `run_cmd` blocks
+  (each only checked that the declarations it lists use no axioms beyond propext,
+  Classical.choice and Quot.sound; none declares anything) are replaced by a comment.
+  Files: DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/ChildComparisonInputReduction.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassGeneratorFrontier.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassMinimalHypotheses.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassReduction.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LocalClassRealizationTransport.lean, DifferentialGeometry/Topology/Algebra/Module/InfiniteCyclicCriterion.lean.
+  The library's LICENSE, NOTICE, CITATION.cff and README.md are in
+  LICENSES/differential-geometry/.
+  Port to Lean v4.36.0 and Mathlib fc4f59e5 (Lean-Eval's 'stable' setup), 2026-11-23 to
+  2026-11-25, made mechanically by Claude Opus 5.5: 993 of the 7567 Lean files under Submission/DG/
+  carry small local edits so that they compile on the new pins (Mathlib renames and changed
+  signatures; Set and CategoryTheory.End now being structures; implicit arguments, sets and inner
+  maps given explicitly where Lean v4.36.0 no longer infers them cheaply; `noncomputable` where the
+  new compiler requires it; 9 `set_option maxHeartbeats N in` on single declarations; a few small
+  local proof repairs and same-meaning restatements of library lemmas). No statement of the problem
+  changed. Every change is listed in the commits of this branch (one commit per build round).
+  The problem's workspace files (lean-toolchain, lakefile.toml, lake-manifest.json, Challenge.lean,
+  Solution.lean, WorkspaceTest.lean) are those of Lean-Eval's stable setup (leanprover/lean-eval
+  e281238a, Apache-2.0).
+
+  Third-party code vendored by differential-geometry (DifferentialGeometry/External/)
+  and contained in the copied files; their licences, notices and provenance records are
+  in LICENSES/differential-geometry/External/<name>/:
+  - External/CanonicalTopology: canonical-topology/Poincare (Ayush Khaitan and contributors), with adapted source from plby/HopfProblem; Apache-2.0
+  - External/ClassificationOfSurfaces: mccorvie/classification-of-surfaces @ e3c7230f (the ClassificationOfSurfaces contributors, Steven Sivek, Kai Lam); Apache-2.0
+  - External/DeGiorgi: scottnarmstrong/DeGiorgi @ 4c1b307 (Scott Armstrong, Julia Kempe); Apache-2.0
+  - External/RiemannMapping: see External/RiemannMapping/UPSTREAM.json and its LICENSE; Apache-2.0
+  - External/Schoenflies: alonamaloh/schoenflies-lean @ 05a43d29 (Alvaro Begue); Apache-2.0
+  - External/TauCeti: TauCetiProject/TauCeti @ 3358033b (Joseph Tooby-Smith and the Tau Ceti contributors); Apache-2.0
+
+Imported libraries (pinned in lake-manifest.json; not part of this tree)
+-------------------------------------------------------------------------
+
+- Lean core (Init, Std, Lean, Lake), leanprover/lean4:v4.36.0: Apache-2.0
+- mathlib https://github.com/leanprover-community/mathlib4.git @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842: Apache-2.0
+  and its dependencies (batteries b4b25a38, aesop 66ff77cf, Qq ff055a2f, plausible 054b228c,
+  importGraph 8370c640, proofwidgets 2f0f3520, LeanSearchClient 4fb58e74: Apache-2.0; Cli 50810f72: MIT)
+- lean-pool https://github.com/Vilin97/lean-pool.git @ e9d53e9cbcff8dfd0cc816ba94db7a26b082929f, cfsg
+  https://github.com/AxiomMath/CFSG.git @ 5437cdc31389dd9aeaa5c2a9465a4e164f8dea33 and Stacks
+  https://github.com/AxiomMath/Stacks.git @ c496df0d9beea9deaeabcea8492605f9a0a2313b: required by the
+  problem's lakefile; lean-eval-generator and TauCeti are further entries of the setup's lake-manifest.json;
+  this tree imports none of them

@@ -1,0 +1,13 @@
+{
+  "name": "LevelEighteenQuotient",
+  "module": "Submission.Lib.LevelEighteenQuotient",
+  "files": [
+    "Submission/Lib/LevelEighteenQuotient.lean"
+  ],
+  "by": "x0007",
+  "gid": "g00033",
+  "from": null,
+  "purpose": "The elliptic quotient of the level-18 sextic over the real cubic field",
+  "at": 1795940607.387319,
+  "sha": "a42bddb2f3870a2b7d057916e3afde9f808fbb10"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "imo2021_p4",
+ "competition": "IMO 2021",
+ "problem": 4,
+ "result": "proved",
+ "statement_source": "written for this benchmark (no Mathlib-native statement existed), IMOLean conventions; numerically checked on random configurations",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 88.0,
+ "started_utc": "2026-11-17T05:24:16Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "open",
+   "lean_name": "chord_eq"
+  },
+  "o002": {
+   "state": "open",
+   "lean_name": "chords_from_A"
+  },
+  "o003": {
+   "state": "auditing",
+   "lean_name": "chords_from_C"
+  },
+  "o004": {
+   "state": "open",
+   "lean_name": "tangent_data_C"
+  },
+  "o005": {
+   "state": "open",
+   "lean_name": "chord_z_from_C"
+  },
+  "o006": {
+   "state": "open",
+   "lean_name": "chord_t_from_C"
+  }
+ },
+ "decomposed": false,
+ "sessions": 14,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

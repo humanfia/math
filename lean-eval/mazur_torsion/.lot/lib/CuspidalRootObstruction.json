@@ -1,0 +1,15 @@
+{
+  "name": "CuspidalRootObstruction",
+  "module": "Submission.Lib.CuspidalRootObstruction",
+  "files": [
+    "Submission/Lib/CuspidalRootObstruction.lean",
+    "Submission/Lib/CuspidalRootObstruction/Geometric.lean",
+    "Submission/Lib/CuspidalRootObstruction/Rational.lean"
+  ],
+  "by": "x0106",
+  "gid": "g00190",
+  "from": "here:o050",
+  "purpose": "The discriminant-ratio power obstruction in the geometric chart function field.",
+  "at": 1795945121.425669,
+  "sha": "d29b8b6ed79503b7e47d09d526169990da079e02"
+}

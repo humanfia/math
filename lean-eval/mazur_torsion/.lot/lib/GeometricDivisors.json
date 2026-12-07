@@ -1,0 +1,13 @@
+{
+  "name": "GeometricDivisors",
+  "module": "Submission.Lib.GeometricDivisors",
+  "files": [
+    "Submission/Lib/GeometricDivisors.lean"
+  ],
+  "by": "x0103",
+  "gid": "g00141",
+  "from": "here:o048",
+  "purpose": "Degree-zero divisors on geometric points and their values in abelian varieties.",
+  "at": 1795943995.996063,
+  "sha": "a5fac54636cc403f6217177f2ad5fc3d18dab53d"
+}

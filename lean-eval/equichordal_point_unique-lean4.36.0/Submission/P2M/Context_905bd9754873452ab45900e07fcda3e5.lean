@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanEndpointProducts
+import Submission.Definitions.Def_Geometry_Equichordal_FanWordCore
+import Mathlib.Data.Set.Countable
+
+open Geometry.Equichordal Metric Set Filter Topology

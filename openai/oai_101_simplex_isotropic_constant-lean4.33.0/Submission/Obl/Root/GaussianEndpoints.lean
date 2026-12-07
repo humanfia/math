@@ -1,0 +1,7 @@
+import Submission.Lib.ScalarLog.GaussianEndpoints
+
+namespace Submission.Obl.Root.GaussianEndpoints
+
+export Submission.Lib.ScalarLog (gaussianHazard_neg_three_lt gaussianHazard_neg_two_lt gaussianHazard_neg_one_gt gaussianHazard_neg_one_lt gaussianHazard_four_gt log_hazard_neg_one_sub_neg_two_gt log_hazard_neg_one_sub_neg_three_gt log_hazard_four_sub_neg_two_gt log_hazard_four_sub_neg_three_gt)
+
+end Submission.Obl.Root.GaussianEndpoints

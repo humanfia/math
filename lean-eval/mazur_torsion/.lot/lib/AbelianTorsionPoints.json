@@ -1,0 +1,13 @@
+{
+  "name": "AbelianTorsionPoints",
+  "module": "Submission.Lib.AbelianTorsionPoints",
+  "files": [
+    "Submission/Lib/AbelianTorsionPoints.lean"
+  ],
+  "by": "x0076",
+  "gid": "g00135",
+  "from": "here:o036",
+  "purpose": "Points and base change of the scheme-theoretic torsion subgroup.",
+  "at": 1795943786.1938462,
+  "sha": "2ebf01d73f01c7a3273e6ceae9dfe665d381191f"
+}

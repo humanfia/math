@@ -1,0 +1,14 @@
+import Mathlib
+import ChallengeDeps
+import Submission.Obl.SphereFlow__PIC__null_mixed_sum.Mixed
+set_option linter.unusedVariables false
+
+/-!
+The first variation of isotropic curvature along each coordinate rotation vanishes
+at a null frame. The four resulting identities and Bianchi cancel the mixed
+residual contraction; pair symmetry accounts for both orders of its indices.
+-/
+
+theorem Submission.SphereFlow.PIC.null_mixed_sum : ∀ (n : ℕ) (hn : 4 ≤ n) (R : Fin n → Fin n → Fin n → Fin n → ℝ), ((∀ i j k l, R i j k l = -R j i k l) ∧ (∀ i j k l, R i j k l = R k l i j) ∧ ∀ i j k l, R i j k l + R j k i l + R k i j l = 0) → (∀ e : Fin 4 → Fin n → ℝ, (∀ c d, ∑ i, e c i * e d i = if c = d then 1 else 0) → 0 ≤ ((∑ i, ∑ j, ∑ k, ∑ l, R i j k l * e 0 i * e 2 j * e 0 k * e 2 l) + (∑ i, ∑ j, ∑ k, ∑ l, R i j k l * e 0 i * e 3 j * e 0 k * e 3 l) + (∑ i, ∑ j, ∑ k, ∑ l, R i j k l * e 1 i * e 2 j * e 1 k * e 2 l) + (∑ i, ∑ j, ∑ k, ∑ l, R i j k l * e 1 i * e 3 j * e 1 k * e 3 l) - 2 * (∑ i, ∑ j, ∑ k, ∑ l, R i j k l * e 0 i * e 1 j * e 2 k * e 3 l))) → (R (Fin.castLE hn 0) (Fin.castLE hn 2) (Fin.castLE hn 0) (Fin.castLE hn 2) + R (Fin.castLE hn 0) (Fin.castLE hn 3) (Fin.castLE hn 0) (Fin.castLE hn 3) + R (Fin.castLE hn 1) (Fin.castLE hn 2) (Fin.castLE hn 1) (Fin.castLE hn 2) + R (Fin.castLE hn 1) (Fin.castLE hn 3) (Fin.castLE hn 1) (Fin.castLE hn 3) - 2 * R (Fin.castLE hn 0) (Fin.castLE hn 1) (Fin.castLE hn 2) (Fin.castLE hn 3)) = 0 → (∑ p ∈ (Finset.univ.filter (fun p : Fin n => p.val < 4)), ∑ q ∈ (Finset.univ.filter (fun p : Fin n => 4 ≤ p.val)), (((R (Fin.castLE hn 0) p (Fin.castLE hn 0) q + R (Fin.castLE hn 1) p (Fin.castLE hn 1) q) * (R (Fin.castLE hn 2) p (Fin.castLE hn 2) q + R (Fin.castLE hn 3) p (Fin.castLE hn 3) q) - R (Fin.castLE hn 0) (Fin.castLE hn 1) p q * R (Fin.castLE hn 2) (Fin.castLE hn 3) p q - (R (Fin.castLE hn 0) p (Fin.castLE hn 2) q + R (Fin.castLE hn 1) p (Fin.castLE hn 3) q) * (R (Fin.castLE hn 2) p (Fin.castLE hn 0) q + R (Fin.castLE hn 3) p (Fin.castLE hn 1) q) - (R (Fin.castLE hn 0) p (Fin.castLE hn 3) q - R (Fin.castLE hn 1) p (Fin.castLE hn 2) q) * (R (Fin.castLE hn 3) p (Fin.castLE hn 0) q - R (Fin.castLE hn 2) p (Fin.castLE hn 1) q)) + ((R (Fin.castLE hn 0) q (Fin.castLE hn 0) p + R (Fin.castLE hn 1) q (Fin.castLE hn 1) p) * (R (Fin.castLE hn 2) q (Fin.castLE hn 2) p + R (Fin.castLE hn 3) q (Fin.castLE hn 3) p) - R (Fin.castLE hn 0) (Fin.castLE hn 1) q p * R (Fin.castLE hn 2) (Fin.castLE hn 3) q p - (R (Fin.castLE hn 0) q (Fin.castLE hn 2) p + R (Fin.castLE hn 1) q (Fin.castLE hn 3) p) * (R (Fin.castLE hn 2) q (Fin.castLE hn 0) p + R (Fin.castLE hn 3) q (Fin.castLE hn 1) p) - (R (Fin.castLE hn 0) q (Fin.castLE hn 3) p - R (Fin.castLE hn 1) q (Fin.castLE hn 2) p) * (R (Fin.castLE hn 3) q (Fin.castLE hn 0) p - R (Fin.castLE hn 2) q (Fin.castLE hn 1) p)))) = 0 := by
+  intro n hn R hR hpic hnull
+  exact Submission.Obl.SphereFlow__PIC__null_mixed_sum.null_mixed_sum_of_pic hn R hR hpic hnull

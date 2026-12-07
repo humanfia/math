@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_ProjectiveCoordinateRatios
+import Mathlib.Geometry.Manifold.Complex
+
+open Geometry.Equichordal Set Filter Topology Function
+open scoped Manifold ContDiff

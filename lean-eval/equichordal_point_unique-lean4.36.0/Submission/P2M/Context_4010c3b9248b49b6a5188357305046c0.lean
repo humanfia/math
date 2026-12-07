@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanCharacteristics
+import Mathlib.Order.Filter.AtTopBot.Basic
+
+open Geometry.Equichordal Filter

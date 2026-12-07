@@ -1,0 +1,13 @@
+{
+  "name": "AbelianSchemeTorsion",
+  "module": "Submission.Lib.AbelianSchemeTorsion",
+  "files": [
+    "Submission/Lib/AbelianSchemeTorsion.lean"
+  ],
+  "by": "x0091",
+  "gid": "g00113",
+  "from": null,
+  "purpose": "Scheme-theoretic torsion of abelian schemes and its functoriality.",
+  "at": 1795943030.1519682,
+  "sha": "9ab646f34f2134bea075c323b7a52d71ab40d809"
+}

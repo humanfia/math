@@ -1,0 +1,3 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanCharacteristics
+
+open Geometry.Equichordal Set

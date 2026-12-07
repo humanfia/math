@@ -1,0 +1,13 @@
+{
+  "name": "EtaleTorsionQuotient",
+  "module": "Submission.Lib.EtaleTorsionQuotient",
+  "files": [
+    "Submission/Lib/EtaleTorsionQuotient.lean"
+  ],
+  "by": "x0076",
+  "gid": "g00151",
+  "from": "here:o036",
+  "purpose": "Étale multiplication and torsion in a proper, geometrically connected quotient.",
+  "at": 1795944181.145092,
+  "sha": "0ef4e1cf3fcb9c9d695c89748a0b37caaabc83e2"
+}

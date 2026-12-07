@@ -1,0 +1,121 @@
+{
+ "id": "imo2026_p2",
+ "competition": "IMO 2026",
+ "problem": 2,
+ "tree": "imo26p2-base",
+ "result": "proved",
+ "lot_result": "proved",
+ "statement_source": "AxiomMath/IMO2026 c5a6a089 problem.lean (MIT), its theorems as the holes; for a determine problem the answer is a definition hole (`def answer ... := sorry`) that the model fills and proves",
+ "lean": "v4.33.0",
+ "mathlib": "6f1ef4e5",
+ "prover": "LOT 4.4 (00dfd46) with hmz a9532a2e, preset default, placement=local in one bubblewrap sandbox per tree, solve_pool 2, dec_pool 1, carry-on off (LOT_CARRY_OFF=1), gate trusted-v8 (LOT 4.4 trusted/lean-eval tools for Lean 4.33, comparator c0c5a52); our own flow eval (TraceLearning docs/eval-flow.md), not the bench/imo2125 harness of the IMO 2021-2025 entries",
+ "model": "Qwen3.8-27B, original BF16 weights (HF revision 1d4bf0f2, not fine-tuned), for every role; self-hosted SGLang 0.5.22 on 4 x H200 (TP4) with MTP speculative decoding; Claude Code 2.1.308; one-model tree; no presence penalty (temperature 1.0, top_k 20, top_p 0.95)",
+ "search_engine": "none (sandbox without network)",
+ "hours_limit": 12,
+ "running_hours": 5.83,
+ "hours_to_proof": 5.83,
+ "started_utc": "2026-11-16T01:48:03Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.angles_to_parallel"
+  },
+  "o002": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.parallel_to_determinant"
+  },
+  "o003": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.determinant_to_equidistant"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.angles_to_antiparallel"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.akl_nondegenerate"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_to_det"
+  },
+  "o007": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.det_to_equidistant"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_core"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_R1"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_R2"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_R3"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.akl_pairwise_ne"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.circumcentre_noncollinear"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_lagrange"
+  },
+  "o015": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_sine_sq"
+  },
+  "o016": {
+   "state": "accepted",
+   "lean_name": "IMO2026P2.antiparallel_flip"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.r2_L_decomp"
+  },
+  "o018": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.noncollinear_det_nonzero"
+  },
+  "o019": {
+   "state": "superseded",
+   "lean_name": "IMO2026P2.r2_sign"
+  }
+ },
+ "decomposed": true,
+ "sessions": 37,
+ "sessions_by_role": {
+  "prove": 15,
+  "dec": 13,
+  "aud": 6,
+  "ver": 2,
+  "final": 1
+ },
+ "model_calls": 4346,
+ "input_tokens": 382173663,
+ "output_tokens": 13418026,
+ "input_tokens_server_final_usage": 45622751,
+ "calls_at_64k_output_cap": 9,
+ "tokens_note": "input_tokens: prompt tokens per call summed over the transcripts in trajectories/ (input + cache creation + cache read, as for the other directories); model_calls, output_tokens and input_tokens_server_final_usage from the model server proxy's log",
+ "hardware": {
+  "gpu_hours": 24.6,
+  "layout": "NVIDIA H200, 4 GPUs per tree (TP4)"
+ },
+ "training_use": "these trajectories are the source of the amort-A / amort-B training sets of the TraceLearning project",
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; trusted-v8 check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

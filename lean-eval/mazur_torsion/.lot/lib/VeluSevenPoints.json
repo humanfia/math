@@ -1,0 +1,16 @@
+{
+  "name": "VeluSevenPoints",
+  "module": "Submission.Lib.VeluSevenPoints",
+  "files": [
+    "Submission/Lib/VeluSevenPoints.lean",
+    "Submission/Lib/VeluSevenPoints/Kernel.lean",
+    "Submission/Lib/VeluSevenPoints/Normalize.lean",
+    "Submission/Lib/VeluSevenPoints/Trace.lean"
+  ],
+  "by": "x0066",
+  "gid": "g00096",
+  "from": null,
+  "purpose": "The points and Vélu sums of a marked cyclic subgroup of order seven",
+  "at": 1795942801.8822675,
+  "sha": "d3259424e7818cb3cb8fc164ca2117366a68940f"
+}

@@ -1,0 +1,75 @@
+{
+ "id": "imo2025_p2",
+ "competition": "IMO 2025",
+ "problem": 2,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 224.7,
+ "started_utc": "2026-11-14T06:56:49Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "BEF_affineIndependent"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "T_mem_circumsphere_BEF"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "T_on_H_parallel_line"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "QT_perp_AP"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "CD_on_line_MN"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "P_linear_relations"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "P_norm_relation"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "vector_parallel_assembly"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "AB_symmetry_on_MN"
+  },
+  "o010": {
+   "state": "superseded",
+   "lean_name": "EF_relations"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "angle_bisector_relation"
+  },
+  "o012": {
+   "state": "superseded",
+   "lean_name": "circumcenter_perp_bisector"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "reflection_dist_eq"
+  }
+ },
+ "decomposed": true,
+ "sessions": 32,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

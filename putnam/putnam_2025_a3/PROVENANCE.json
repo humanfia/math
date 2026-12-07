@@ -1,0 +1,6 @@
+{
+  "origin": "hf:hmzprover/trajectories-zhengyang/proofs-20261028/putnam2025/putnam_2025_a3",
+  "added": [
+    "WorkspaceTest.lean (upstream lean-eval template for the same mathlib rev)"
+  ]
+}

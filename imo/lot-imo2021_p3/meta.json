@@ -1,0 +1,99 @@
+{
+ "id": "imo2021_p3",
+ "competition": "IMO 2021",
+ "problem": 3,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 391.8,
+ "started_utc": "2026-11-14T06:37:12Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "superseded",
+   "lean_name": "tangent_point_exists"
+  },
+  "o002": {
+   "state": "superseded",
+   "lean_name": "ef_through_tangent"
+  },
+  "o003": {
+   "state": "refuted",
+   "lean_name": "centers_through_tangent"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "tangent_point_exists_exterior"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "ef_through_exterior_tangent"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "centers_through_exterior_tangent"
+  },
+  "o007": {
+   "state": "superseded",
+   "lean_name": "bd_gt_cd_of_angle_bisector"
+  },
+  "o008": {
+   "state": "superseded",
+   "lean_name": "exists_exterior_point_of_dist_ne"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "centers_ne"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "exterior_point_param"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "coordinate_frame"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "circumcenter_coordinates"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "determinant_identity"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "algebra_vanishing"
+  },
+  "o015": {
+   "state": "accepted",
+   "lean_name": "frame_coordinates"
+  },
+  "o016": {
+   "state": "accepted",
+   "lean_name": "interior_signs"
+  },
+  "o017": {
+   "state": "accepted",
+   "lean_name": "angle_bisector_relation"
+  },
+  "o018": {
+   "state": "accepted",
+   "lean_name": "angle_equality_relation"
+  },
+  "o019": {
+   "state": "accepted",
+   "lean_name": "equidistance_relation"
+  }
+ },
+ "decomposed": true,
+ "sessions": 42,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

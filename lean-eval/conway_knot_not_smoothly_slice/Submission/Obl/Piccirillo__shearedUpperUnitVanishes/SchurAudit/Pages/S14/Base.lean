@@ -1,0 +1,23 @@
+-- Adapted from LOT o145, 08bbd42e at 08bbd42ec69b, Submission/Obl/Piccirillo__shearedGridReducedLeeRank/SchurAudit/Pages/S14/Base.lean.
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Stages.S14
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskData.Left14
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.SchurAudit.PackedComparisonData
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.SchurAudit.Pointers.S14
+
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S14
+
+open DiskReplay Stages.S14
+
+abbrev expanded := view left14Expanded
+abbrev reduced := view left14Reduced
+/-- Discarded columns and rows, checked against the pivot roles at every site. -/
+def expandedMasks : Audit.PackedComparison.Masks := ⟨0xc60318c183060c603018c60301830180c6301831830183180c63060301830603060c630180c60c180c0603060c060c60318c183180c63060c183180c63060c060c18c630180c60c180c1830180c06030180c180c0603180c630183018c6030180c1830180,0x2910a52244894291088529108850a0442948850a448844a4429489108844a110a142948844291284428110a1428142910a52850a442948912250a50294a112214285294a04429122442850884428140a044285022110a44294a0508852940885028508844⟩
+
+def reducedMasks : Audit.PackedComparison.Masks :=
+  let removed := 0xef13bde3c78f4ef1389def1389d3a1c4ef789d3bc789c7bc4ef78f1389c7a713a74ef789c4ef1e9c4e8713a74e874ef13bde9d3bc4ef78f1e3d3bd0ef7a71e274e9def7a1c4ef1e3c4e9d389c4e8743a1c4e9d0e2713bc4ef7a1d389def4389d0e9d389c4
+  ⟨removed,removed⟩
+
+abbrev expandedBlock := Audit.PackedComparison.page stage false left14Expanded Audit.Pointers.S14.expanded expandedMasks
+abbrev reducedBlock := Audit.PackedComparison.page stage true left14Reduced Audit.Pointers.S14.reduced reducedMasks
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S14

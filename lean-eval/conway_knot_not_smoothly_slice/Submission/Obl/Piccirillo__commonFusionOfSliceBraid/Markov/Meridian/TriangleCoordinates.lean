@@ -1,0 +1,9 @@
+import Submission.Obl.Piccirillo__extendProperDiskAcrossCutBall.TriangleCoordinates
+
+namespace Submission.Obl.Piccirillo__commonFusionOfSliceBraid.PolygonClocks.Meridian
+
+export Piccirillo__extendProperDiskAcrossCutBall
+  (unitTriangle triangleVertex unitTriangle_hull triangle_frame
+  depth continuous_depth coordinates_for_triangle)
+
+end Submission.Obl.Piccirillo__commonFusionOfSliceBraid.PolygonClocks.Meridian

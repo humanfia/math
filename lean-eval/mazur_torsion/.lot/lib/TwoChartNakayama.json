@@ -1,0 +1,13 @@
+{
+  "name": "TwoChartNakayama",
+  "module": "Submission.Lib.TwoChartNakayama",
+  "files": [
+    "Submission/Lib/TwoChartNakayama.lean"
+  ],
+  "by": "x0073",
+  "gid": "g00095",
+  "from": null,
+  "purpose": "Nakayama's lemma for modules presented on the polynomial charts of a projective line.",
+  "at": 1795942767.775833,
+  "sha": "85f8797b51e752b1cd00f6817587ba3f6a91edf1"
+}

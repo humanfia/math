@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanCoordinates
+import Mathlib.Analysis.SpecialFunctions.Exp
+
+open Geometry.Equichordal

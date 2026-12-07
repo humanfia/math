@@ -1,0 +1,19 @@
+{
+  "name": "LevelTwentyFiveTrace",
+  "module": "Submission.Lib.LevelTwentyFiveTrace",
+  "files": [
+    "Submission/Lib/LevelTwentyFiveTrace.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/Chart.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/Degree.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/Differentials.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/IdealNorm.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/Trace.lean",
+    "Submission/Lib/LevelTwentyFiveTrace/Unit.lean"
+  ],
+  "by": "x0070",
+  "gid": "g00143",
+  "from": "here:o043",
+  "purpose": "Trace differentials and ideal norms on the level-25 chart.",
+  "at": 1795944146.8945549,
+  "sha": "a7280731760c69a7b83eae2332d8cc1b61f3c561"
+}

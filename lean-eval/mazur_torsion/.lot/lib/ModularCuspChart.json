@@ -1,0 +1,13 @@
+{
+  "name": "ModularCuspChart",
+  "module": "Submission.Lib.ModularCuspChart",
+  "files": [
+    "Submission/Lib/ModularCuspChart.lean"
+  ],
+  "by": "x0031",
+  "gid": "g00030",
+  "from": null,
+  "purpose": "The reciprocal-j chart at 5",
+  "at": 1795940514.8373575,
+  "sha": "1c493edbfa68060342e5f34ea6af2f49bd0d8790"
+}

@@ -1,0 +1,21 @@
+import Submission.Obl.SphereFlow__NearRound__normalized_curvature_decay.Application
+set_option linter.unusedVariables false
+
+/-!
+# `Submission.SphereFlow.NearRound.normalized_curvature_decay`
+
+Prove the theorem at the end of this file and keep its statement exactly as
+it is. Put helper declarations in `namespace Submission.Obl.SphereFlow__NearRound__normalized_curvature_decay`, where others can
+reuse them, or make them `private`. Only this file and `Submission/Obl/SphereFlow__NearRound__normalized_curvature_decay/`
+belong to this obligation.
+-/
+
+theorem Submission.SphereFlow.NearRound.normalized_curvature_decay : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M] [I.Boundaryless] [T2Space M] [CompactSpace M] [ConnectedSpace M], 3 ≤ Module.finrank ℝ E → ∃ η : ℝ, 0 < η ∧ η < 1 ∧ ∀ (h : Bundle.RiemannianMetric (TangentSpace I : M → Type _)) (A : CovariantDerivative I E (TangentSpace I : M → Type _)), (∀ X Y : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ContMDiff I (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) (fun x : M => h.inner x (X x) (Y x))) → A.torsion = 0 → @LeanEval.Geometry.SphereTheorem.IsMetricCompatible E _ _ H _ I M _ _ _ (Bundle.RiemannianBundle.mk h) A → (∀ X Y : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ∀ x : M, h.inner x (X x) (X x) = 1 → h.inner x (Y x) (Y x) = 1 → h.inner x (X x) (Y x) = 0 → |h.inner x (LeanEval.Geometry.SphereTheorem.curv A X Y Y x) (X x) - 1| ≤ η) → ∃ (g : ℝ → Bundle.RiemannianMetric (TangentSpace I : M → Type _)) (D : ℝ → CovariantDerivative I E (TangentSpace I : M → Type _)) (ρ : ℝ → ℝ) (κ C μ : ℝ), g 0 = h ∧ 0 < κ ∧ 0 < C ∧ 0 < μ ∧ ContDiffOn ℝ (⊤ : ℕ∞) ρ (Set.Ici (0 : ℝ)) ∧ (∀ X Y : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) (fun p : ℝ × M => (g p.1).inner p.2 (X p.2) (Y p.2)) (Set.Ici (0 : ℝ) ×ˢ Set.univ)) ∧ (∀ t ∈ Set.Ici (0 : ℝ), CovariantDerivative.ContMDiffCovariantDerivative (D t) (⊤ : ℕ∞) ∧ (D t).torsion = 0 ∧ @LeanEval.Geometry.SphereTheorem.IsMetricCompatible E _ _ H _ I M _ _ _ (Bundle.RiemannianBundle.mk (g t)) (D t)) ∧ (∀ t ∈ Set.Ici (0 : ℝ), ∀ X Y : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ∀ e : Fin (Module.finrank ℝ E) → (x : M) → TangentSpace I x, (∀ i, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (e i x))) → ∀ x : M, (∀ i j, (g t).inner x (e i x) (e j x) = if i = j then 1 else 0) → HasDerivWithinAt (fun s : ℝ => (g s).inner x (X x) (Y x)) (-2 * (∑ i, (g t).inner x (LeanEval.Geometry.SphereTheorem.curv (D t) (e i) X Y x) (e i x)) + 2 * ρ t * (g t).inner x (X x) (Y x)) (Set.Ici (0 : ℝ)) t) ∧ (∀ t ∈ Set.Ici (0 : ℝ), |ρ t - ((Module.finrank ℝ E : ℝ) - 1) * κ| ≤ C * Real.exp (-μ * t)) ∧ (∀ t ∈ Set.Ici (0 : ℝ), ∀ X Y : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I I.tangent (⊤ : ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ∀ x : M, (g t).inner x (X x) (X x) = 1 → (g t).inner x (Y x) (Y x) = 1 → (g t).inner x (X x) (Y x) = 0 → |(g t).inner x (LeanEval.Geometry.SphereTheorem.curv (D t) X Y Y x) (X x) - κ| ≤ C * Real.exp (-μ * t)) := by
+  intro E _ _ _ _ H _ I M _ _ _ _ _ _ _ hn
+  obtain ⟨ε, hε, hsmall, hε1, hRic⟩ :=
+    Submission.Obl.SphereFlow__NearRound__normalized_curvature_decay.exists_pinching_parameter
+      (Module.finrank ℝ E) hn
+  exact Submission.Obl.SphereFlow__NearRound__normalized_curvature_decay.normalized_curvature_decay_of_profile
+    hn hε hsmall
+    (Submission.Obl.SphereFlow__NearRound__normalized_curvature_decay.profile_of_power_pinching
+      hn hε.le hε1 hRic)

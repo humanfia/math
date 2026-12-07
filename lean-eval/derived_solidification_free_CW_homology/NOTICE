@@ -1,0 +1,170 @@
+NOTICE
+
+The submitted source tree of `derived_solidification_free_CW_homology` (Lean-Eval, statement
+revision 2, leanprover/lean-eval 85a88c37f80170d9f08651dc63ce6b81a8a48cb9): the libraries it imports
+and the code it contains that was copied from elsewhere, with their licences.
+
+Imported libraries (pinned by lakefile.toml / lake-manifest.json; not part of this tree)
+-----------------------------------------------------------------------------------------
+
+- Lean core (Init, Std, Lean), leanprover/lean4:v4.36.0: Apache-2.0
+- Mathlib https://github.com/leanprover-community/mathlib4 @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842:
+  Apache-2.0, with its dependencies (batteries, aesop, Qq, plausible, ProofWidgets4,
+  LeanSearchClient, import-graph, lean4-cli; revisions in lake-manifest.json)
+- lean-pool https://github.com/Vilin97/lean-pool @ e9d53e9cbcff8dfd0cc816ba94db7a26b082929f, cfsg
+  https://github.com/AxiomMath/CFSG @ 5437cdc31389dd9aeaa5c2a9465a4e164f8dea33 and Stacks
+  https://github.com/AxiomMath/Stacks @ c496df0d9beea9deaeabcea8492605f9a0a2313b: required by the
+  problem's lakefile.toml; no file of this tree imports them.
+
+Files of the problem
+--------------------
+
+Challenge.lean, ChallengeDeps.lean, Solution.lean, WorkspaceTest.lean, config.json, holes.json,
+README.md, lean-toolchain, lakefile.toml, lake-manifest.json and Submission/Helpers.lean are the
+problem's files from leanprover/lean-eval in its 'stable' setup (Lean v4.36.0, Mathlib fc4f59e5:
+generated/derived_solidification_free_CW_homology and the root lake-manifest.json at e281238a; the
+statement files are the same bytes as at 85a88c37), unchanged; lean-eval is Apache-2.0. The problem
+itself is extracted from LeanCondensed (below). .gitignore only ignores Lake's build directory;
+lake-manifest.json records the resolved package revisions.
+
+Code copied into this tree
+--------------------------
+
+1. Submission/Seed/LeanCondensed/ (34 Lean files): copied from LeanCondensed,
+   https://github.com/dagurtomas/LeanCondensed, commit 339ecc99fdc4bdb68ef248c16da0148dce61a639,
+   licensed under the Apache License, Version 2.0 (copy: LICENSES/LeanCondensed/LICENSE, byte-identical
+   to the repository's LICENSE).
+
+   Authors / credit: LeanCondensed is Dagur Asgeirsson's repository for light condensed mathematics
+   (the mathematics is due to Dustin Clausen and Peter Scholze). Copyright lines kept in the file
+   headers: Dagur Asgeirsson (2024-2026) and Jonas van der Schaaf (2025, Projects/Sequence.lean).
+   Files without a header in the repository (the FreeCondensed/ and SolidProjectiveGenerator/
+   families) were written by Dagur Asgeirsson; no copyright line was added to them. Other contributors
+   to the repository: Jonas van der Schaaf, Lenny Taelman, Nima Rasekh.
+
+   Changes (Apache-2.0 section 4(b)); every file also states its changes in a comment after its header
+   ("Changed for the ... seed package: C1 ... C4"; the "NOTICE.md in this directory" those comments
+   mention is this section):
+   C1. Module paths: `LeanCondensed.X` became `Submission.Seed.LeanCondensed.X` (files moved
+       accordingly). The Lean module system (`module`, `public import`, `@[expose] public section`)
+       was dropped, because the challenge files next to it are not modules.
+   C2. Rebased onto the challenge's `ChallengeDeps.lean`, which is itself extracted from LeanCondensed
+       and repeats, specialised to `R = ℤ`, `LightProfinite.shift`, `LightCondensed.{ι, ι_split, P_map,
+       P, P_proj, PSequence, PSequence_exact, PSequence_split, P_retract, P_homMk, oneMinusShift',
+       oneMinusShift, isSolid}`, `Solid` and the closure / abelian instances. Those copies were deleted
+       here, `Projects/Sequence.lean` imports `ChallengeDeps` instead, and uses such as `P ℤ`,
+       `P_proj ℤ`, `oneMinusShift ℤ` became `P`, `P_proj`, `oneMinusShift`. `LightCondensed.IsSolid`
+       (unused) and `P_proj_split` (unused) were deleted as well.
+   C3. Name clashes with the challenge's Solution.lean: `LightCondensed.Solid.solidification` became
+       `lcSolidification` and `solidificationAdjunction` became `lcSolidificationAdjunction`;
+       declarations of `Projects/DerivedSolid.lean` that Solution.lean or ChallengeDeps.lean declare
+       themselves (`inclusionComplexes`, `derivedInclusionFactors`, `derivedInclusionComparison`,
+       `derivedInclusion_isRightDerivedFunctor`, `DLightCondAb`, `DSolid`, `derivedInclusion`) and its
+       `attribute [local instance] HasDerivedCategory.standard` were dropped; two anonymous instances
+       were named (`isClosedUnderLimitsOfShape_of_category`, `isClosedUnderColimitsOfShape_of_small`).
+   C4. No `sorry`: every declaration of `Projects/DerivedSolid.lean` that uses `sorry` (the
+       repository's open obligations) was removed, as were `FreeImage.iso`, `freeMeasureModelIso` and
+       one `IsIso` instance in `Projects/FreeCondensed/ComparisonIso.lean`; the two-variable scaffold
+       `Mathlib/Algebra/Homology/DerivedCategory/TwoVariable.lean` and the files that contain `sorry`
+       or the challenge statement were not copied.
+   Repairs for the Lean v4.35.0-rc3 / Mathlib pins (the repository builds with Lean v4.34.0-rc2 and
+   Mathlib 403547fe): `Pi.lift_π` -> `Pi.lift_comp_π` (RealQuotient.lean, RealVanishing.lean);
+   `Projects/LightSolidInt.lean`: one goal closed by `rfl` instead of `simp`; `Projects/LightSolid.lean`:
+   `tensorHom_def` qualified; `SolidProjectiveGenerator/BoundedRetract.lean`: `map_smul` qualified;
+   `SolidProjectiveGenerator/InfiniteTail.lean`: follow-up tactics after `convert ... using 1` run only
+   on remaining goals; `Projects/DerivedSolid.lean`: `Sigma.desc` / `Sigma.ι` qualified as
+   `Limits.Sigma.*`; module docstring of `Projects/DerivedSolid.lean` shortened to what this copy
+   keeps.
+   Repairs for the Lean v4.36.0 / Mathlib fc4f59e5 pins (2026-11-23, a mechanical port made by
+   Claude Opus 5.5): `Projects/FreeCondensed/LocalInjectivity.lean`: the case of `induction ... using
+   Nat.strong_induction_on` is named `ind` instead of `h` (Mathlib renamed that binder);
+   `SolidProjectiveGenerator/BoundedIso.lean`: `set_option linter.concreteInstances false in` before
+   the three declarations that assume `[Mono (lcSolidification.map basisMap)]` (Mathlib's newer
+   concreteInstances linter runs out of heartbeats synthesising that instance).
+   The 34 files build on the problem's Mathlib pin fc4f59e5 with these repairs.
+
+   Files (this directory -> LeanCondensed/<same path> at 339ecc99):
+     Mathlib/CategoryTheory/Limits/Constructions/Filtered.lean
+     Mathlib/Condensed/Light/Limits.lean
+     Mathlib/Condensed/Light/Monoidal.lean
+     Projects/ClassicalSolid.lean
+     Projects/ClassicalSolidification.lean
+     Projects/DerivedSolid.lean
+     Projects/FreeCondensed.lean
+     Projects/FreeCondensed/ComparisonIso.lean
+     Projects/FreeCondensed/FiniteQuotients.lean
+     Projects/FreeCondensed/LocalInjectivity.lean
+     Projects/FreeCondensed/LocalSurjectivity.lean
+     Projects/FreeCondensed/SequentialModel.lean
+     Projects/FreeCondensed/TopologicalFree.lean
+     Projects/LightSolid.lean
+     Projects/LightSolidFilteredScaffold.lean
+     Projects/LightSolidInt.lean
+     Projects/MonoidalLinear.lean
+     Projects/Sequence.lean
+     Projects/SolidProjectiveGenerator.lean
+     Projects/SolidProjectiveGenerator/BoundedIso.lean
+     Projects/SolidProjectiveGenerator/BoundedRetract.lean
+     Projects/SolidProjectiveGenerator/BoundedSequences.lean
+     Projects/SolidProjectiveGenerator/InfiniteDifference.lean
+     Projects/SolidProjectiveGenerator/InfiniteTail.lean
+     Projects/SolidProjectiveGenerator/NinfSections.lean
+     Projects/SolidProjectiveGenerator/PBasics.lean
+     Projects/SolidProjectiveGenerator/PBasisTensorDesc.lean
+     Projects/SolidProjectiveGenerator/ProductIso.lean
+     Projects/SolidProjectiveGenerator/RealQuotient.lean
+     Projects/SolidProjectiveGenerator/RealSequences.lean
+     Projects/SolidProjectiveGenerator/RealVanishing.lean
+     Projects/SolidProjectiveGenerator/SolidFreeRetracts.lean
+     Projects/SolidProjectiveGenerator/TensorDescent.lean
+     Projects/SolidProjectiveGenerator/ZdiscSeparation.lean
+
+2. Submission/Seed/dglib/ (15 Lean files): copied from a Lean library of differential geometry built
+   by members of our team (version 0.1.5, commit fd2f07fba4c6c102ba626c59153ad98da8f0d442, as ported
+   by us to Lean v4.35.0-rc3 + Mathlib 5e0c4e5), licensed under the Apache License, Version 2.0 (copy:
+   LICENSES/dglib/LICENSE, byte-identical to the library's LICENSE). "dglib" is our short name for it.
+
+   Authors (the library's CITATION.cff): Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan,
+   Zhengyang Zhang, Hongzhou Lin, Zijian Zhang, Ligeng Zhu, Peng Lu, Bennett Chow.
+   The library's NOTICE reads: "DifferentialGeometry -- Copyright 2026 The DifferentialGeometry
+   contributors". (Its further paragraphs concern third-party code vendored under
+   DifferentialGeometry/External/, none of which is part of this copy.)
+
+   What it is: part of the library's singular homology (pairs of singular simplicial sets, barycentric
+   subdivision, small chains and the excision quasi-isomorphism, the Mayer-Vietoris short exact
+   sequence, pushout exactness), built on Mathlib's singular chain complex.
+
+   Changes (Apache-2.0 section 4(b)); every file says so in its first comment lines (the
+   "Submission/Seed/dglib/NOTICE.md" those lines mention is this section):
+   - module paths `DifferentialGeometry.X` became `Submission.Seed.dglib.X` (files moved, imports
+     rewritten); declarations keep their names and namespaces;
+   - the first header comment line was replaced by a description of the source and these changes;
+   - `set_option maxSynthPendingDepth 3` added after each header (the option the library's lakefile
+     sets).
+   No proof, statement or other option was changed; the 15 files build unchanged on Mathlib b63f6e8
+   and on Mathlib fc4f59e5.
+
+   Files (this directory -> DifferentialGeometry/<same path> in the library):
+     Topology/Homology/Algebra/PushoutExact.lean
+     Topology/Homology/MayerVietoris/MayerVietoris.lean
+     Topology/Homology/MayerVietoris/ShortExact.lean
+     Topology/Homology/Relative/SingularExcision.lean
+     Topology/Homology/SingularPair.lean
+     Topology/Homology/SingularSubcomplex.lean
+     Topology/Homology/SmallChains.lean
+     Topology/Homology/SmallChains/Subspace.lean
+     Topology/Homology/SmallChains/Union.lean
+     Topology/Homology/Subdivision/AffineChains.lean
+     Topology/Homology/Subdivision/DiameterBound.lean
+     Topology/Homology/Subdivision/SmallSimplices.lean
+     Topology/Homology/Subdivision/Subdivision.lean
+     Topology/SimplicialSet/ChainColimits.lean
+     Topology/SimplicialSet/UnionChains.lean
+
+3. Everything else under Submission/ (Submission.lean, Submission/Obl/**, Submission/Lib/**) was
+   written for this problem by Humanfia's LOT (Lean Option Tree) run; Submission/Obl/Root.lean starts
+   from the problem's starter Submission.lean with the holes filled. Comments such as "Adapted from
+   ... session ..., commit ..." refer to earlier commits of the same proof. Its port from Lean
+   v4.35.0-rc3 + Mathlib b63f6e8a to Lean v4.36.0 + Mathlib fc4f59e5 (2026-11-23) was made
+   mechanically by Claude Opus 5.5: the smallest edits that make it compile, no change of proof
+   structure or strategy; the edits are listed in the commit message.

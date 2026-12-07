@@ -1,0 +1,19 @@
+import Submission.AnthropicFLT.Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+import Submission.AnthropicFLT.Definitions.Def_NormIndex_AdmissibleExpOfDegree
+import Submission.AnthropicFLT.Definitions.Def_M4aHerbrand_GenuineDescent
+import Submission.AnthropicFLT.P2M.Util
+import Submission.AnthropicFLT.P2M.Sol.S_LanglandsTunnell_P2_Artin_unitIdeles_le_range_idelicNorm_of_isAdmissibleModulusOfDegree
+
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_submission NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_submission instLocallyCompactSpaceAdicCompletionRingOfIntegers_submission instCountableOfNumberField_submission
+
+set_option autoImplicit false
+open NumberField IsDedekindDomain open M4aHerbrand hiding unitIdele_mem_idelicNorm_range open M4aHerbrand.GenuineDescent HeckeCharacter LanglandsTunnell.P2.Artin
+open scoped IsMulCommutative
+
+theorem LanglandsTunnell.P2.Artin.unitIdeles_le_range_idelicNorm_of_isAdmissibleModulusOfDegree
+    (E F : Type*) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
+    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣) :
+    unitIdeles E 𝔣 ≤ ((genuineBaseChange E F).idelicNorm).range := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_P2_Artin_unitIdeles_le_range_idelicNorm_of_isAdmissibleModulusOfDegree.solution

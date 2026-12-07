@@ -1,0 +1,6 @@
+import Submission.Definitions.Def_Geometry_Equichordal_HorizontalEndpointMatches
+import Submission.Definitions.Def_Geometry_Equichordal_FanEndpointProducts
+import Mathlib.Data.Set.Countable
+
+open Geometry.Equichordal Set Filter Topology Metric Function
+open scoped Manifold ContDiff

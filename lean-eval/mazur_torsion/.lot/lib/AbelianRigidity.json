@@ -1,0 +1,13 @@
+{
+  "name": "AbelianRigidity",
+  "module": "Submission.Lib.AbelianRigidity",
+  "files": [
+    "Submission/Lib/AbelianRigidity.lean"
+  ],
+  "by": "x0109",
+  "gid": "g00158",
+  "from": "here:o051",
+  "purpose": "Rigidity for proper families and pointed morphisms of abelian varieties.",
+  "at": 1795944271.3664823,
+  "sha": "aca80c6c5ee2940e2d16bf41f1db364f5a20e16c"
+}

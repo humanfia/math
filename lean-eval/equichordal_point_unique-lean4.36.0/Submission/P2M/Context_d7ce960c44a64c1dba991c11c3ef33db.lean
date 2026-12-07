@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineTrajectories
+import Mathlib.Topology.IsLocalHomeomorph
+import Mathlib.Order.Filter.AtTopBot.Basic
+
+open Geometry.Equichordal Set Topology Filter

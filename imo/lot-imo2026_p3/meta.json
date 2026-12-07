@@ -1,0 +1,392 @@
+{
+ "id": "imo2026_p3",
+ "competition": "IMO 2026",
+ "problem": 3,
+ "result": "proved",
+ "statement_source": "AxiomMath/IMO2026 c5a6a08 problem.lean (written by AxiomProver; its solution.lean is not used)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h; harness bench/imo2125/run.sh (branch zhengyang-imo2125-lot461)",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 987.8,
+ "revives": 1,
+ "started_utc": "2026-11-18T11:25:43Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "pairing_core"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "geom_lower"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "subset_gap"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "two_row_matching"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "refine_blocks"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "construct"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "sorted_pair_form"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "refine_interval"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "refine_union_card"
+  },
+  "o010": {
+   "state": "superseded",
+   "lean_name": "refine_union_perm"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "geom_bins"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "geom_core_push"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "geom_core_top"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "zero_blocks"
+  },
+  "o015": {
+   "state": "superseded",
+   "lean_name": "pos_blocks"
+  },
+  "o016": {
+   "state": "accepted",
+   "lean_name": "halve_blocks"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "cut_points"
+  },
+  "o018": {
+   "state": "superseded",
+   "lean_name": "interleave_sorted"
+  },
+  "o019": {
+   "state": "superseded",
+   "lean_name": "interleave_toFinset"
+  },
+  "o020": {
+   "state": "superseded",
+   "lean_name": "pieceLengths_split"
+  },
+  "o021": {
+   "state": "accepted",
+   "lean_name": "blocks_pair_perm"
+  },
+  "o022": {
+   "state": "superseded",
+   "lean_name": "blocks_leftover_eq"
+  },
+  "o023": {
+   "state": "superseded",
+   "lean_name": "blocks_leftover_gt"
+  },
+  "o024": {
+   "state": "accepted",
+   "lean_name": "push_step_uncut"
+  },
+  "o025": {
+   "state": "accepted",
+   "lean_name": "push_step_two"
+  },
+  "o026": {
+   "state": "accepted",
+   "lean_name": "push_step_many"
+  },
+  "o027": {
+   "state": "accepted",
+   "lean_name": "push_extremal"
+  },
+  "o028": {
+   "state": "superseded",
+   "lean_name": "leftover_eq_match"
+  },
+  "o029": {
+   "state": "superseded",
+   "lean_name": "leftover_eq_blocks"
+  },
+  "o030": {
+   "state": "superseded",
+   "lean_name": "leftover_eq_perm"
+  },
+  "o031": {
+   "state": "accepted",
+   "lean_name": "push_step_many_toponly"
+  },
+  "o032": {
+   "state": "accepted",
+   "lean_name": "push_step_many_three"
+  },
+  "o033": {
+   "state": "accepted",
+   "lean_name": "push_step_many_many"
+  },
+  "o034": {
+   "state": "accepted",
+   "lean_name": "fps_alt"
+  },
+  "o035": {
+   "state": "accepted",
+   "lean_name": "core_sorted_many"
+  },
+  "o036": {
+   "state": "superseded",
+   "lean_name": "core_sorted_delta"
+  },
+  "o037": {
+   "state": "superseded",
+   "lean_name": "extremal_bins"
+  },
+  "o038": {
+   "state": "accepted",
+   "lean_name": "extremal_staircase"
+  },
+  "o039": {
+   "state": "superseded",
+   "lean_name": "extremal_one_cut"
+  },
+  "o040": {
+   "state": "superseded",
+   "lean_name": "extremal_many_cuts"
+  },
+  "o041": {
+   "state": "superseded",
+   "lean_name": "uncut_zero"
+  },
+  "o042": {
+   "state": "superseded",
+   "lean_name": "uncut_share_split"
+  },
+  "o043": {
+   "state": "superseded",
+   "lean_name": "lower_share_bound"
+  },
+  "o044": {
+   "state": "superseded",
+   "lean_name": "three_lower_one"
+  },
+  "o045": {
+   "state": "accepted",
+   "lean_name": "three_lower_many"
+  },
+  "o046": {
+   "state": "superseded",
+   "lean_name": "three_lower_spread"
+  },
+  "o047": {
+   "state": "superseded",
+   "lean_name": "pair_split_bound"
+  },
+  "o048": {
+   "state": "superseded",
+   "lean_name": "share_scale"
+  },
+  "o049": {
+   "state": "superseded",
+   "lean_name": "push_two_lower"
+  },
+  "o050": {
+   "state": "accepted",
+   "lean_name": "toponly_all_ge"
+  },
+  "o051": {
+   "state": "accepted",
+   "lean_name": "toponly_low_three"
+  },
+  "o052": {
+   "state": "accepted",
+   "lean_name": "toponly_low_many"
+  },
+  "o053": {
+   "state": "superseded",
+   "lean_name": "alt_ge_pair_or_last"
+  },
+  "o054": {
+   "state": "superseded",
+   "lean_name": "dyadic_pair_or_last"
+  },
+  "o055": {
+   "state": "superseded",
+   "lean_name": "dyadic_diff_ge"
+  },
+  "o056": {
+   "state": "accepted",
+   "lean_name": "many_cut_one"
+  },
+  "o057": {
+   "state": "accepted",
+   "lean_name": "many_cut_two"
+  },
+  "o058": {
+   "state": "accepted",
+   "lean_name": "many_cut_three"
+  },
+  "o059": {
+   "state": "superseded",
+   "lean_name": "delta_hit"
+  },
+  "o060": {
+   "state": "superseded",
+   "lean_name": "delta_struct"
+  },
+  "o061": {
+   "state": "superseded",
+   "lean_name": "delta_alt_odd"
+  },
+  "o062": {
+   "state": "superseded",
+   "lean_name": "alt_t_one"
+  },
+  "o063": {
+   "state": "accepted",
+   "lean_name": "alt_t_ge_two"
+  },
+  "o064": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_bigmid"
+  },
+  "o065": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_lowthird"
+  },
+  "o066": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_highthird"
+  },
+  "o067": {
+   "state": "accepted",
+   "lean_name": "many_cut_three_spread"
+  },
+  "o068": {
+   "state": "accepted",
+   "lean_name": "many_cut_three_near_one"
+  },
+  "o069": {
+   "state": "accepted",
+   "lean_name": "many_cut_three_near_many"
+  },
+  "o070": {
+   "state": "accepted",
+   "lean_name": "spread_bottom_cut"
+  },
+  "o071": {
+   "state": "superseded",
+   "lean_name": "spread_compress"
+  },
+  "o072": {
+   "state": "accepted",
+   "lean_name": "mct_two_cuts_d_ge_two"
+  },
+  "o073": {
+   "state": "accepted",
+   "lean_name": "mct_two_cuts_corner_one_bin"
+  },
+  "o074": {
+   "state": "accepted",
+   "lean_name": "mct_two_cuts_corner_two_bins"
+  },
+  "o075": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_highthird_allabove"
+  },
+  "o076": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_highthird_smallestlow"
+  },
+  "o077": {
+   "state": "superseded",
+   "lean_name": "case.odd"
+  },
+  "o078": {
+   "state": "superseded",
+   "lean_name": "case.even"
+  },
+  "o079": {
+   "state": "accepted",
+   "lean_name": "alt_t_eq_two"
+  },
+  "o080": {
+   "state": "accepted",
+   "lean_name": "alt_t_ge_three"
+  },
+  "o081": {
+   "state": "superseded",
+   "lean_name": "alt_one_rigid"
+  },
+  "o082": {
+   "state": "superseded",
+   "lean_name": "alt_one_core"
+  },
+  "o083": {
+   "state": "superseded",
+   "lean_name": "alt_one_dictionary"
+  },
+  "o084": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_lowthird_small"
+  },
+  "o085": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_lowthird_allge"
+  },
+  "o086": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_lowthird_tinytop"
+  },
+  "o087": {
+   "state": "accepted",
+   "lean_name": "three_lower_one_lowthird_tinylower"
+  },
+  "o088": {
+   "state": "accepted",
+   "lean_name": "smallestlow_all_pieces_ge_c"
+  },
+  "o089": {
+   "state": "accepted",
+   "lean_name": "smallestlow_top_small"
+  },
+  "o090": {
+   "state": "accepted",
+   "lean_name": "smallestlow_top_ge_small_elsewhere"
+  },
+  "o091": {
+   "state": "accepted",
+   "lean_name": "alt_append_ge"
+  },
+  "o092": {
+   "state": "accepted",
+   "lean_name": "alt_three_lower"
+  }
+ },
+ "decomposed": true,
+ "sessions": 262,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

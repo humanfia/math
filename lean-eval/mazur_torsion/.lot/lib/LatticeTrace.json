@@ -1,0 +1,13 @@
+{
+  "name": "LatticeTrace",
+  "module": "Submission.Lib.LatticeTrace",
+  "files": [
+    "Submission/Lib/LatticeTrace.lean"
+  ],
+  "by": "x0042",
+  "gid": "g00079",
+  "from": "here:o022",
+  "purpose": "Lattice invariants of a quotient from its kernel abscissas",
+  "at": 1795942323.7912202,
+  "sha": "10c5bd6164d02dbe80b56890c6527d4c62051941"
+}

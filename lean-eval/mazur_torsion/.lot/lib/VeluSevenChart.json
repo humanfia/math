@@ -1,0 +1,16 @@
+{
+  "name": "VeluSevenChart",
+  "module": "Submission.Lib.VeluSevenChart",
+  "files": [
+    "Submission/Lib/VeluSevenChart.lean",
+    "Submission/Lib/VeluSevenChart/ChartAlgebra.lean",
+    "Submission/Lib/VeluSevenChart/Chord.lean",
+    "Submission/Lib/VeluSevenChart/PolynomialCheck.lean"
+  ],
+  "by": "x0052",
+  "gid": "g00083",
+  "from": "here:o027",
+  "purpose": "",
+  "at": 1795942506.429351,
+  "sha": "e34ad21f451ea839d1bfce44ce06cdaf8e94e844"
+}

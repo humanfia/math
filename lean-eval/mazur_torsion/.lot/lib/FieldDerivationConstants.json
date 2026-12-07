@@ -1,0 +1,13 @@
+{
+  "name": "FieldDerivationConstants",
+  "module": "Submission.Lib.FieldDerivationConstants",
+  "files": [
+    "Submission/Lib/FieldDerivationConstants.lean"
+  ],
+  "by": "x0180",
+  "gid": "g00269",
+  "from": "here:o058",
+  "purpose": "Separability of function fields from restrictions of derivations,",
+  "at": 1795949585.6071815,
+  "sha": "070ddb9d3f19044cd025f44c99ea1901acb40d1a"
+}

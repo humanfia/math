@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_cyclotomic_integer_house_between_two_and_76_33",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "cyclotomic_integer_house_between_two_and_76_33-lean4.32.0-rc1",
+    "cyclotomic_integer_house_between_two_and_76_33-lean4.32.2"
+  ]
+}

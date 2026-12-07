@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectral_radius",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectralRadius-lean4.32.0-rc1"
+  ]
+}

@@ -1,0 +1,3 @@
+import Submission.Definitions.Def_Topology_JordanBrouwer_SpernerGrid
+
+open Topology.JordanBrouwer Topology.JordanBrouwer.SpernerParity

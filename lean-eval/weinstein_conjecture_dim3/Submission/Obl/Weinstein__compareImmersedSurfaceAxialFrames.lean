@@ -1,0 +1,8 @@
+import Mathlib
+import ChallengeDeps
+import Submission.Lib.TangentCircle
+import Submission.Obl.Weinstein__compareImmersedSurfaceAxialFrames.SurfaceComparison
+
+theorem Submission.Weinstein.compareImmersedSurfaceAxialFrames : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (H : Type*) [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ((⊤ : ENat) : WithTop ENat) M] [Fact (Module.finrank ℝ E = 3)] (c : Submission.Lib.TangentCircle.CircleCocycle I M), Submission.Lib.TangentCircle.CircleCocycle.PresentsTangent c → ∀ (X : Type*) [TopologicalSpace X] [ChartedSpace (Fin 2 → ℝ) X] [IsManifold (modelWithCornersSelf ℝ (Fin 2 → ℝ)) ((⊤ : ENat) : WithTop ENat) X] (f : X → M), ContMDiff (modelWithCornersSelf ℝ (Fin 2 → ℝ)) I ((⊤ : ENat) : WithTop ENat) f → (∀ x : X, Function.Injective (mfderiv (modelWithCornersSelf ℝ (Fin 2 → ℝ)) I f x)) → ∀ (a : (x : X) → TangentSpace (modelWithCornersSelf ℝ (Fin 2 → ℝ)) x →ₗ[ℝ] (Fin 3 → ℝ)), Continuous (fun p : TangentBundle (modelWithCornersSelf ℝ (Fin 2 → ℝ)) X => a p.1 p.2) → (∀ x : X, Function.Injective (a x)) → ∃ L : Fin c.size → X → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ), (∀ i, ∀ x ∈ f ⁻¹' c.baseSet i, Function.Injective (L i x)) ∧ (∀ i k, ContinuousOn (fun x => L i x (Pi.basisFun ℝ (Fin 3) k)) (f ⁻¹' c.baseSet i)) ∧ ∀ i j, ∀ x ∈ f ⁻¹' (c.baseSet i ∩ c.baseSet j), ∀ v, L j x (Submission.Lib.TangentCircle.axialRotation (c.change i j (f x)) v) = L i x v := by
+  intro E _ _ _ H _ I M _ _ _ _ c hc X _ _ _ f hf hfi a ha hai
+  exact Submission.Obl.Weinstein__compareImmersedSurfaceAxialFrames.compareSurfaceFrames c hc f hf hfi a ha hai

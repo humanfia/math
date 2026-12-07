@@ -1,0 +1,13 @@
+{
+  "name": "CuspTangent",
+  "module": "Submission.Lib.CuspTangent",
+  "files": [
+    "Submission/Lib/CuspTangent.lean"
+  ],
+  "by": "x0044",
+  "gid": "g00074",
+  "from": "here:o024",
+  "purpose": "A tangent-vector criterion for formal unramifiedness and the q-direction of the special cusp.",
+  "at": 1795942247.5989685,
+  "sha": "5e8845bfd5e1875d601343996801d7bc71a8b62f"
+}

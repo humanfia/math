@@ -1,0 +1,13 @@
+{
+  "name": "LevelTwentyFiveChart",
+  "module": "Submission.Lib.LevelTwentyFiveChart",
+  "files": [
+    "Submission/Lib/LevelTwentyFiveChart.lean"
+  ],
+  "by": "x0039",
+  "gid": "g00055",
+  "from": null,
+  "purpose": "The affine normalization of the level-25 quintic away from the fiber at h = 1.",
+  "at": 1795941782.513776,
+  "sha": "fe312d589c07f35ebd083be39d14a0e478f7323b"
+}

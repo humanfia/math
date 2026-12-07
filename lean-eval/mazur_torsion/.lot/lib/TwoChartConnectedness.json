@@ -1,0 +1,13 @@
+{
+  "name": "TwoChartConnectedness",
+  "module": "Submission.Lib.TwoChartConnectedness",
+  "files": [
+    "Submission/Lib/TwoChartConnectedness.lean"
+  ],
+  "by": "x0098",
+  "gid": "g00184",
+  "from": "here:o047",
+  "purpose": "Idempotents on the reductions of two affine charts lift to sections that",
+  "at": 1795944765.0256956,
+  "sha": "d39c22e8b6c3c0df2dc906ca1a4c50d98225e057"
+}

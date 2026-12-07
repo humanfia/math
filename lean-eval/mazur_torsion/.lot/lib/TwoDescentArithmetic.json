@@ -1,0 +1,13 @@
+{
+  "name": "TwoDescentArithmetic",
+  "module": "Submission.Lib.TwoDescentArithmetic",
+  "files": [
+    "Submission/Lib/TwoDescentArithmetic.lean"
+  ],
+  "by": "x0006",
+  "gid": "g00010",
+  "from": null,
+  "purpose": "",
+  "at": 1795939589.865995,
+  "sha": "16740589b48932d9e8fefc00d0563999f3c2f0c4"
+}

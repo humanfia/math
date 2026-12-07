@@ -1,0 +1,13 @@
+{
+  "name": "PrimeChartFiniteJ",
+  "module": "Submission.Lib.PrimeChartFiniteJ",
+  "files": [
+    "Submission/Lib/PrimeChartFiniteJ.lean"
+  ],
+  "by": "x0101",
+  "gid": "g00138",
+  "from": null,
+  "purpose": "The finite-j open of the normalized prime-level modular curve.",
+  "at": 1795943903.1019783,
+  "sha": "de14cd354a5713404118302c0de24574f05c423d"
+}

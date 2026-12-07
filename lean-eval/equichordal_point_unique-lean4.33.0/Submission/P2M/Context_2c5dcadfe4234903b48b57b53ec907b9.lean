@@ -1,0 +1,3 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanTrajectories
+
+open Geometry.Equichordal

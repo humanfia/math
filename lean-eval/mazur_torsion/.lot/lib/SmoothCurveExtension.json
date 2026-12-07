@@ -1,0 +1,15 @@
+{
+  "name": "SmoothCurveExtension",
+  "module": "Submission.Lib.SmoothCurveExtension",
+  "files": [
+    "Submission/Lib/SmoothCurveExtension.lean",
+    "Submission/Lib/SmoothCurveExtension/CurveExtension.lean",
+    "Submission/Lib/SmoothCurveExtension/CurveStalk.lean"
+  ],
+  "by": "x0074",
+  "gid": "g00134",
+  "from": "here:o034",
+  "purpose": "Extension from dense opens of smooth integral curves to proper targets.",
+  "at": 1795943804.110378,
+  "sha": "b5bbb83616cf6dfce9a9714f429aad7b2b2b8026"
+}

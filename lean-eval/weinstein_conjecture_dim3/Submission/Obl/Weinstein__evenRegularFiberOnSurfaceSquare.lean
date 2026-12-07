@@ -1,0 +1,4 @@
+import Submission.Obl.Weinstein__evenRegularFiberOnSurfaceSquare.SmoothDegree
+
+theorem Submission.Weinstein.evenRegularFiberOnSurfaceSquare : ∀ (X : Type*) [TopologicalSpace X] [ChartedSpace (Fin 2 → ℝ) X] [IsManifold (modelWithCornersSelf ℝ (Fin 2 → ℝ)) ((⊤ : ENat) : WithTop ENat) X] [T2Space X] [CompactSpace X], ∀ (G : X × X → (Fin 4 → ℝ)), ContMDiff ((modelWithCornersSelf ℝ (Fin 2 → ℝ)).prod (modelWithCornersSelf ℝ (Fin 2 → ℝ))) (modelWithCornersSelf ℝ (Fin 4 → ℝ)) ((⊤ : ENat) : WithTop ENat) G → ∀ q : Fin 4 → ℝ, (∀ p : X × X, G p = q → Function.Surjective (mfderiv ((modelWithCornersSelf ℝ (Fin 2 → ℝ)).prod (modelWithCornersSelf ℝ (Fin 2 → ℝ))) (modelWithCornersSelf ℝ (Fin 4 → ℝ)) G p)) → ∀ C : Set X, IsClopen C → Even (Set.ncard {p : X × X | p.1 ∈ C ∧ p.2 ∈ C ∧ G p = q}) :=
+  Submission.Obl.Weinstein__evenRegularFiberOnSurfaceSquare.LocalDegree.even_surface_square

@@ -1,0 +1,7 @@
+import Submission.Obl.Weinstein__stationaryWindowActionConcentration.SobolevLift
+
+namespace Submission.Obl.Weinstein__perturbedRampUpperLimit.ReferenceFlow.SobolevLift
+
+export Submission.Obl.Weinstein__stationaryWindowActionConcentration.SobolevLift (quadratic_gain)
+
+end Submission.Obl.Weinstein__perturbedRampUpperLimit.ReferenceFlow.SobolevLift

@@ -1,0 +1,15 @@
+{
+  "name": "ModularPolynomialChart",
+  "module": "Submission.Lib.ModularPolynomialChart",
+  "files": [
+    "Submission/Lib/ModularPolynomialChart.lean",
+    "Submission/Lib/ModularPolynomialChart/Expansions.lean",
+    "Submission/Lib/ModularPolynomialChart/LaurentExpansions.lean"
+  ],
+  "by": "x0029",
+  "gid": "g00041",
+  "from": null,
+  "purpose": "The integral prime-level modular equation on the normalized reciprocal-j chart.",
+  "at": 1795941259.069044,
+  "sha": "85ad4f5b95e8258e7b5ed3d8831830f4338f508e"
+}

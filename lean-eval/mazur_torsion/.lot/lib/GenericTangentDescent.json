@@ -1,0 +1,15 @@
+{
+  "name": "GenericTangentDescent",
+  "module": "Submission.Lib.GenericTangentDescent",
+  "files": [
+    "Submission/Lib/GenericTangentDescent.lean",
+    "Submission/Lib/GenericTangentDescent/IndependentPoints.lean",
+    "Submission/Lib/GenericTangentDescent/Subspaces.lean"
+  ],
+  "by": "x0180",
+  "gid": "g00271",
+  "from": "here:o058",
+  "purpose": "The generic tangent image at two independent tuples can be compared over",
+  "at": 1795950526.823011,
+  "sha": "854b183153cfbc5c65aa37b808a30e572c70f318"
+}

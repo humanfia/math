@@ -1,0 +1,13 @@
+{
+  "name": "TwoIsogenyHeight",
+  "module": "Submission.Lib.TwoIsogenyHeight",
+  "files": [
+    "Submission/Lib/TwoIsogenyHeight.lean"
+  ],
+  "by": "x0004",
+  "gid": "g00015",
+  "from": null,
+  "purpose": "",
+  "at": 1795939902.6315472,
+  "sha": "117f263019e85d08bb87dce2257f5fc74b1d4757"
+}

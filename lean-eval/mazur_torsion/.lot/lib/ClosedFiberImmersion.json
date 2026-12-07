@@ -1,0 +1,13 @@
+{
+  "name": "ClosedFiberImmersion",
+  "module": "Submission.Lib.ClosedFiberImmersion",
+  "files": [
+    "Submission/Lib/ClosedFiberImmersion.lean"
+  ],
+  "by": "x0108",
+  "gid": "g00232",
+  "from": "here:o053",
+  "purpose": "Detecting finite morphisms and closed immersions on fibers, including the closed fiber of a local base.",
+  "at": 1795946454.3857028,
+  "sha": "90bb126226ff11eb57ac2d368f37443f10adbbac"
+}

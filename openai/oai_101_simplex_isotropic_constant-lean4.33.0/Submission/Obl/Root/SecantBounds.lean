@@ -1,0 +1,8 @@
+import Submission.Lib.GaussianCurvature.SecantBounds
+
+namespace Submission.Obl.Root.SecantBounds
+
+export Submission.Lib.GaussianCurvature.SecantBounds (norm_sub_le_log_distance norm_average_sub_endpoint_le norm_average_sub_left_le norm_average_sub_right_le
+  norm_secant_sub_left_le norm_secant_sub_right_le)
+
+end Submission.Obl.Root.SecantBounds

@@ -1,0 +1,13 @@
+This submission's proof of `gorenstein_walter` is not original work.
+
+Submission.lean imports the module `CFSG.Dihedral.GorensteinWalter` of AxiomMath/CFSG
+(https://github.com/AxiomMath/CFSG, commit 965a0775e82217494217503621b843e1b0e1e337) and
+closes the hole with its theorem `CFSG.GorensteinWalter.gorenstein_walter`, whose statement
+is the Lean-Eval statement verbatim. CFSG at that commit is the `cfsg` package that
+Lean-Eval's previous-stable configuration (Lean v4.35.0) pins for solution imports
+(leanprover/lean-eval #720); no CFSG source file is copied into this submission.
+
+AxiomMath/CFSG is licensed under the Apache License, Version 2.0; a copy of its LICENSE is in
+LICENSES/AxiomMath-CFSG/LICENSE. Its Gorenstein-Walter proof builds on the Qiuzhen-CFSG
+formalization vendored there (CFSG/ThirdParty/QiuzhenCFSG), on Mathlib and on TauCeti.
+All credit for the proof belongs to their authors.

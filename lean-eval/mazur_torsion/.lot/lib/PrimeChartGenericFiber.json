@@ -1,0 +1,13 @@
+{
+  "name": "PrimeChartGenericFiber",
+  "module": "Submission.Lib.PrimeChartGenericFiber",
+  "files": [
+    "Submission/Lib/PrimeChartGenericFiber.lean"
+  ],
+  "by": "x0074",
+  "gid": "g00139",
+  "from": "here:o034",
+  "purpose": "Geometric integrality of the generic modular chart, by coefficient extension.",
+  "at": 1795943879.293407,
+  "sha": "f5f8605f01a25bd276191dee7e99971f9e57e02d"
+}

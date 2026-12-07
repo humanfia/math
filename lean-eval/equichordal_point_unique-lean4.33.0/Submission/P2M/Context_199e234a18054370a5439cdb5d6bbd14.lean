@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_CartesianAffine
+import Mathlib.Analysis.Complex.Basic
+
+open Geometry.Equichordal Set

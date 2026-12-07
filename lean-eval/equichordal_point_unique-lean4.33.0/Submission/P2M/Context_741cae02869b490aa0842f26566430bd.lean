@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_ParametrizedImageGerms
+import Mathlib.Topology.IsLocalHomeomorph
+
+open Geometry.Equichordal Set Filter Topology Function

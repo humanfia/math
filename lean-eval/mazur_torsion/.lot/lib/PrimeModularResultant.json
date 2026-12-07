@@ -1,0 +1,14 @@
+{
+  "name": "PrimeModularResultant",
+  "module": "Submission.Lib.PrimeModularResultant",
+  "files": [
+    "Submission/Lib/PrimeModularResultant.lean",
+    "Submission/Lib/PrimeModularResultant/BranchDifferences.lean"
+  ],
+  "by": "x0042",
+  "gid": "g00057",
+  "from": "here:o022",
+  "purpose": "",
+  "at": 1795941978.9542146,
+  "sha": "cb8c9ee257644f196e7a9e6782fac84a4e1caf91"
+}

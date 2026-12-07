@@ -1,0 +1,6 @@
+{
+  "origin": "hf:hmzprover/lean-eval-proof/proved_local/mazur_torsion/proof-pruned.tar.zst",
+  "proof_status": "present_existing",
+  "category": "3_PROVED_LOCAL_LOT",
+  "source_origin": "hmzprover/lean-eval-proof (pre-existing)"
+}

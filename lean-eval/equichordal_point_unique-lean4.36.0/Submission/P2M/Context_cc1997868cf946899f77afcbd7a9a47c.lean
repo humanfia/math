@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanCharacteristics
+import Mathlib.Topology.Instances.Real.Lemmas
+
+open Geometry.Equichordal Filter Topology

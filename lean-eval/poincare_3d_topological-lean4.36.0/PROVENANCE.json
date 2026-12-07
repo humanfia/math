@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-eval-proof/submitted_pending/poincare_3d_topological/proof-v4.36.0.tar.zst",
+  "proof_status": "present_existing",
+  "category": "2_SUBMITTED_PENDING_LOT",
+  "source_origin": "hmzprover/lean-eval-proof (pre-existing)",
+  "lean_version": "4.36.0",
+  "renamed_from": "lean-eval/poincare_3d_topological"
+}

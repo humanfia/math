@@ -1,0 +1,13 @@
+{
+  "name": "PointedAlbanese",
+  "module": "Submission.Lib.PointedAlbanese",
+  "files": [
+    "Submission/Lib/PointedAlbanese.lean"
+  ],
+  "by": "x0045",
+  "gid": "g00046",
+  "from": null,
+  "purpose": "The universal property of a pointed Albanese map into an abelian scheme.",
+  "at": 1795941434.9517934,
+  "sha": "257135cc4f86f93e400082b59eed14111adcd896"
+}

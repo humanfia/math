@@ -28,117 +28,242 @@ Eight Lean 4 formal proofs from our `hmzprover/lean-check-24` verified proof col
 
 Earlier versions of the same proofs, on Lean `v4.33.0` (the roots before the port to `v4.35.0-rc3`):
 
+- [`openai/oai_101_simplex_isotropic_constant-lean4.33.0/`](openai/oai_101_simplex_isotropic_constant-lean4.33.0/)
 - [`openai/oai_259_group_without_fixed_price-lean4.33.0/`](openai/oai_259_group_without_fixed_price-lean4.33.0/)
 - [`openai/oai_284_quartic_randomized_quantum_query-lean4.33.0/`](openai/oai_284_quartic_randomized_quantum_query-lean4.33.0/)
 - [`openai/oai_332_metric_markov_cotype_l1-lean4.33.0/`](openai/oai_332_metric_markov_cotype_l1-lean4.33.0/)
 
-### PutnamBench (`putnambench/`)
+### Putnam (`putnam/`)
 
-672 Lean files from the `Putnam-bench-verified/` folder of
+[`putnam/putnambench-lean4.27.0/`](putnam/putnambench-lean4.27.0/): 672 Lean files from the `Putnam-bench-verified/` folder of
 [`humanfia-lab/putnam`](https://huggingface.co/datasets/humanfia-lab/putnam/tree/9d1ab43046b7f0671e3590b7451527d374bdf6ef/Putnam-bench-verified),
 organized by year (1962–2025), with their original contents preserved.
 Uses Lean `v4.27.0` and Mathlib `v4.27.0` (`a3a10db0`).
 Two upstream files (`Putnam1974B1.lean` and `Putnam2013A5.lean`) contain `sorry`;
 the source folder's name does not imply that every file is a complete proof.
-See [the PutnamBench README](putnambench/README.md) for download reproduction,
+See [the PutnamBench README](putnam/putnambench-lean4.27.0/README.md) for download reproduction,
 integrity checks, and commands to check one or all files.
+
+[`putnam/putnambench-lean4.36.0/`](putnam/putnambench-lean4.36.0/): the same proofs ported to Lean `v4.36.0` / Mathlib `v4.36.0` (671 problems; `putnam_2013_a5` is missing). Statements are PutnamBench's, re-spelled only where they no longer elaborate (see its `PROVENANCE.json`).
+
+Putnam 2025, one Lean-Eval-style workspace per problem, statements from PutnamBench unchanged (Lean `v4.33.0`):
+
+- [`putnam/putnam_2025_a1/`](putnam/putnam_2025_a1/)
+- [`putnam/putnam_2025_a2/`](putnam/putnam_2025_a2/)
+- [`putnam/putnam_2025_a3/`](putnam/putnam_2025_a3/)
+- [`putnam/putnam_2025_a4/`](putnam/putnam_2025_a4/)
+- [`putnam/putnam_2025_a5/`](putnam/putnam_2025_a5/)
+- [`putnam/putnam_2025_a6/`](putnam/putnam_2025_a6/)
+- [`putnam/putnam_2025_b1/`](putnam/putnam_2025_b1/)
+- [`putnam/putnam_2025_b2/`](putnam/putnam_2025_b2/)
+- [`putnam/putnam_2025_b3/`](putnam/putnam_2025_b3/)
+- [`putnam/putnam_2025_b4/`](putnam/putnam_2025_b4/)
+- [`putnam/putnam_2025_b5/`](putnam/putnam_2025_b5/)
+- [`putnam/putnam_2025_b6/`](putnam/putnam_2025_b6/)
 
 ### Lean-Eval problems (`lean-eval/`)
 
-Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval) benchmark, each a complete Lean-Eval workspace (trusted files `Challenge.lean`, `Solution.lean`, `WorkspaceTest.lean` from the benchmark; the proof in `Submission.lean` and `Submission/`). Also published in [`humanfia-lab/lean-eval-source`](https://huggingface.co/datasets/humanfia-lab/lean-eval-source). A problem with more than one Lean version has one directory per version, `<problem>-lean<version>`. Build with `lake exe cache get && lake build`.
+Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval) benchmark, each a complete Lean-Eval workspace (trusted files `Challenge.lean`, `Solution.lean`, `WorkspaceTest.lean` from the benchmark; the proof in `Submission.lean` and `Submission/`). A proof of every problem here is also published in [`humanfia-lab/lean-eval-source`](https://huggingface.co/datasets/humanfia-lab/lean-eval-source); the other directories of the same problem are our ports of it to other Lean versions. A problem with more than one Lean version has one directory per version, `<problem>-lean<version>`. Build with `lake exe cache get && lake build`.
 
-203 workspaces:
+407 workspaces:
 
 | Directory | Lean |
 |---|---|
 | [`lean-eval/H1_not_closedComplemented-lean4.32.0-rc1/`](lean-eval/H1_not_closedComplemented-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/H1_not_closedComplemented-lean4.36.0/`](lean-eval/H1_not_closedComplemented-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/abel_ruffini-lean4.32.0-rc1/`](lean-eval/abel_ruffini-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/abel_ruffini-lean4.36.0/`](lean-eval/abel_ruffini-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/adoCharZero-lean4.33.0/`](lean-eval/adoCharZero-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/adoCharZero-lean4.36.0/`](lean-eval/adoCharZero-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/adoIwasawa-lean4.33.0/`](lean-eval/adoIwasawa-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/adoIwasawa-lean4.36.0/`](lean-eval/adoIwasawa-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/alternating_sign_matrix_count-lean4.32.0-rc1/`](lean-eval/alternating_sign_matrix_count-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/alternating_sign_matrix_count-lean4.32.2/`](lean-eval/alternating_sign_matrix_count-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/alternating_sign_matrix_count-lean4.36.0/`](lean-eval/alternating_sign_matrix_count-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/anosov_bowen_shadowing-lean4.32.0-rc1/`](lean-eval/anosov_bowen_shadowing-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/anosov_bowen_shadowing-lean4.36.0/`](lean-eval/anosov_bowen_shadowing-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/baer_suzuki-lean4.32.0-rc1/`](lean-eval/baer_suzuki-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/baer_suzuki-lean4.36.0/`](lean-eval/baer_suzuki-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/balanceable_bounded_partitions-lean4.32.0-rc1/`](lean-eval/balanceable_bounded_partitions-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/balanceable_bounded_partitions-lean4.36.0/`](lean-eval/balanceable_bounded_partitions-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/banach_alaoglu_bourbaki-lean4.32.0-rc1/`](lean-eval/banach_alaoglu_bourbaki-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/banach_alaoglu_bourbaki-lean4.36.0/`](lean-eval/banach_alaoglu_bourbaki-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/bauer_extreme_point_uniqueness-lean4.32.0-rc1/`](lean-eval/bauer_extreme_point_uniqueness-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/bauer_extreme_point_uniqueness-lean4.36.0/`](lean-eval/bauer_extreme_point_uniqueness-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/bezout_projective_multiplicity-lean4.32.0-rc1/`](lean-eval/bezout_projective_multiplicity-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/bezout_projective_multiplicity-lean4.36.0/`](lean-eval/bezout_projective_multiplicity-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/boone_higman_embedding-lean4.32.0-rc1/`](lean-eval/boone_higman_embedding-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/boone_higman_embedding-lean4.36.0/`](lean-eval/boone_higman_embedding-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/boone_higman_simple-lean4.32.0-rc1/`](lean-eval/boone_higman_simple-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/boone_higman_simple-lean4.36.0/`](lean-eval/boone_higman_simple-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/brauer_character_in_cyclotomic-lean4.32.0-rc1/`](lean-eval/brauer_character_in_cyclotomic-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/brauer_character_in_cyclotomic-lean4.36.0/`](lean-eval/brauer_character_in_cyclotomic-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/brauer_fowler-lean4.32.0-rc1/`](lean-eval/brauer_fowler-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/brauer_fowler-lean4.36.0/`](lean-eval/brauer_fowler-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/brauer_splitting_field-lean4.32.0-rc1/`](lean-eval/brauer_splitting_field-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/brauer_splitting_field-lean4.32.2/`](lean-eval/brauer_splitting_field-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/brauer_splitting_field-lean4.36.0/`](lean-eval/brauer_splitting_field-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/brauer_suzuki-lean4.32.2/`](lean-eval/brauer_suzuki-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/brauer_suzuki-lean4.36.0/`](lean-eval/brauer_suzuki-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/brouwer_fixed_point-lean4.32.0-rc1/`](lean-eval/brouwer_fixed_point-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/brouwer_fixed_point-lean4.36.0/`](lean-eval/brouwer_fixed_point-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/brun_constant_converges-lean4.32.0-rc1/`](lean-eval/brun_constant_converges-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/brun_constant_converges-lean4.36.0/`](lean-eval/brun_constant_converges-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/bvp_comparison-lean4.32.0-rc1/`](lean-eval/bvp_comparison-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/bvp_comparison-lean4.36.0/`](lean-eval/bvp_comparison-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/cauchy_kovalevskaya-lean4.32.0-rc1/`](lean-eval/cauchy_kovalevskaya-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/cauchy_kovalevskaya-lean4.36.0/`](lean-eval/cauchy_kovalevskaya-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/chebyshev_sign_change-lean4.32.0-rc1/`](lean-eval/chebyshev_sign_change-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/chebyshev_sign_change-lean4.36.0/`](lean-eval/chebyshev_sign_change-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/chen_theorem-lean4.34.0/`](lean-eval/chen_theorem-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/chen_theorem-lean4.36.0/`](lean-eval/chen_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/choquet_representation_theorem-lean4.32.0-rc1/`](lean-eval/choquet_representation_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/choquet_representation_theorem-lean4.36.0/`](lean-eval/choquet_representation_theorem-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/chudnovsky_formula_for_pi_inv-lean4.33.0/`](lean-eval/chudnovsky_formula_for_pi_inv-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/chudnovsky_formula_for_pi_inv-lean4.34.0/`](lean-eval/chudnovsky_formula_for_pi_inv-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/chudnovsky_formula_for_pi_inv-lean4.36.0/`](lean-eval/chudnovsky_formula_for_pi_inv-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/ci_regenerate_main_check-lean4.32.0-rc1/`](lean-eval/ci_regenerate_main_check-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/ci_regenerate_main_check-lean4.36.0/`](lean-eval/ci_regenerate_main_check-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/coherent_cohomology_finite_dimensional-lean4.33.0/`](lean-eval/coherent_cohomology_finite_dimensional-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/coherent_cohomology_finite_dimensional-lean4.36.0/`](lean-eval/coherent_cohomology_finite_dimensional-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/commProb_closed-lean4.32.0-rc1/`](lean-eval/commProb_closed-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/commProb_closed-lean4.36.0/`](lean-eval/commProb_closed-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/compact_group_semisimple-lean4.32.0-rc1/`](lean-eval/compact_group_semisimple-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/compact_group_semisimple-lean4.36.0/`](lean-eval/compact_group_semisimple-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/contractibleSpace_houseWithTwoRooms-lean4.32.0-rc1/`](lean-eval/contractibleSpace_houseWithTwoRooms-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/contractibleSpace_houseWithTwoRooms-lean4.36.0/`](lean-eval/contractibleSpace_houseWithTwoRooms-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/conway_knot_not_smoothly_slice/`](lean-eval/conway_knot_not_smoothly_slice/) | `v4.36.0` |
+| [`lean-eval/conway_schneeberger_fifteen-lean4.33.0/`](lean-eval/conway_schneeberger_fifteen-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/conway_schneeberger_fifteen-lean4.34.0/`](lean-eval/conway_schneeberger_fifteen-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/conway_schneeberger_fifteen-lean4.36.0/`](lean-eval/conway_schneeberger_fifteen-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/cubic_decay_asymptotic-lean4.32.0-rc1/`](lean-eval/cubic_decay_asymptotic-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/cubic_decay_asymptotic-lean4.36.0/`](lean-eval/cubic_decay_asymptotic-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.32.0-rc1/`](lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.32.2/`](lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.36.0/`](lean-eval/cyclotomic_integer_house_between_two_and_76_33-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/cyclotomic_integer_house_le_two-lean4.32.0-rc1/`](lean-eval/cyclotomic_integer_house_le_two-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/cyclotomic_integer_house_le_two-lean4.36.0/`](lean-eval/cyclotomic_integer_house_le_two-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/darboux-lean4.32.0-rc1/`](lean-eval/darboux-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/darboux-lean4.36.0/`](lean-eval/darboux-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/deBranges_theorem-lean4.32.0-rc1/`](lean-eval/deBranges_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/deBranges_theorem-lean4.36.0/`](lean-eval/deBranges_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/def_hole_example-lean4.32.0-rc1/`](lean-eval/def_hole_example-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/def_hole_example-lean4.36.0/`](lean-eval/def_hole_example-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/dehn_sommerville-lean4.32.0-rc1/`](lean-eval/dehn_sommerville-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/dehn_sommerville-lean4.36.0/`](lean-eval/dehn_sommerville-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/derived_solidification_free_CW_homology/`](lean-eval/derived_solidification_free_CW_homology/) | `v4.36.0` |
 | [`lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.32.0-rc1/`](lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.36.0/`](lean-eval/dirichlet_eigenvalues_eq_nat_sq-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/duffin_schaeffer-lean4.33.0/`](lean-eval/duffin_schaeffer-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/duffin_schaeffer-lean4.36.0/`](lean-eval/duffin_schaeffer-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.32.0-rc1/`](lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.36.0/`](lean-eval/dvd_card_connectedComponent_markoffGraph-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/e8_irrep_tensor_square_decomp/`](lean-eval/e8_irrep_tensor_square_decomp/) | `v4.32.0-rc1` |
 | [`lean-eval/entropy_dimension_lyapunov-lean4.32.0-rc1/`](lean-eval/entropy_dimension_lyapunov-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/entropy_dimension_lyapunov-lean4.36.0/`](lean-eval/entropy_dimension_lyapunov-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/equichordal_point_unique-lean4.33.0/`](lean-eval/equichordal_point_unique-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/equichordal_point_unique-lean4.34.0/`](lean-eval/equichordal_point_unique-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/equichordal_point_unique-lean4.36.0/`](lean-eval/equichordal_point_unique-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/erdos_unit_distance_conjecture_false-lean4.33.0/`](lean-eval/erdos_unit_distance_conjecture_false-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/erdos_unit_distance_conjecture_false-lean4.34.0/`](lean-eval/erdos_unit_distance_conjecture_false-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/erdos_unit_distance_conjecture_false-lean4.36.0/`](lean-eval/erdos_unit_distance_conjecture_false-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/euler_lagrange_equation-lean4.32.0-rc1/`](lean-eval/euler_lagrange_equation-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/euler_lagrange_equation-lean4.36.0/`](lean-eval/euler_lagrange_equation-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/exists_chiral_knot-lean4.32.0-rc1/`](lean-eval/exists_chiral_knot-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/exists_chiral_knot-lean4.36.0/`](lean-eval/exists_chiral_knot-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/exists_complementary_polynomial_on_unit_circle-lean4.32.0-rc1/`](lean-eval/exists_complementary_polynomial_on_unit_circle-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/exists_complementary_polynomial_on_unit_circle-lean4.36.0/`](lean-eval/exists_complementary_polynomial_on_unit_circle-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/exists_nonisotopic_knots-lean4.32.0-rc1/`](lean-eval/exists_nonisotopic_knots-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/exists_nonisotopic_knots-lean4.33.0/`](lean-eval/exists_nonisotopic_knots-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/exists_nonisotopic_knots-lean4.36.0/`](lean-eval/exists_nonisotopic_knots-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/exists_nonisotopic_link-lean4.32.0-rc1/`](lean-eval/exists_nonisotopic_link-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/exists_nonisotopic_link-lean4.36.0/`](lean-eval/exists_nonisotopic_link-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/families_of_maps_b01-lean4.32.0-rc1/`](lean-eval/families_of_maps_b01-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/families_of_maps_b01-lean4.36.0/`](lean-eval/families_of_maps_b01-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fang_xia_tiling_partition_transitive-lean4.32.0-rc1/`](lean-eval/fang_xia_tiling_partition_transitive-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/fang_xia_tiling_partition_transitive-lean4.36.0/`](lean-eval/fang_xia_tiling_partition_transitive-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fary_milnor-lean4.32.0-rc1/`](lean-eval/fary_milnor-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/fary_milnor-lean4.36.0/`](lean-eval/fary_milnor-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fatou_julia_dichotomy-lean4.32.0-rc1/`](lean-eval/fatou_julia_dichotomy-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/fatou_julia_dichotomy-lean4.36.0/`](lean-eval/fatou_julia_dichotomy-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/finite_graph_ramsey_theorem-lean4.32.0-rc1/`](lean-eval/finite_graph_ramsey_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/finite_graph_ramsey_theorem-lean4.36.0/`](lean-eval/finite_graph_ramsey_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow-lean4.32.0-rc1/`](lean-eval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow-lean4.36.0/`](lean-eval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fourier_dirichlet_fejer-lean4.32.0-rc1/`](lean-eval/fourier_dirichlet_fejer-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/fourier_dirichlet_fejer-lean4.36.0/`](lean-eval/fourier_dirichlet_fejer-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fraser_kakeya_fourier_decay-lean4.32.0-rc1/`](lean-eval/fraser_kakeya_fourier_decay-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/fraser_kakeya_fourier_decay-lean4.36.0/`](lean-eval/fraser_kakeya_fourier_decay-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/frobenius_group_determinant-lean4.32.0-rc1/`](lean-eval/frobenius_group_determinant-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/frobenius_group_determinant-lean4.36.0/`](lean-eval/frobenius_group_determinant-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/frobenius_kernel_isNormal-lean4.32.0-rc1/`](lean-eval/frobenius_kernel_isNormal-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/frobenius_kernel_isNormal-lean4.36.0/`](lean-eval/frobenius_kernel_isNormal-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/fundamental_topos_theory-lean4.32.0-rc1/`](lean-eval/fundamental_topos_theory-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/fundamental_topos_theory-lean4.36.0/`](lean-eval/fundamental_topos_theory-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/furstenberg_measure-lean4.33.0/`](lean-eval/furstenberg_measure-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/furstenberg_measure-lean4.36.0/`](lean-eval/furstenberg_measure-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/furstenberg_topological-lean4.32.0-rc1/`](lean-eval/furstenberg_topological-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/furstenberg_topological-lean4.36.0/`](lean-eval/furstenberg_topological-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/g2_irrep_tensor_square_decomp-lean4.34.0/`](lean-eval/g2_irrep_tensor_square_decomp-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/g2_irrep_tensor_square_decomp-lean4.36.0/`](lean-eval/g2_irrep_tensor_square_decomp-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/gauss_wantzel_constructible_polygon-lean4.32.0-rc1/`](lean-eval/gauss_wantzel_constructible_polygon-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/gauss_wantzel_constructible_polygon-lean4.36.0/`](lean-eval/gauss_wantzel_constructible_polygon-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/glAction_range_eq_centralizer_symAction-lean4.32.0-rc1/`](lean-eval/glAction_range_eq_centralizer_symAction-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/glAction_range_eq_centralizer_symAction-lean4.36.0/`](lean-eval/glAction_range_eq_centralizer_symAction-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/glauberman_zStar-lean4.33.0/`](lean-eval/glauberman_zStar-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/glauberman_zStar-lean4.36.0/`](lean-eval/glauberman_zStar-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/gleason_theorem_finite-lean4.32.0-rc1/`](lean-eval/gleason_theorem_finite-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/gleason_theorem_finite-lean4.36.0/`](lean-eval/gleason_theorem_finite-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/gleason_theorem_separable-lean4.32.2/`](lean-eval/gleason_theorem_separable-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/gleason_theorem_separable-lean4.36.0/`](lean-eval/gleason_theorem_separable-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/golod_shafarevich_inequality-lean4.32.0-rc1/`](lean-eval/golod_shafarevich_inequality-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/golod_shafarevich_inequality-lean4.36.0/`](lean-eval/golod_shafarevich_inequality-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/gorenstein_walter-lean4.35.0/`](lean-eval/gorenstein_walter-lean4.35.0/) | `v4.35.0` |
+| [`lean-eval/gorenstein_walter-lean4.36.0/`](lean-eval/gorenstein_walter-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/green_tao-lean4.33.0/`](lean-eval/green_tao-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/green_tao-lean4.36.0/`](lean-eval/green_tao-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/hadwiger-lean4.33.0/`](lean-eval/hadwiger-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/hadwiger-lean4.36.0/`](lean-eval/hadwiger-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/halmos_generic_weak_mixing-lean4.32.0-rc1/`](lean-eval/halmos_generic_weak_mixing-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/halmos_generic_weak_mixing-lean4.36.0/`](lean-eval/halmos_generic_weak_mixing-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hausdorff_absolute_continuity-lean4.32.0-rc1/`](lean-eval/hausdorff_absolute_continuity-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/hausdorff_absolute_continuity-lean4.36.0/`](lean-eval/hausdorff_absolute_continuity-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hausdorff_hildebrandt_schoenberg-lean4.32.0-rc1/`](lean-eval/hausdorff_hildebrandt_schoenberg-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/hausdorff_hildebrandt_schoenberg-lean4.36.0/`](lean-eval/hausdorff_hildebrandt_schoenberg-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hausdorff_positivity_criterion-lean4.32.0-rc1/`](lean-eval/hausdorff_positivity_criterion-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/hausdorff_positivity_criterion-lean4.36.0/`](lean-eval/hausdorff_positivity_criterion-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/heat_kernel_solves_heat_equation-lean4.32.0-rc1/`](lean-eval/heat_kernel_solves_heat_equation-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/heat_kernel_solves_heat_equation-lean4.36.0/`](lean-eval/heat_kernel_solves_heat_equation-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/higman_infinite_simple-lean4.32.0-rc1/`](lean-eval/higman_infinite_simple-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/higman_infinite_simple-lean4.36.0/`](lean-eval/higman_infinite_simple-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hippocrates_lunes-lean4.32.0-rc1/`](lean-eval/hippocrates_lunes-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/hippocrates_lunes-lean4.36.0/`](lean-eval/hippocrates_lunes-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/honeycomb_connective_constant-lean4.33.0/`](lean-eval/honeycomb_connective_constant-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/honeycomb_connective_constant-lean4.36.0/`](lean-eval/honeycomb_connective_constant-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/hopf_rinow-lean4.33.0/`](lean-eval/hopf_rinow-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/hopf_rinow-lean4.36.0/`](lean-eval/hopf_rinow-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hopf_umlaufsatz-lean4.32.0-rc1/`](lean-eval/hopf_umlaufsatz-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/hopf_umlaufsatz-lean4.36.0/`](lean-eval/hopf_umlaufsatz-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/hurewicz_h1_abelianization-lean4.32.0-rc1/`](lean-eval/hurewicz_h1_abelianization-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/hurewicz_h1_abelianization-lean4.36.0/`](lean-eval/hurewicz_h1_abelianization-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/instance_hole_example-lean4.32.0-rc1/`](lean-eval/instance_hole_example-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/instance_hole_example-lean4.36.0/`](lean-eval/instance_hole_example-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectralRadius-lean4.32.0-rc1/`](lean-eval/irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectralRadius-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectralRadius-lean4.36.0/`](lean-eval/irreducible_nonnegative_matrix_has_positive_eigenvector_at_spectralRadius-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/ising_2d_phase_transition-lean4.32.2/`](lean-eval/ising_2d_phase_transition-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/ising_2d_phase_transition-lean4.36.0/`](lean-eval/ising_2d_phase_transition-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/isoperimetric_inequality-lean4.32.0-rc1/`](lean-eval/isoperimetric_inequality-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/isoperimetric_inequality-lean4.36.0/`](lean-eval/isoperimetric_inequality-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/jordan_brouwer-lean4.32.0-rc1/`](lean-eval/jordan_brouwer-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/jordan_brouwer-lean4.36.0/`](lean-eval/jordan_brouwer-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/jordan_curve-lean4.32.0-rc1/`](lean-eval/jordan_curve-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/jordan_curve-lean4.36.0/`](lean-eval/jordan_curve-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/jordan_normal_form-lean4.32.0-rc1/`](lean-eval/jordan_normal_form-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/jordan_normal_form-lean4.36.0/`](lean-eval/jordan_normal_form-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/kakutani_fixed_point-lean4.32.0-rc1/`](lean-eval/kakutani_fixed_point-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/kakutani_fixed_point-lean4.36.0/`](lean-eval/kakutani_fixed_point-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/kam_invariant_curve-lean4.32.0-rc1/`](lean-eval/kam_invariant_curve-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/kam_invariant_curve-lean4.36.0/`](lean-eval/kam_invariant_curve-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/kirk_normal_structure-lean4.32.0-rc1/`](lean-eval/kirk_normal_structure-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/kirk_normal_structure-lean4.36.0/`](lean-eval/kirk_normal_structure-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/kolmogorov_arnold_superposition-lean4.32.0-rc1/`](lean-eval/kolmogorov_arnold_superposition-lean4.32.0-rc1/) | `v4.32.0-rc1` |
@@ -152,25 +277,47 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/levi_civita_exists_unique-lean4.32.0-rc1/`](lean-eval/levi_civita_exists_unique-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/levi_civita_exists_unique-lean4.36.0/`](lean-eval/levi_civita_exists_unique-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/lidskii_inequality-lean4.32.0-rc1/`](lean-eval/lidskii_inequality-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/lidskii_inequality-lean4.36.0/`](lean-eval/lidskii_inequality-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/lidskii_last-lean4.32.0-rc1/`](lean-eval/lidskii_last-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/lidskii_last-lean4.36.0/`](lean-eval/lidskii_last-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/lindemann-lean4.32.0-rc1/`](lean-eval/lindemann-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/lindemann-lean4.36.0/`](lean-eval/lindemann-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/lindemann_weierstrass-lean4.32.0-rc1/`](lean-eval/lindemann_weierstrass-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/lindemann_weierstrass-lean4.36.0/`](lean-eval/lindemann_weierstrass-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/linear_ode_asymptotic_stability-lean4.32.0-rc1/`](lean-eval/linear_ode_asymptotic_stability-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/linear_ode_asymptotic_stability-lean4.36.0/`](lean-eval/linear_ode_asymptotic_stability-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/liouville_arnold-lean4.32.0-rc1/`](lean-eval/liouville_arnold-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/liouville_arnold-lean4.36.0/`](lean-eval/liouville_arnold-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/list_append_singleton_length-lean4.32.0-rc1/`](lean-eval/list_append_singleton_length-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/list_append_singleton_length-lean4.36.0/`](lean-eval/list_append_singleton_length-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/lp_maximum_principle-lean4.32.0-rc1/`](lean-eval/lp_maximum_principle-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/lp_maximum_principle-lean4.36.0/`](lean-eval/lp_maximum_principle-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/m23_irrep_tensor_square_decomp-lean4.32.2/`](lean-eval/m23_irrep_tensor_square_decomp-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/m23_irrep_tensor_square_decomp-lean4.36.0/`](lean-eval/m23_irrep_tensor_square_decomp-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/mandelbar_not_path_connected-lean4.35.0-rc3/`](lean-eval/mandelbar_not_path_connected-lean4.35.0-rc3/) | `v4.35.0-rc3` |
+| [`lean-eval/mandelbar_not_path_connected-lean4.36.0/`](lean-eval/mandelbar_not_path_connected-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/mandelbrot_connected-lean4.32.0-rc1/`](lean-eval/mandelbrot_connected-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/mandelbrot_connected-lean4.32.2/`](lean-eval/mandelbrot_connected-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/mandelbrot_connected-lean4.36.0/`](lean-eval/mandelbrot_connected-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/margulis_ruelle-lean4.32.0-rc1/`](lean-eval/margulis_ruelle-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/margulis_ruelle-lean4.36.0/`](lean-eval/margulis_ruelle-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/martinet_totally_real_towers-lean4.34.0/`](lean-eval/martinet_totally_real_towers-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/martinet_totally_real_towers-lean4.36.0/`](lean-eval/martinet_totally_real_towers-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/mazur_torsion/`](lean-eval/mazur_torsion/) | `v4.36.0` |
 | [`lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.32.0-rc1/`](lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.36.0/`](lean-eval/mem_convexHull_finset_extremePoints_of_mem_compact_convex-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/mergelyan_theorem-lean4.32.0-rc1/`](lean-eval/mergelyan_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/mergelyan_theorem-lean4.36.0/`](lean-eval/mergelyan_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/monge_kantorovich-lean4.32.0-rc1/`](lean-eval/monge_kantorovich-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/monge_kantorovich-lean4.36.0/`](lean-eval/monge_kantorovich-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/moran_equality_affine-lean4.32.0-rc1/`](lean-eval/moran_equality_affine-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/moran_equality_affine-lean4.36.0/`](lean-eval/moran_equality_affine-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/morley_categoricity_theorem-lean4.33.0/`](lean-eval/morley_categoricity_theorem-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/morley_categoricity_theorem-lean4.36.0/`](lean-eval/morley_categoricity_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/morley_theorem-lean4.32.0-rc1/`](lean-eval/morley_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/morley_theorem-lean4.36.0/`](lean-eval/morley_theorem-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/morse_inequality-lean4.33.0/`](lean-eval/morse_inequality-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/morse_inequality-lean4.36.0/`](lean-eval/morse_inequality-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/mountain_pass-lean4.32.0-rc1/`](lean-eval/mountain_pass-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/mountain_pass-lean4.36.0/`](lean-eval/mountain_pass-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/mulCayley_connected_iff_closure_eq_top-lean4.32.0-rc1/`](lean-eval/mulCayley_connected_iff_closure_eq_top-lean4.32.0-rc1/) | `v4.32.0-rc1` |
@@ -178,16 +325,23 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/multi_hole_helpers_example-lean4.32.0-rc1/`](lean-eval/multi_hole_helpers_example-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/multi_hole_helpers_example-lean4.36.0/`](lean-eval/multi_hole_helpers_example-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/nash_equilibrium_exists-lean4.32.0-rc1/`](lean-eval/nash_equilibrium_exists-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/nash_equilibrium_exists-lean4.36.0/`](lean-eval/nash_equilibrium_exists-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/noncomputable_hole_example-lean4.32.0-rc1/`](lean-eval/noncomputable_hole_example-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/noncomputable_hole_example-lean4.36.0/`](lean-eval/noncomputable_hole_example-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/nonlinear_three_manifold_group-lean4.32.0-rc1/`](lean-eval/nonlinear_three_manifold_group-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/nonlinear_three_manifold_group-lean4.36.0/`](lean-eval/nonlinear_three_manifold_group-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/normal_spectral_theorem-lean4.32.0-rc1/`](lean-eval/normal_spectral_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/normal_spectral_theorem-lean4.36.0/`](lean-eval/normal_spectral_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/novikov_unsolvable-lean4.32.0-rc1/`](lean-eval/novikov_unsolvable-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/novikov_unsolvable-lean4.36.0/`](lean-eval/novikov_unsolvable-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/nyquist_shannon_sampling-lean4.32.0-rc1/`](lean-eval/nyquist_shannon_sampling-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/nyquist_shannon_sampling-lean4.36.0/`](lean-eval/nyquist_shannon_sampling-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/oppenheim_inequality-lean4.32.0-rc1/`](lean-eval/oppenheim_inequality-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/oppenheim_inequality-lean4.36.0/`](lean-eval/oppenheim_inequality-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/ornstein_weiss_rokhlin-lean4.32.0-rc1/`](lean-eval/ornstein_weiss_rokhlin-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/ornstein_weiss_rokhlin-lean4.36.0/`](lean-eval/ornstein_weiss_rokhlin-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/parallel_postulate_independent-lean4.32.0-rc1/`](lean-eval/parallel_postulate_independent-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/parallel_postulate_independent-lean4.36.0/`](lean-eval/parallel_postulate_independent-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pascal-lean4.32.0-rc1/`](lean-eval/pascal-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/pascal-lean4.36.0/`](lean-eval/pascal-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/peano_existence-lean4.32.0-rc1/`](lean-eval/peano_existence-lean4.32.0-rc1/) | `v4.32.0-rc1` |
@@ -195,65 +349,133 @@ Solutions to problems of the [Lean-Eval](https://github.com/leanprover/lean-eval
 | [`lean-eval/pell_solution_convergent-lean4.32.0-rc1/`](lean-eval/pell_solution_convergent-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/pell_solution_convergent-lean4.36.0/`](lean-eval/pell_solution_convergent-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/permute_to_unimodal-lean4.32.0-rc1/`](lean-eval/permute_to_unimodal-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/permute_to_unimodal-lean4.36.0/`](lean-eval/permute_to_unimodal-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pesin_formula-lean4.32.0-rc1/`](lean-eval/pesin_formula-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/pesin_formula-lean4.36.0/`](lean-eval/pesin_formula-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pi1_circle_mulEquiv_int-lean4.32.0-rc1/`](lean-eval/pi1_circle_mulEquiv_int-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/pi1_circle_mulEquiv_int-lean4.36.0/`](lean-eval/pi1_circle_mulEquiv_int-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pi3_sphere_two_mulEquiv_int-lean4.32.0-rc1/`](lean-eval/pi3_sphere_two_mulEquiv_int-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/pi3_sphere_two_mulEquiv_int-lean4.36.0/`](lean-eval/pi3_sphere_two_mulEquiv_int-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.33.0/`](lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.34.0/`](lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.36.0/`](lean-eval/pi_succ_sphere_n_mulEquiv_zmod_two-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pick-lean4.32.0-rc1/`](lean-eval/pick-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/pick-lean4.36.0/`](lean-eval/pick-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/pin_sphere_n_mulEquiv_int-lean4.32.0-rc1/`](lean-eval/pin_sphere_n_mulEquiv_int-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/pin_sphere_n_mulEquiv_int-lean4.32.2/`](lean-eval/pin_sphere_n_mulEquiv_int-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/pin_sphere_n_mulEquiv_int-lean4.36.0/`](lean-eval/pin_sphere_n_mulEquiv_int-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/platonic_classification-lean4.32.0-rc1/`](lean-eval/platonic_classification-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/platonic_classification-lean4.32.2/`](lean-eval/platonic_classification-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/platonic_classification-lean4.36.0/`](lean-eval/platonic_classification-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/poincare_3d_smooth-lean4.35.0-rc3/`](lean-eval/poincare_3d_smooth-lean4.35.0-rc3/) | `v4.35.0-rc3` |
+| [`lean-eval/poincare_3d_smooth-lean4.36.0/`](lean-eval/poincare_3d_smooth-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/poincare_3d_topological-lean4.35.0-rc3/`](lean-eval/poincare_3d_topological-lean4.35.0-rc3/) | `v4.35.0-rc3` |
+| [`lean-eval/poincare_3d_topological-lean4.36.0/`](lean-eval/poincare_3d_topological-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/poincare_bendixson-lean4.32.0-rc1/`](lean-eval/poincare_bendixson-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/poincare_bendixson-lean4.36.0/`](lean-eval/poincare_bendixson-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/poincare_siegel_linearisation-lean4.32.0-rc1/`](lean-eval/poincare_siegel_linearisation-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/poincare_siegel_linearisation-lean4.36.0/`](lean-eval/poincare_siegel_linearisation-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/posSemidef_map_exp-lean4.32.0-rc1/`](lean-eval/posSemidef_map_exp-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/posSemidef_map_exp-lean4.36.0/`](lean-eval/posSemidef_map_exp-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/rado_riemannSurface-lean4.33.0/`](lean-eval/rado_riemannSurface-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/rado_riemannSurface-lean4.36.0/`](lean-eval/rado_riemannSurface-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/radon_transform_inversion-lean4.32.0-rc1/`](lean-eval/radon_transform_inversion-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/radon_transform_inversion-lean4.36.0/`](lean-eval/radon_transform_inversion-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/regular_value_ae-lean4.32.0-rc1/`](lean-eval/regular_value_ae-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/regular_value_ae-lean4.36.0/`](lean-eval/regular_value_ae-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/riesz_brothers_theorem-lean4.32.0-rc1/`](lean-eval/riesz_brothers_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/riesz_brothers_theorem-lean4.36.0/`](lean-eval/riesz_brothers_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/rising_sun_lemma-lean4.32.0-rc1/`](lean-eval/rising_sun_lemma-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/rising_sun_lemma-lean4.36.0/`](lean-eval/rising_sun_lemma-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/rokhlin_lemma-lean4.32.0-rc1/`](lean-eval/rokhlin_lemma-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/rokhlin_lemma-lean4.36.0/`](lean-eval/rokhlin_lemma-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/rouche_zero_count_eq-lean4.32.0-rc1/`](lean-eval/rouche_zero_count_eq-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/rouche_zero_count_eq-lean4.36.0/`](lean-eval/rouche_zero_count_eq-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/runge_theorem-lean4.32.0-rc1/`](lean-eval/runge_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/runge_theorem-lean4.36.0/`](lean-eval/runge_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/sard_theorem-lean4.32.0-rc1/`](lean-eval/sard_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/sard_theorem-lean4.36.0/`](lean-eval/sard_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/schauder_fixed_point-lean4.32.0-rc1/`](lean-eval/schauder_fixed_point-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/schauder_fixed_point-lean4.36.0/`](lean-eval/schauder_fixed_point-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/schlafli_classification-lean4.32.0-rc1/`](lean-eval/schlafli_classification-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/schlafli_classification-lean4.32.2/`](lean-eval/schlafli_classification-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/schlafli_classification-lean4.36.0/`](lean-eval/schlafli_classification-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/schoenflies-lean4.33.0/`](lean-eval/schoenflies-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/schoenflies-lean4.36.0/`](lean-eval/schoenflies-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/semilinear_poisson_radial_symmetry-lean4.32.0-rc1/`](lean-eval/semilinear_poisson_radial_symmetry-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/semilinear_poisson_radial_symmetry-lean4.36.0/`](lean-eval/semilinear_poisson_radial_symmetry-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/shannon_capacity_pentagon-lean4.32.0-rc1/`](lean-eval/shannon_capacity_pentagon-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/shannon_capacity_pentagon-lean4.36.0/`](lean-eval/shannon_capacity_pentagon-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/smooth_knot_has_quadrisecant-lean4.35.0-rc3/`](lean-eval/smooth_knot_has_quadrisecant-lean4.35.0-rc3/) | `v4.35.0-rc3` |
+| [`lean-eval/smooth_knot_has_quadrisecant-lean4.36.0/`](lean-eval/smooth_knot_has_quadrisecant-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/sobolev_embedding_morrey-lean4.32.0-rc1/`](lean-eval/sobolev_embedding_morrey-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/sobolev_embedding_morrey-lean4.36.0/`](lean-eval/sobolev_embedding_morrey-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/solvable_by_radicals_converse-lean4.32.0-rc1/`](lean-eval/solvable_by_radicals_converse-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/solvable_by_radicals_converse-lean4.36.0/`](lean-eval/solvable_by_radicals_converse-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/sphere_theorem_differentiable-lean4.35.0-rc3/`](lean-eval/sphere_theorem_differentiable-lean4.35.0-rc3/) | `v4.35.0-rc3` |
+| [`lean-eval/sphere_theorem_differentiable-lean4.36.0/`](lean-eval/sphere_theorem_differentiable-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/sphere_theorem_topological-lean4.33.0/`](lean-eval/sphere_theorem_topological-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/sphere_theorem_topological-lean4.36.0/`](lean-eval/sphere_theorem_topological-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/stable_unstable_manifolds-lean4.32.0-rc1/`](lean-eval/stable_unstable_manifolds-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/stable_unstable_manifolds-lean4.36.0/`](lean-eval/stable_unstable_manifolds-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/strong_mason_conjecture-lean4.32.2/`](lean-eval/strong_mason_conjecture-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/strong_mason_conjecture-lean4.36.0/`](lean-eval/strong_mason_conjecture-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/strong_subadditivity-lean4.32.0-rc1/`](lean-eval/strong_subadditivity-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/strong_subadditivity-lean4.36.0/`](lean-eval/strong_subadditivity-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/sturm-lean4.32.0-rc1/`](lean-eval/sturm-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/sturm-lean4.36.0/`](lean-eval/sturm-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/sturm_separation-lean4.32.0-rc1/`](lean-eval/sturm_separation-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/sturm_separation-lean4.36.0/`](lean-eval/sturm_separation-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/substInv_X_sub_X_sq_eq_catalan-lean4.32.0-rc1/`](lean-eval/substInv_X_sub_X_sq_eq_catalan-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/substInv_X_sub_X_sq_eq_catalan-lean4.36.0/`](lean-eval/substInv_X_sub_X_sq_eq_catalan-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/symAction_range_eq_centralizer_glAction-lean4.32.0-rc1/`](lean-eval/symAction_range_eq_centralizer_glAction-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/symAction_range_eq_centralizer_glAction-lean4.36.0/`](lean-eval/symAction_range_eq_centralizer_glAction-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/symplectic_matrix_det-lean4.32.0-rc1/`](lean-eval/symplectic_matrix_det-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/symplectic_matrix_det-lean4.36.0/`](lean-eval/symplectic_matrix_det-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/szemeredi-lean4.33.0/`](lean-eval/szemeredi-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/szemeredi-lean4.36.0/`](lean-eval/szemeredi-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/thue_siegel_roth-lean4.33.0/`](lean-eval/thue_siegel_roth-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/thue_siegel_roth-lean4.36.0/`](lean-eval/thue_siegel_roth-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/trace_cayley_hamilton_newton-lean4.32.0-rc1/`](lean-eval/trace_cayley_hamilton_newton-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/trace_cayley_hamilton_newton-lean4.36.0/`](lean-eval/trace_cayley_hamilton_newton-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/turing_recursive_equiv-lean4.32.0-rc1/`](lean-eval/turing_recursive_equiv-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/turing_recursive_equiv-lean4.36.0/`](lean-eval/turing_recursive_equiv-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/tverberg_theorem-lean4.32.0-rc1/`](lean-eval/tverberg_theorem-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/tverberg_theorem-lean4.36.0/`](lean-eval/tverberg_theorem-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/two_plus_two-lean4.32.0-rc1/`](lean-eval/two_plus_two-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/two_plus_two-lean4.36.0/`](lean-eval/two_plus_two-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/uniformization-lean4.34.0/`](lean-eval/uniformization-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/uniformization-lean4.36.0/`](lean-eval/uniformization-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/unit_distance_upper_bound-lean4.32.0-rc1/`](lean-eval/unit_distance_upper_bound-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/unit_distance_upper_bound-lean4.32.2/`](lean-eval/unit_distance_upper_bound-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/unit_distance_upper_bound-lean4.36.0/`](lean-eval/unit_distance_upper_bound-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/upper_bound_simplicial_spheres-lean4.32.2/`](lean-eval/upper_bound_simplicial_spheres-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/upper_bound_simplicial_spheres-lean4.36.0/`](lean-eval/upper_bound_simplicial_spheres-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/variable_binder_example-lean4.32.0-rc1/`](lean-eval/variable_binder_example-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/variable_binder_example-lean4.36.0/`](lean-eval/variable_binder_example-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/vinogradov_mean_value-lean4.33.0/`](lean-eval/vinogradov_mean_value-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/vinogradov_mean_value-lean4.36.0/`](lean-eval/vinogradov_mean_value-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/vonNeumann_doubleCommutant_tfae-lean4.32.0-rc1/`](lean-eval/vonNeumann_doubleCommutant_tfae-lean4.32.0-rc1/) | `v4.32.0-rc1` |
+| [`lean-eval/vonNeumann_doubleCommutant_tfae-lean4.36.0/`](lean-eval/vonNeumann_doubleCommutant_tfae-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/wallpaper_groups_17-lean4.32.0-rc1/`](lean-eval/wallpaper_groups_17-lean4.32.0-rc1/) | `v4.32.0-rc1` |
 | [`lean-eval/wallpaper_groups_17-lean4.32.2/`](lean-eval/wallpaper_groups_17-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/wallpaper_groups_17-lean4.36.0/`](lean-eval/wallpaper_groups_17-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/watanabe_four_dim_smale_disproof/`](lean-eval/watanabe_four_dim_smale_disproof/) | `v4.36.0` |
+| [`lean-eval/weak_morse_inequality-lean4.33.0/`](lean-eval/weak_morse_inequality-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/weak_morse_inequality-lean4.36.0/`](lean-eval/weak_morse_inequality-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/weinstein_conjecture_dim3/`](lean-eval/weinstein_conjecture_dim3/) | `v4.36.0` |
+| [`lean-eval/wieferich_g_three-lean4.32.2/`](lean-eval/wieferich_g_three-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/wieferich_g_three-lean4.36.0/`](lean-eval/wieferich_g_three-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/wiener_atom_detection-lean4.32.2/`](lean-eval/wiener_atom_detection-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/wiener_atom_detection-lean4.36.0/`](lean-eval/wiener_atom_detection-lean4.36.0/) | `v4.36.0` |
 | [`lean-eval/wiener_inverse_closed-lean4.32.2/`](lean-eval/wiener_inverse_closed-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/wiener_inverse_closed-lean4.36.0/`](lean-eval/wiener_inverse_closed-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/wiener_levy_analytic_calculus-lean4.32.2/`](lean-eval/wiener_levy_analytic_calculus-lean4.32.2/) | `v4.32.2` |
+| [`lean-eval/wiener_levy_analytic_calculus-lean4.36.0/`](lean-eval/wiener_levy_analytic_calculus-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/wigner_semicircle-lean4.33.0/`](lean-eval/wigner_semicircle-lean4.33.0/) | `v4.33.0` |
+| [`lean-eval/wigner_semicircle-lean4.36.0/`](lean-eval/wigner_semicircle-lean4.36.0/) | `v4.36.0` |
+| [`lean-eval/zhang_bounded_prime_gaps-lean4.34.0/`](lean-eval/zhang_bounded_prime_gaps-lean4.34.0/) | `v4.34.0` |
+| [`lean-eval/zhang_bounded_prime_gaps-lean4.36.0/`](lean-eval/zhang_bounded_prime_gaps-lean4.36.0/) | `v4.36.0` |
 
 ### Differential geometry library (`geometrization/`)
 
@@ -279,11 +501,57 @@ The QIT and QAlg benchmarks with their proofs (also at [humanfia/lean-qit-qlg](h
 - [`quantum/qalg/`](quantum/qalg/) (Lean `v4.31.0`)
 - [`quantum/qit/`](quantum/qit/) (Lean `v4.30.0`)
 
-### IMO 2026 (`imo/`)
+### IMO (`imo/`)
 
-IMO 2026 statements and proofs (also at [humanfia/imo2026](https://github.com/humanfia/imo2026) and `humanfia-lab/IMO2026`).
+IMO 2026 statements and proofs (also at [humanfia/imo2026](https://github.com/humanfia/imo2026) and `humanfia-lab/IMO2026`):
 
 - [`imo/imo2026/`](imo/imo2026/) (Lean `v4.31.0`)
+
+IMO 2021–2026 proofs found by our LOT prover, one Lean-Eval-style workspace per problem (`lot-imo<year>_p<n>`, with the Lean version as a suffix where a problem has two). Statements of 2021–2025 are from [dwrensha/compfiles](https://github.com/dwrensha/compfiles) (Apache-2.0; proofs stripped, the answer of a determine problem written into the statement), those of 2026 from [AxiomMath/IMO2026](https://github.com/AxiomMath/IMO2026) (MIT, Copyright (c) 2026 Axiom Math); each workspace carries that license as `STATEMENT_LICENSE`, which covers the statement only. `PROVENANCE.json` names the model and prover run.
+
+| Directory | Lean |
+|---|---|
+| [`imo/lot-imo2021_p1/`](imo/lot-imo2021_p1/) | `v4.35.0` |
+| [`imo/lot-imo2021_p2/`](imo/lot-imo2021_p2/) | `v4.35.0` |
+| [`imo/lot-imo2021_p3/`](imo/lot-imo2021_p3/) | `v4.35.0` |
+| [`imo/lot-imo2021_p4/`](imo/lot-imo2021_p4/) | `v4.35.0` |
+| [`imo/lot-imo2021_p5/`](imo/lot-imo2021_p5/) | `v4.35.0` |
+| [`imo/lot-imo2021_p6/`](imo/lot-imo2021_p6/) | `v4.35.0` |
+| [`imo/lot-imo2022_p1/`](imo/lot-imo2022_p1/) | `v4.35.0` |
+| [`imo/lot-imo2022_p2/`](imo/lot-imo2022_p2/) | `v4.35.0` |
+| [`imo/lot-imo2022_p3/`](imo/lot-imo2022_p3/) | `v4.35.0` |
+| [`imo/lot-imo2022_p4/`](imo/lot-imo2022_p4/) | `v4.35.0` |
+| [`imo/lot-imo2022_p5/`](imo/lot-imo2022_p5/) | `v4.35.0` |
+| [`imo/lot-imo2022_p6/`](imo/lot-imo2022_p6/) | `v4.35.0` |
+| [`imo/lot-imo2023_p1/`](imo/lot-imo2023_p1/) | `v4.35.0` |
+| [`imo/lot-imo2023_p2/`](imo/lot-imo2023_p2/) | `v4.35.0` |
+| [`imo/lot-imo2023_p3/`](imo/lot-imo2023_p3/) | `v4.35.0` |
+| [`imo/lot-imo2023_p4/`](imo/lot-imo2023_p4/) | `v4.35.0` |
+| [`imo/lot-imo2023_p5/`](imo/lot-imo2023_p5/) | `v4.35.0` |
+| [`imo/lot-imo2023_p6/`](imo/lot-imo2023_p6/) | `v4.35.0` |
+| [`imo/lot-imo2024_p1/`](imo/lot-imo2024_p1/) | `v4.35.0` |
+| [`imo/lot-imo2024_p2/`](imo/lot-imo2024_p2/) | `v4.35.0` |
+| [`imo/lot-imo2024_p3/`](imo/lot-imo2024_p3/) | `v4.35.0` |
+| [`imo/lot-imo2024_p4/`](imo/lot-imo2024_p4/) | `v4.35.0` |
+| [`imo/lot-imo2024_p5/`](imo/lot-imo2024_p5/) | `v4.35.0` |
+| [`imo/lot-imo2024_p6/`](imo/lot-imo2024_p6/) | `v4.35.0` |
+| [`imo/lot-imo2025_p1/`](imo/lot-imo2025_p1/) | `v4.35.0` |
+| [`imo/lot-imo2025_p2/`](imo/lot-imo2025_p2/) | `v4.35.0` |
+| [`imo/lot-imo2025_p3/`](imo/lot-imo2025_p3/) | `v4.35.0` |
+| [`imo/lot-imo2025_p4/`](imo/lot-imo2025_p4/) | `v4.35.0` |
+| [`imo/lot-imo2025_p5/`](imo/lot-imo2025_p5/) | `v4.35.0` |
+| [`imo/lot-imo2025_p6/`](imo/lot-imo2025_p6/) | `v4.35.0` |
+| [`imo/lot-imo2026_p1-lean4.33.0/`](imo/lot-imo2026_p1-lean4.33.0/) | `v4.33.0` |
+| [`imo/lot-imo2026_p1-lean4.35.0/`](imo/lot-imo2026_p1-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2026_p2-lean4.33.0/`](imo/lot-imo2026_p2-lean4.33.0/) | `v4.33.0` |
+| [`imo/lot-imo2026_p2-lean4.35.0/`](imo/lot-imo2026_p2-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2026_p3/`](imo/lot-imo2026_p3/) | `v4.35.0` |
+| [`imo/lot-imo2026_p4-lean4.33.0/`](imo/lot-imo2026_p4-lean4.33.0/) | `v4.33.0` |
+| [`imo/lot-imo2026_p4-lean4.35.0/`](imo/lot-imo2026_p4-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2026_p5-lean4.33.0/`](imo/lot-imo2026_p5-lean4.33.0/) | `v4.33.0` |
+| [`imo/lot-imo2026_p5-lean4.35.0/`](imo/lot-imo2026_p5-lean4.35.0/) | `v4.35.0` |
+| [`imo/lot-imo2026_p6-lean4.33.0/`](imo/lot-imo2026_p6-lean4.33.0/) | `v4.33.0` |
+| [`imo/lot-imo2026_p6-lean4.35.0/`](imo/lot-imo2026_p6-lean4.35.0/) | `v4.35.0` |
 
 ### Ports of others' formalizations (`_ports/`)
 
@@ -308,7 +576,7 @@ lake build Solution   # or `lake build` for erdos_352
 For an individual PutnamBench file (after installing Elan):
 
 ```bash
-cd putnambench
+cd putnam/putnambench-lean4.27.0
 lake exe cache get
 lake env lean 1962/Putnam1962A1.lean
 ```

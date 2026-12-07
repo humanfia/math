@@ -1,0 +1,13 @@
+{
+  "name": "GeometricDivisorDescent",
+  "module": "Submission.Lib.GeometricDivisorDescent",
+  "files": [
+    "Submission/Lib/GeometricDivisorDescent.lean"
+  ],
+  "by": "x0109",
+  "gid": "g00178",
+  "from": "here:o051",
+  "purpose": "Descent of the value of a degree-zero divisor to the geometric Jacobian.",
+  "at": 1795944756.0883698,
+  "sha": "57abc95a4273776c488f2d9448c4a17af6f5c7a2"
+}

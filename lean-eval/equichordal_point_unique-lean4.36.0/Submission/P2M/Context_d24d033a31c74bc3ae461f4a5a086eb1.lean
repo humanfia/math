@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineTrajectories
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Geometry.Manifold.ChartedSpace
+
+open Geometry.Equichordal Set Filter Topology Function

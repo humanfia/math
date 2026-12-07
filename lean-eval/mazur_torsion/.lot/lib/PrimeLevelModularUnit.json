@@ -1,0 +1,23 @@
+{
+  "name": "PrimeLevelModularUnit",
+  "module": "Submission.Lib.PrimeLevelModularUnit",
+  "files": [
+    "Submission/Lib/PrimeLevelModularUnit.lean",
+    "Submission/Lib/PrimeLevelModularUnit/AnalyticModularField.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalBranches.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalEquation.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalFunctionField.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalIntegrality.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalInvolution.lean",
+    "Submission/Lib/PrimeLevelModularUnit/CuspidalUnit.lean",
+    "Submission/Lib/PrimeLevelModularUnit/HolomorphicOrbit.lean",
+    "Submission/Lib/PrimeLevelModularUnit/ModularPolynomialQuotient.lean",
+    "Submission/Lib/PrimeLevelModularUnit/OrbitResultant.lean"
+  ],
+  "by": "x0167",
+  "gid": "g00234",
+  "from": "here:root",
+  "purpose": "The prime-level modular unit and its divisor away from the poles of j.",
+  "at": 1795946669.717063,
+  "sha": "96c7b74364f84500c5123bc3f08c3ed6b0d874d3"
+}

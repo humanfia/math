@@ -1,0 +1,18 @@
+{
+  "name": "PrimeModularPolynomial",
+  "module": "Submission.Lib.PrimeModularPolynomial",
+  "files": [
+    "Submission/Lib/PrimeModularPolynomial.lean",
+    "Submission/Lib/PrimeModularPolynomial/CosetOrbit.lean",
+    "Submission/Lib/PrimeModularPolynomial/Integral.lean",
+    "Submission/Lib/PrimeModularPolynomial/JInvariant.lean",
+    "Submission/Lib/PrimeModularPolynomial/Rational.lean",
+    "Submission/Lib/PrimeModularPolynomial/Surjectivity.lean"
+  ],
+  "by": "x0029",
+  "gid": "g00035",
+  "from": "lean-pool:Chudnovsky",
+  "purpose": "",
+  "at": 1795941032.852245,
+  "sha": "41f973babf366ab07c5c1bfb99646d6074bcbfeb"
+}

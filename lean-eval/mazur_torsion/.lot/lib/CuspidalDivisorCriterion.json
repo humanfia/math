@@ -1,0 +1,15 @@
+{
+  "name": "CuspidalDivisorCriterion",
+  "module": "Submission.Lib.CuspidalDivisorCriterion",
+  "files": [
+    "Submission/Lib/CuspidalDivisorCriterion.lean",
+    "Submission/Lib/CuspidalDivisorCriterion/DivisorConstant.lean",
+    "Submission/Lib/CuspidalDivisorCriterion/ModelFunctions.lean"
+  ],
+  "by": "x0106",
+  "gid": "g00200",
+  "from": "here:o050",
+  "purpose": "A geometric discriminant ratio with its cuspidal divisor rules out",
+  "at": 1795945629.8888214,
+  "sha": "5c0adf205e1d670d7ba9ac1e05052a6e8b0feb09"
+}

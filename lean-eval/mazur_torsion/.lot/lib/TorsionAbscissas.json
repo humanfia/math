@@ -1,0 +1,19 @@
+{
+  "name": "TorsionAbscissas",
+  "module": "Submission.Lib.TorsionAbscissas",
+  "files": [
+    "Submission/Lib/TorsionAbscissas.lean",
+    "Submission/Lib/TorsionAbscissas/AbscissaPolynomial.lean",
+    "Submission/Lib/TorsionAbscissas/AbscissaRelation.lean",
+    "Submission/Lib/TorsionAbscissas/AbscissaSeparation.lean",
+    "Submission/Lib/TorsionAbscissas/IntegralAbscissa.lean",
+    "Submission/Lib/TorsionAbscissas/TorsionLift.lean",
+    "Submission/Lib/TorsionAbscissas/TorsionSplitting.lean"
+  ],
+  "by": "x0211",
+  "gid": "g00300",
+  "from": "here:o093",
+  "purpose": "Integral and pairwise separated prime-to-residue torsion abscissas and their finite étale equations.",
+  "at": 1795958888.4239335,
+  "sha": "b4b7822af911aebb0ad18bc24594dff76ffd3390"
+}

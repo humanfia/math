@@ -1,0 +1,13 @@
+{
+  "name": "HeckeTraceCoefficient",
+  "module": "Submission.Lib.HeckeTraceCoefficient",
+  "files": [
+    "Submission/Lib/HeckeTraceCoefficient.lean"
+  ],
+  "by": "x0126",
+  "gid": "g00172",
+  "from": "here:o059",
+  "purpose": "First coefficient of the integral Hecke trace on the ramified cusp disk.",
+  "at": 1795944601.4529533,
+  "sha": "5ec82e43ab858b4867333db7d27ad1a1c4fb8586"
+}

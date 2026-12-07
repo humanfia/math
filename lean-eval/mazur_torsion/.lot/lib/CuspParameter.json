@@ -1,0 +1,13 @@
+{
+  "name": "CuspParameter",
+  "module": "Submission.Lib.CuspParameter",
+  "files": [
+    "Submission/Lib/CuspParameter.lean"
+  ],
+  "by": "x0044",
+  "gid": "g00082",
+  "from": "here:o024",
+  "purpose": "A simple residual root in a primitive integral presentation of the reciprocal-j chart.",
+  "at": 1795942556.0621202,
+  "sha": "542b2dd84bfbf6de2a2cae1a1870fa31670e17c1"
+}

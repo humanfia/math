@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_pi_succ_sphere_n_mul_equiv_zmod_two",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "pi_succ_sphere_n_mulEquiv_zmod_two-lean4.33.0",
+    "pi_succ_sphere_n_mulEquiv_zmod_two-lean4.34.0"
+  ]
+}

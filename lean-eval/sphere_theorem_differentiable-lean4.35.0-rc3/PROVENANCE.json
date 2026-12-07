@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-eval-proof/leaderboard_accepted/sphere_theorem_differentiable/proof.tar.zst",
+  "proof_status": "present_existing",
+  "category": "1A_LEADERBOARD_ACCEPTED_LOT_ANTOINEGG1",
+  "source_origin": "hmzprover/lean-eval-proof (pre-existing)",
+  "lean_version": "4.35.0-rc3",
+  "renamed_from": "lean-eval/sphere_theorem_differentiable"
+}

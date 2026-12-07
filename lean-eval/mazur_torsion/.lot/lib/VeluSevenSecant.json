@@ -1,0 +1,15 @@
+{
+  "name": "VeluSevenSecant",
+  "module": "Submission.Lib.VeluSevenSecant",
+  "files": [
+    "Submission/Lib/VeluSevenSecant.lean",
+    "Submission/Lib/VeluSevenSecant/Fibers.lean",
+    "Submission/Lib/VeluSevenSecant/Secant.lean"
+  ],
+  "by": "x0052",
+  "gid": "g00090",
+  "from": "here:o027",
+  "purpose": "",
+  "at": 1795942730.8615894,
+  "sha": "2eeff292335e8fdbe54c6c1d697beeb8ad0a44b5"
+}

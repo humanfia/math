@@ -1,0 +1,10 @@
+import Submission.Lib.AcyclicModelsCore
+
+namespace Submission.Obl.dsol_m_acyclic_models_chain_comparison
+
+export Submission.Lib.AcyclicModelsCore
+  (complexOfFunctor complexOfFunctorIso singularDegree modelLift modelLift_comp
+    singularCochainOfFunctors singularCochain_strictlyLE singularCochainXIso
+    singular_nullhomotopy_on_models)
+
+end Submission.Obl.dsol_m_acyclic_models_chain_comparison
