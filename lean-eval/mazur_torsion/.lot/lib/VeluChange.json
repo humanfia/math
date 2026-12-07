@@ -1,0 +1,13 @@
+{
+  "name": "VeluChange",
+  "module": "Submission.Lib.VeluChange",
+  "files": [
+    "Submission/Lib/VeluChange.lean"
+  ],
+  "by": "x0066",
+  "gid": "g00084",
+  "from": null,
+  "purpose": "Admissible coordinate changes in Vélu's coefficient and trace sums",
+  "at": 1795942553.255152,
+  "sha": "c4274a8df6e8e1d230b9b7e3d633323b2b8334fa"
+}

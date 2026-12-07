@@ -1,0 +1,13 @@
+{
+  "name": "HessePointDescent",
+  "module": "Submission.Lib.HessePointDescent",
+  "files": [
+    "Submission/Lib/HessePointDescent.lean"
+  ],
+  "by": "x0007",
+  "gid": "g00061",
+  "from": null,
+  "purpose": "",
+  "at": 1795942036.0502813,
+  "sha": "a558f6685b4640a1a9f230eb4081642e4e41794a"
+}

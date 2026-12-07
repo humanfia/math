@@ -1,0 +1,11 @@
+import Submission.Obl.Piccirillo__extendProperDiskAcrossCutBall.SectionModel
+import Submission.Obl.Piccirillo__commonFusionOfSliceBraid.Markov.Meridian.TriangleCoordinates
+
+namespace Submission.Obl.Piccirillo__commonFusionOfSliceBraid.PolygonClocks.Meridian
+
+export Piccirillo__extendProperDiskAcrossCutBall
+  (sectionVertices sectionSolid sectionIndependent section_bounds
+  horizontal_section horizontal_mem horizontal_interior shrinkTriangle
+  depth_shrink)
+
+end Submission.Obl.Piccirillo__commonFusionOfSliceBraid.PolygonClocks.Meridian

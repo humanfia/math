@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_wieferich_g_three",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "wieferich_g_three-lean4.32.2"
+  ]
+}

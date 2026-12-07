@@ -1,0 +1,46 @@
+-- Copied from qinz1yang/differential-geometry@fd2f07fb (Apache-2.0; see NOTICE and
+-- LICENSES/differential-geometry/): DifferentialGeometry/Analysis/Sobolev/Embedding/Reverse/HebeyToHilbertSobolev.lean.
+-- Changed: module names DifferentialGeometry.* -> Submission.DG.* in imports and `from`; `set_option maxSynthPendingDepth 3` (the library's lakefile option) added.
+import Submission.DG.Analysis.Sobolev.Embedding.Reverse.Hebey
+import Submission.DG.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+set_option maxSynthPendingDepth 3
+
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter Topology
+open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Sobolev.Tensor
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+omit [BoundarylessManifold I M] in
+theorem exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum
+    (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ T : SmoothCcTensor g r s,
+        ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g)
+          (r := r) (s := s) k T‖ ≤
+          C * ∑ j ∈ Finset.range (2 * k + 1),
+            tensorL2Norm (I := I) (M := M) g r (s + j)
+              (iteratedCovGrad g r s j T).toFun := by
+  obtain ⟨C, hC_nn, hC⟩ :=
+    exists_tensorPouSobolevHsNorm_toReal_le_iteratedCovGrad_tensorL2Norm_sum
+      (I := I) (M := M) g r s k
+  refine ⟨C, hC_nn, fun T => ?_⟩
+  rw [DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.tensorPouSobolevHilbert_norm_eq]
+  exact hC T
+
+end DifferentialGeometry.Analysis.Sobolev
+
+end

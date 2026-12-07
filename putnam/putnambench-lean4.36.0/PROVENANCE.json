@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@79b1ea5e9a02dffbf680b44e460dc813a10de926 putnambench rows (671)",
+  "statement_source": "PutnamBench (trishullab) formal statements",
+  "our_work": "humanfia-lab/putnambench-solution proofs (Lean/Mathlib v4.27.0), ported to Lean v4.36.0 / Mathlib v4.36.0: 314 proofs changed, 20 statements re-spelled only where they no longer elaborate",
+  "missing": "putnam_2013_a5 (dropped by lean-perf-bench: build failed)",
+  "lean_version": "4.36.0",
+  "renamed_from": "putnam/putnambench-v4.36"
+}

@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_dirichlet_eigenvalues_eq_nat_sq",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "dirichlet_eigenvalues_eq_nat_sq-lean4.32.0-rc1"
+  ]
+}

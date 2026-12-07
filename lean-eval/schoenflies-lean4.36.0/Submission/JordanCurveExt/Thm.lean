@@ -1,0 +1,15 @@
+import Mathlib
+import Submission.JordanCurveExt.Transport
+
+noncomputable section
+
+namespace Submission.JordanCurveExt
+
+theorem jordan_curve (r : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 → EuclideanSpace ℝ (Fin 2))
+    (_hcont : Continuous r) (_hinj : Function.Injective r) :
+    Nat.card
+        (ConnectedComponents ((Set.range r)ᶜ : Set (EuclideanSpace ℝ (Fin 2)))) =
+      2 := by
+  exact Transport.jordan_curve_euclidean r _hcont _hinj
+
+end Submission.JordanCurveExt

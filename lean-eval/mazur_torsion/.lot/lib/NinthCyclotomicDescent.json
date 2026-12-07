@@ -1,0 +1,16 @@
+{
+  "name": "NinthCyclotomicDescent",
+  "module": "Submission.Lib.NinthCyclotomicDescent",
+  "files": [
+    "Submission/Lib/NinthCyclotomicDescent.lean",
+    "Submission/Lib/NinthCyclotomicDescent/Cyclotomic.lean",
+    "Submission/Lib/NinthCyclotomicDescent/HesseTest.lean",
+    "Submission/Lib/NinthCyclotomicDescent/LocalArithmetic.lean"
+  ],
+  "by": "x0025",
+  "gid": "g00037",
+  "from": "here:o019",
+  "purpose": "Local cubeclass obstructions on the two Hesse cubics in the ninth cyclotomic field.",
+  "at": 1795941150.48657,
+  "sha": "747f24f5af66fb34281fe6839b8b7d37b3b40596"
+}

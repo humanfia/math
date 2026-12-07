@@ -1,0 +1,79 @@
+{
+ "id": "imo2024_p4",
+ "competition": "IMO 2024",
+ "problem": 4,
+ "result": "proved",
+ "statement_source": "jsm28/IMOLean bd4d0e1 (Joseph Myers; statement only)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 254.3,
+ "started_utc": "2026-11-14T11:09:10Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "xy_homothety"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "ap_power"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "angle_assembly"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "incenter_barycentric"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "q_on_angle_bisector"
+  },
+  "o006": {
+   "state": "superseded",
+   "lean_name": "p_arc_second"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "incircle_touchpoints"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "tangent_at_antipode"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "tangent_points_on_bc"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "bisector_foot_position"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "homothety_and_power"
+  },
+  "o012": {
+   "state": "superseded",
+   "lean_name": "touchpoint_frame"
+  },
+  "o013": {
+   "state": "superseded",
+   "lean_name": "touchpoint_e_position"
+  },
+  "o014": {
+   "state": "superseded",
+   "lean_name": "touchpoint_f_position"
+  }
+ },
+ "decomposed": true,
+ "sessions": 35,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

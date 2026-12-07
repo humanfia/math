@@ -1,0 +1,13 @@
+{
+  "name": "HilbertSubgroupTranslates",
+  "module": "Submission.Lib.HilbertSubgroupTranslates",
+  "files": [
+    "Submission/Lib/HilbertSubgroupTranslates.lean"
+  ],
+  "by": "x0108",
+  "gid": "g00191",
+  "from": "here:o053",
+  "purpose": "Classifying the flat family of translates of a closed subgroup by the Hilbert functor.",
+  "at": 1795945091.663309,
+  "sha": "680a95df28ecd167127806455bb2c21ee16028b8"
+}

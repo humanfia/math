@@ -1,0 +1,22 @@
+-- Adapted from LOT tree conway_knot_not_smoothly_slice, o148/x0353 at ecc2894,
+-- Submission/Obl/Piccirillo__twistedClaspSurvivorToShearedBand/TwistedSurvivorProjection/Spatial/Groups.lean.
+-- Pickup polygons and individual separating axes from o132/x0289 at 27a098a.
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes0
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes3
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes6
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes9
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes12
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes15
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes18
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes21
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial.Planes24
+
+namespace Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial
+
+open FastPickup MeshCertificate
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+
+end Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedSurvivorProjection.Spatial

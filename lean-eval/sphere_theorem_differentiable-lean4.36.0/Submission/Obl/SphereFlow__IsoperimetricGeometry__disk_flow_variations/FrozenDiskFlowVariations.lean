@@ -1,0 +1,25 @@
+import Submission.Obl.SphereFlow__IsoperimetricGeometry__disk_flow_variations.StripFlowJets
+
+open Bundle
+open scoped Manifold ContDiff
+
+namespace Submission.Obl.SphereFlow__IsoperimetricGeometry__disk_flow_variations
+
+theorem frozen_disk_flow_variations : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M] [ModelWithCorners.Boundaryless I] [T2Space M] [CompactSpace M] [ConnectedSpace M] [SimplyConnectedSpace M] (g₀ : Bundle.RiemannianMetric (TangentSpace I : M → Type _)) (k : ℝ), Module.finrank ℝ E = 2 → ContMDiff I (ModelWithCorners.prod I (modelWithCornersSelf ℝ (E →L[ℝ] E →L[ℝ] ℝ))) ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x : M => Bundle.TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) x (g₀.inner x)) → 0 < k → (fun (Disk : (ℝ × ℝ → M) → Prop) => (fun (Gram : (ℝ × ℝ → M) → ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ) => (fun (A : (M → ℝ) → {F : ℝ × ℝ → M // Disk F} → ℝ) => (fun (L : (M → ℝ) → {F : ℝ × ℝ → M // Disk F} → ℝ) => (fun (l : (M → ℝ) → {F : ℝ × ℝ → M // Disk F} → ℝ) => ∀ (cov : CovariantDerivative I E (TangentSpace I : M → Type _)), CovariantDerivative.ContMDiffCovariantDerivative cov ((⊤ : ℕ∞) : WithTop ℕ∞) → cov.torsion = 0 → @LeanEval.Geometry.SphereTheorem.IsMetricCompatible E _ _ H _ I M _ _ _ (Bundle.RiemannianBundle.mk g₀) cov → ∀ T : WithTop ℝ, 0 < T → ∀ w : ℝ → M → ℝ, ContMDiffOn (ModelWithCorners.prod (modelWithCornersSelf ℝ ℝ) I) (modelWithCornersSelf ℝ ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) (fun p : ℝ × M => w p.1 p.2) {p : ℝ × M | 0 ≤ p.1 ∧ (p.1 : WithTop ℝ) < T} → (∀ t : ℝ, 0 < t → (t : WithTop ℝ) < T → ∀ (X Y : (x : M) → TangentSpace I x), ContMDiff I (ModelWithCorners.tangent I) ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (X x)) → ContMDiff I (ModelWithCorners.tangent I) ((⊤ : ℕ∞) : WithTop ℕ∞) (fun x : M => Bundle.TotalSpace.mk' E x (Y x)) → ∀ (x : M), g₀.inner x (X x) (X x) = (1 : ℝ) → g₀.inner x (Y x) (Y x) = (1 : ℝ) → g₀.inner x (X x) (Y x) = (0 : ℝ) → HasDerivAt (fun s : ℝ => w s x) (k + Real.exp (-2 * w t x) * (((mvfderiv I (fun y : M => mvfderiv I (w t) y (X y)) x (X x) - mvfderiv I (w t) x (cov X x (X x))) + (mvfderiv I (fun y : M => mvfderiv I (w t) y (Y y)) x (Y x) - mvfderiv I (w t) x (cov Y x (Y x)))) - g₀.inner x (LeanEval.Geometry.SphereTheorem.curv cov X Y Y x) (X x))) t) → ∀ t : ℝ, 0 < t → (t : WithTop ℝ) < T → ∀ F : {F : ℝ × ℝ → M // Disk F}, ∃ (normal : ℝ → {F : ℝ × ℝ → M // Disk F}) (J B : ℝ), normal 0 = F ∧ 0 < l (w t) F ∧ ContDiffAt ℝ 2 (fun r : ℝ => A (w t) (normal r)) 0 ∧ ContDiffAt ℝ 2 (fun r : ℝ => l (w t) (normal r)) 0 ∧ HasDerivAt (fun r : ℝ => A (w t) (normal r)) (l (w t) F) 0 ∧ HasDerivAt (deriv (fun r : ℝ => A (w t) (normal r))) J 0 ∧ HasDerivAt (fun r : ℝ => l (w t) (normal r)) J 0 ∧ HasDerivAt (deriv (fun r : ℝ => l (w t) (normal r))) (-B) 0 ∧ HasDerivAt (fun s : ℝ => A (w s) F) (k * (2 * A (w t) F - 1 + 2 * J)) t ∧ HasDerivAt (fun s : ℝ => l (w s) F) (k * (l (w t) F - B)) t) (fun (u : M → ℝ) (F : {F : ℝ × ℝ → M // Disk F}) => Real.sqrt k * L u F / (4 * Real.pi))) (fun (u : M → ℝ) (F : {F : ℝ × ℝ → M // Disk F}) => ∫ θ in (0 : ℝ)..(2 * Real.pi), Real.exp (u (F.1 (Real.cos θ, Real.sin θ))) * Real.sqrt (Gram F.1 (Real.cos θ, Real.sin θ) (-Real.sin θ, Real.cos θ) (-Real.sin θ, Real.cos θ)))) (fun (u : M → ℝ) (F : {F : ℝ × ℝ → M // Disk F}) => k * (∫ p in {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 ≤ 1}, Real.exp (2 * u (F.1 p)) * Real.sqrt (Gram F.1 p (1, 0) (1, 0) * Gram F.1 p (0, 1) (0, 1) - Gram F.1 p (1, 0) (0, 1) ^ 2)) / (4 * Real.pi))) (fun (F : ℝ × ℝ → M) (p a b : ℝ × ℝ) => g₀.inner (F p) (mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I F p a) (mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I F p b))) (fun F : ℝ × ℝ → M => ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I ((⊤ : ℕ∞) : WithTop ℕ∞) F {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 2} ∧ Set.InjOn F {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 ≤ 1} ∧ ∀ p : ℝ × ℝ, p.1 ^ 2 + p.2 ^ 2 ≤ 1 → Function.Injective (mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I F p)) := by
+  intro E _ _ _ _ H _ I M _ _ _ _ _ _ _ _ g k hdim hg hk
+  dsimp only
+  intro cov hcov htor hmet T hT w hw hflow t ht htT F
+  letI : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g⟩
+  letI : IsContMDiffRiemannianBundle I ∞ E (TangentSpace I : M → Type _) := ⟨g.inner, hg, fun _ _ _ => rfl⟩
+  letI : CovariantDerivative.ContMDiffCovariantDerivative cov ∞ := hcov
+  obtain ⟨Γ, J, B, hΓ, hA, hL, hA1, hL1, hA2, hL2, hAt, hLt⟩ :=
+    exists_normalized_flow_disk_variations_of_strip cov hg hdim htor hmet hw ht htT hk
+      (hflow t ht htT) F
+  have hwt := contMDiff_time_slice hw (fun x => ⟨ht.le, htT⟩)
+  have hpos : 0 < Real.sqrt k * diskLength g (w t) F.val / (4 * Real.pi) :=
+    div_pos (mul_pos (Real.sqrt_pos.mpr hk) (diskLength_pos g hg F.property hwt.continuous))
+      (by positivity)
+  exact ⟨Γ, J, B, hΓ, hpos, hA.of_le (by simp), hL.of_le (by simp),
+    hA1, hA2, hL1, hL2, hAt, hLt⟩
+
+end Submission.Obl.SphereFlow__IsoperimetricGeometry__disk_flow_variations

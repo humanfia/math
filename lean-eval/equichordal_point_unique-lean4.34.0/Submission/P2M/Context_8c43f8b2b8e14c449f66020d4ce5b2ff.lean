@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RawBoundaryTrajectories
+import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.DiscreteSubset
+
+open Geometry.Equichordal Filter Topology Set

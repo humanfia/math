@@ -1,0 +1,13 @@
+{
+  "name": "ValuativeHomExtension",
+  "module": "Submission.Lib.ValuativeHomExtension",
+  "files": [
+    "Submission/Lib/ValuativeHomExtension.lean"
+  ],
+  "by": "x0075",
+  "gid": "g00128",
+  "from": "here:o035",
+  "purpose": "Extending the generic morphism to the valuation stalks of the integral model.",
+  "at": 1795943495.4182117,
+  "sha": "e2395926cebc75b124c53e48b1ad96e570030b2d"
+}

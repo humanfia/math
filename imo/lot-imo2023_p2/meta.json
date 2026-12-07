@@ -1,0 +1,91 @@
+{
+ "id": "imo2023_p2",
+ "competition": "IMO 2023",
+ "problem": 2,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 229.2,
+ "started_utc": "2026-11-14T06:37:11Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "bisector_point_on_BS"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "metric_identity_on_BS"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "perp_PD_PA"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "Y_on_line_center_midpoint"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "dist_YP_eq_YA"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "tangent_of_power"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "omega_angle"
+  },
+  "o008": {
+   "state": "superseded",
+   "lean_name": "parallel_angle"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "Omega_angle_sum"
+  },
+  "o010": {
+   "state": "superseded",
+   "lean_name": "antipode_bisects"
+  },
+  "o011": {
+   "state": "superseded",
+   "lean_name": "opposite_sides_of_BS"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "angle_ADB"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "angle_YAB_of_bisector"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "nondegenerate_ABD"
+  },
+  "o015": {
+   "state": "accepted",
+   "lean_name": "inner_eq_of_two_zsmul_oangle"
+  },
+  "o016": {
+   "state": "accepted",
+   "lean_name": "angle_SBC_of_arc_midpoint"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "two_zsmul_oangle_of_perp"
+  }
+ },
+ "decomposed": true,
+ "sessions": 37,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

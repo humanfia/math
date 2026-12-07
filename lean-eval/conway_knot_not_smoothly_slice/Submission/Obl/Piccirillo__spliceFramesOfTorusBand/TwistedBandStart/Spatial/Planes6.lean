@@ -1,0 +1,433 @@
+-- Adapted from LOT tree conway_knot_not_smoothly_slice, o148/x0353 at ecc2894,
+-- Submission/Obl/Piccirillo__twistedClaspSurvivorToShearedBand/TwistedBandStart/Spatial/Planes6.lean.
+-- Pickup polygons and individual separating axes from o132/x0289 at 27a098a.
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Edges
+
+namespace Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial
+
+open FastPickup MeshCertificate
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+def half26x0 : Region geometry :=
+  let maskBits : ℕ := 0x40000000
+  ⟨⟨244,0,-199⟩,v16,maskBits,(region geometry ⟨244,0,-199⟩ v16 maskBits [30] (by decide +kernel)).lower⟩
+
+def half27x0 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-244,0,199⟩,v157,maskBits,(region geometry ⟨-244,0,199⟩ v157 maskBits [283] (by decide +kernel)).lower⟩
+
+def half28x0 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000020000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨0,244,317⟩,v167,maskBits,(region geometry ⟨0,244,317⟩ v167 maskBits [147,257,302] (by decide +kernel)).lower⟩
+
+def half28x1 : Region geometry :=
+  let maskBits : ℕ := 0x880000000000000000000004000000000020000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨0,244,317⟩,v216,maskBits,(half28x0.extend v216 maskBits [391,395] (by decide +kernel)).lower⟩
+
+def half28x2 : Region geometry :=
+  let maskBits : ℕ := 0x880000000800000000000004000000000020000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨0,244,317⟩,v200,maskBits,(half28x1.extend v200 maskBits [359] (by decide +kernel)).lower⟩
+
+def half28x3 : Region geometry :=
+  let maskBits : ℕ := 0x30000000880000000800000000000004000000000020000000000000000000000000008800000000000000000000004000000000000
+  ⟨⟨0,244,317⟩,v79,maskBits,(half28x2.extend v79 maskBits [50,143,424,425] (by decide +kernel)).lower⟩
+
+def half28x4 : Region geometry :=
+  let maskBits : ℕ := 0x30000000880000000800000000002004000000000020000000000000000000000000008800000000000000000000004000000000000
+  ⟨⟨0,244,317⟩,v174,maskBits,(half28x3.extend v174 maskBits [313] (by decide +kernel)).lower⟩
+
+def half28x5 : Region geometry :=
+  let maskBits : ℕ := 0x30000000880000080800000000002004000000000020000000000000000000000000008800000000000000000000004000000000000
+  ⟨⟨0,244,317⟩,v201,maskBits,(half28x4.extend v201 maskBits [367] (by decide +kernel)).lower⟩
+
+def half28x6 : Region geometry :=
+  let maskBits : ℕ := 0x30000000880000080800000000002004000001000020000000000000000000000000008800000000000000000000004000000000000
+  ⟨⟨0,244,317⟩,v152,maskBits,(half28x5.extend v152 maskBits [276] (by decide +kernel)).lower⟩
+
+def half29x0 : Region geometry :=
+  let maskBits : ℕ := 0x20000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨0,-244,-317⟩,v182,maskBits,(region geometry ⟨0,-244,-317⟩ v182 maskBits [329] (by decide +kernel)).lower⟩
+
+def half29x1 : Region geometry :=
+  let maskBits : ℕ := 0x30000000000000000000000000000000000000000000000000000000000000002000000000000000000
+  ⟨⟨0,-244,-317⟩,v43,maskBits,(half29x0.extend v43 maskBits [73,328] (by decide +kernel)).lower⟩
+
+def half29x2 : Region geometry :=
+  let maskBits : ℕ := 0x2000000000000000000030000000000000000000000000000000000000000000000000000000000000002000000000000000000
+  ⟨⟨0,-244,-317⟩,v226,maskBits,(half29x1.extend v226 maskBits [409] (by decide +kernel)).lower⟩
+
+def half29x3 : Region geometry :=
+  let maskBits : ℕ := 0x2000000000000000000030000000000000000000000000000000000000000000000000000000000000102000000000000000000
+  ⟨⟨0,-244,-317⟩,v48,maskBits,(half29x2.extend v48 maskBits [80] (by decide +kernel)).lower⟩
+
+def half29x4 : Region geometry :=
+  let maskBits : ℕ := 0x2000000000000000000030000000000000000000000000000000000800000000000000000000000000102000000000000000000
+  ⟨⟨0,-244,-317⟩,v103,maskBits,(half29x3.extend v103 maskBits [191] (by decide +kernel)).lower⟩
+
+def half29x5 : Region geometry :=
+  let maskBits : ℕ := 0x18002000000000000000000030000000000000000000000000000000004800000000000000000000000000102000000000000000000
+  ⟨⟨0,-244,-317⟩,v235,maskBits,(half29x4.extend v235 maskBits [194,423,424] (by decide +kernel)).lower⟩
+
+def half29x6 : Region geometry :=
+  let maskBits : ℕ := 0x38002000000000000000000030000000000000000000000000000000004800000000000000000000000000102000000000000000000
+  ⟨⟨0,-244,-317⟩,v236,maskBits,(half29x5.extend v236 maskBits [425] (by decide +kernel)).lower⟩
+
+def half32x0 : Region geometry :=
+  let maskBits : ℕ := 0x10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨0,1187,-1004⟩,v3,maskBits,(region geometry ⟨0,1187,-1004⟩ v3 maskBits [436] (by decide +kernel)).lower⟩
+
+def half32x1 : Region geometry :=
+  let maskBits : ℕ := 0x10000000000000000000000000000000002000000000000000000000000000000000000100000000000000000000000000000000000000
+  ⟨⟨0,1187,-1004⟩,v167,maskBits,(half32x0.extend v167 maskBits [152,301] (by decide +kernel)).lower⟩
+
+def half32x2 : Region geometry :=
+  let maskBits : ℕ := 0x10000000000000000000000000000000002100000000000000000000000000000000000100000000000000000000000000000000000000
+  ⟨⟨0,1187,-1004⟩,v164,maskBits,(half32x1.extend v164 maskBits [296] (by decide +kernel)).lower⟩
+
+def half32x3 : Region geometry :=
+  let maskBits : ℕ := 0x10000000000000040000000000000000002100000000000000000000000000000000000100000000000000000000000000000000000000
+  ⟨⟨0,1187,-1004⟩,v210,maskBits,(half32x2.extend v210 maskBits [378] (by decide +kernel)).lower⟩
+
+def half33x0 : Region geometry :=
+  let maskBits : ℕ := 0x1000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨0,-1187,1004⟩,v144,maskBits,(region geometry ⟨0,-1187,1004⟩ v144 maskBits [264] (by decide +kernel)).lower⟩
+
+def half33x1 : Region geometry :=
+  let maskBits : ℕ := 0x20000000000000000000001000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨0,-1187,1004⟩,v196,maskBits,(half33x0.extend v196 maskBits [353] (by decide +kernel)).lower⟩
+
+def half34x0 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000000000000000000000000000000000000000000000000000
+  ⟨⟨2400,2367,2000⟩,v125,maskBits,(region geometry ⟨2400,2367,2000⟩ v125 maskBits [230] (by decide +kernel)).lower⟩
+
+def half34x1 : Region geometry :=
+  let maskBits : ℕ := 0x2480000000000000000000000004000000000000000000000000000000000000000284000000000000000
+  ⟨⟨2400,2367,2000⟩,v185,maskBits,(half34x0.extend v185 maskBits [62,67,69,331,334,337] (by decide +kernel)).lower⟩
+
+def half34x2 : Region geometry :=
+  let maskBits : ℕ := 0x2480000000000000000000000004000000000000000002000000000000000000000284000000000000000
+  ⟨⟨2400,2367,2000⟩,v88,maskBits,(half34x1.extend v88 maskBits [157] (by decide +kernel)).lower⟩
+
+def half35x0 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v163,maskBits,(region geometry ⟨-2400,-2367,-2000⟩ v163 maskBits [295] (by decide +kernel)).lower⟩
+
+def half35x1 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000240000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v135,maskBits,(half35x0.extend v135 maskBits [246,249] (by decide +kernel)).lower⟩
+
+def half35x2 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000240000000000000000000005000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v90,maskBits,(half35x1.extend v90 maskBits [156,158] (by decide +kernel)).lower⟩
+
+def half35x3 : Region geometry :=
+  let maskBits : ℕ := 0x1000000000000000000000080000000000240000000000000000000005000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v211,maskBits,(half35x2.extend v211 maskBits [384] (by decide +kernel)).lower⟩
+
+def half35x4 : Region geometry :=
+  let maskBits : ℕ := 0x1000000000000000000000080000000000240000600000000000000005000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v122,maskBits,(half35x3.extend v122 maskBits [225,226] (by decide +kernel)).lower⟩
+
+def half35x5 : Region geometry :=
+  let maskBits : ℕ := 0x1000000000000000000000080000004000240000600000000000000005000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v147,maskBits,(half35x4.extend v147 maskBits [266] (by decide +kernel)).lower⟩
+
+def half35x6 : Region geometry :=
+  let maskBits : ℕ := 0x40001000000000000000000000080000004000240000600000000000000005000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,-2000⟩,v222,maskBits,(half35x5.extend v222 maskBits [402] (by decide +kernel)).lower⟩
+
+def half36x0 : Region geometry :=
+  let maskBits : ℕ := 0x180200000000000000000000000000000000000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v120,maskBits,(region geometry ⟨2400,2367,-2000⟩ v120 maskBits [213,223,224] (by decide +kernel)).lower⟩
+
+def half36x1 : Region geometry :=
+  let maskBits : ℕ := 0x2180200000000000000000000000000000000000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v124,maskBits,(half36x0.extend v124 maskBits [229] (by decide +kernel)).lower⟩
+
+def half36x2 : Region geometry :=
+  let maskBits : ℕ := 0x10000000000000000000002180200000000000000000000000000000004000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v48,maskBits,(half36x1.extend v48 maskBits [86,316] (by decide +kernel)).lower⟩
+
+def half36x3 : Region geometry :=
+  let maskBits : ℕ := 0x12000000000028000000002180200000000000000000000000000000004000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v147,maskBits,(half36x2.extend v147 maskBits [267,269,313] (by decide +kernel)).lower⟩
+
+def half36x4 : Region geometry :=
+  let maskBits : ℕ := 0x12000000000028000000002180200000000200000000000000000000004000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v98,maskBits,(half36x3.extend v98 maskBits [177] (by decide +kernel)).lower⟩
+
+def half36x5 : Region geometry :=
+  let maskBits : ℕ := 0x1a000000000028000000002180200000000200000000000000000000004000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v176,maskBits,(half36x4.extend v176 maskBits [315] (by decide +kernel)).lower⟩
+
+def half36x6 : Region geometry :=
+  let maskBits : ℕ := 0x1a000020000028000000002180200000000200000000000000000000004000000000000000000000
+  ⟨⟨2400,2367,-2000⟩,v161,maskBits,(half36x5.extend v161 maskBits [293] (by decide +kernel)).lower⟩
+
+def half37x0 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,2000⟩,v214,maskBits,(region geometry ⟨-2400,-2367,2000⟩ v214 maskBits [386] (by decide +kernel)).lower⟩
+
+def half37x1 : Region geometry :=
+  let maskBits : ℕ := 0x200004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-2400,-2367,2000⟩,v225,maskBits,(half37x0.extend v225 maskBits [405] (by decide +kernel)).lower⟩
+
+def half37x2 : Region geometry :=
+  let maskBits : ℕ := 0x200004000080000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000
+  ⟨⟨-2400,-2367,2000⟩,v200,maskBits,(half37x1.extend v200 maskBits [30,367] (by decide +kernel)).lower⟩
+
+def half37x3 : Region geometry :=
+  let maskBits : ℕ := 0x200004000080000000000000000000000018000000000000000000000000000000060000000000000000000000000040000000
+  ⟨⟨-2400,-2367,2000⟩,v149,maskBits,(half37x2.extend v149 maskBits [137,138,267,268] (by decide +kernel)).lower⟩
+
+def half37x4 : Region geometry :=
+  let maskBits : ℕ := 0x200004000080000000000000000000000018000000002000000000000000000000060000000000000000000000000040000000
+  ⟨⟨-2400,-2367,2000⟩,v125,maskBits,(half37x3.extend v125 maskBits [229] (by decide +kernel)).lower⟩
+
+def half37x5 : Region geometry :=
+  let maskBits : ℕ := 0x200004000080000000000000000000000018000000002000000000000200000000060000000000000000000000000040000000
+  ⟨⟨-2400,-2367,2000⟩,v103,maskBits,(half37x4.extend v103 maskBits [177] (by decide +kernel)).lower⟩
+
+def half38x0 : Region geometry :=
+  let maskBits : ℕ := 0x6000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨239,-240,-600⟩,v151,maskBits,(region geometry ⟨239,-240,-600⟩ v151 maskBits [275,409,410] (by decide +kernel)).lower⟩
+
+def half38x1 : Region geometry :=
+  let maskBits : ℕ := 0x86000000000000000000000000000000000800000000000000000000000001020000000000000000000000000000000000000000
+  ⟨⟨239,-240,-600⟩,v93,maskBits,(half38x0.extend v93 maskBits [161,168,415] (by decide +kernel)).lower⟩
+
+def half38x2 : Region geometry :=
+  let maskBits : ℕ := 0x86000000000000000000000000000000000800000000000000000000000001020000000000000000000100000000000000000000
+  ⟨⟨239,-240,-600⟩,v43,maskBits,(half38x1.extend v43 maskBits [80] (by decide +kernel)).lower⟩
+
+def half38x3 : Region geometry :=
+  let maskBits : ℕ := 0x86000000000000000000000000000000000800000000000000000000000001020000000001000000000100000000000000000000
+  ⟨⟨239,-240,-600⟩,v67,maskBits,(half38x2.extend v67 maskBits [120] (by decide +kernel)).lower⟩
+
+def half38x4 : Region geometry :=
+  let maskBits : ℕ := 0x8600000000300000000000c000000000290c0000001e000000000000000001020000000101000000000102000000000000000000
+  ⟨⟨239,-240,-600⟩,v158,maskBits,(half38x3.extend v158 maskBits [73,128,241,242,243,244,274,280,283,285,326,327,372,373] (by decide +kernel)).lower⟩
+
+def half38x5 : Region geometry :=
+  let maskBits : ℕ := 0x8600000000300000000000c000000000290c0000001e000000000000000001020000000101000000000102000000000000000100
+  ⟨⟨239,-240,-600⟩,v9,maskBits,(half38x4.extend v9 maskBits [8] (by decide +kernel)).lower⟩
+
+def half39x0 : Region geometry :=
+  let maskBits : ℕ := 0x280000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-239,240,600⟩,v156,maskBits,(region geometry ⟨-239,240,600⟩ v156 maskBits [283,285] (by decide +kernel)).lower⟩
+
+def half39x1 : Region geometry :=
+  let maskBits : ℕ := 0x280000000008000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-239,240,600⟩,v132,maskBits,(half39x0.extend v132 maskBits [243] (by decide +kernel)).lower⟩
+
+def half39x2 : Region geometry :=
+  let maskBits : ℕ := 0x280000000008000000000000000001000000000000000000000000000000000000000000
+  ⟨⟨-239,240,600⟩,v98,maskBits,(half39x1.extend v98 maskBits [168] (by decide +kernel)).lower⟩
+
+def half40x0 : Region geometry :=
+  let maskBits : ℕ := 0x1000000000000000000000000000000000000000000000000000000000
+  ⟨⟨3293,12000,-3333⟩,v124,maskBits,(region geometry ⟨3293,12000,-3333⟩ v124 maskBits [228] (by decide +kernel)).lower⟩
+
+def half40x1 : Region geometry :=
+  let maskBits : ℕ := 0x240000000000000000000000001000000000000000000000000000000000000000000000000000000000
+  ⟨⟨3293,12000,-3333⟩,v184,maskBits,(half40x0.extend v184 maskBits [330,333] (by decide +kernel)).lower⟩
+
+def half40x2 : Region geometry :=
+  let maskBits : ℕ := 0x240000000000000000000000001000000000000000000000000000000000000000400000000000000000
+  ⟨⟨3293,12000,-3333⟩,v39,maskBits,(half40x1.extend v39 maskBits [70] (by decide +kernel)).lower⟩
+
+def half41x0 : Region geometry :=
+  let maskBits : ℕ := 0x200000000000000000
+  ⟨⟨-3293,-12000,3333⟩,v38,maskBits,(region geometry ⟨-3293,-12000,3333⟩ v38 maskBits [69] (by decide +kernel)).lower⟩
+
+def half42x0 : Region geometry :=
+  let maskBits : ℕ := 0x9000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨6747,-2249,-12000⟩,v173,maskBits,(region geometry ⟨6747,-2249,-12000⟩ v173 maskBits [312,315] (by decide +kernel)).lower⟩
+
+def half42x1 : Region geometry :=
+  let maskBits : ℕ := 0x2000000000000009000000000000000000000000000000000000000000000000000000000000000000000040000000
+  ⟨⟨6747,-2249,-12000⟩,v207,maskBits,(half42x0.extend v207 maskBits [30,373] (by decide +kernel)).lower⟩
+
+def half43x0 : Region geometry :=
+  let maskBits : ℕ := 0x200000000000000000000000000
+  ⟨⟨-6747,2249,12000⟩,v61,maskBits,(region geometry ⟨-6747,2249,12000⟩ v61 maskBits [105] (by decide +kernel)).lower⟩
+
+def half43x1 : Region geometry :=
+  let maskBits : ℕ := 0x40000000000000000000000000000000200000000000000000000000000
+  ⟨⟨-6747,2249,12000⟩,v128,maskBits,(half43x0.extend v128 maskBits [234] (by decide +kernel)).lower⟩
+
+def half43x2 : Region geometry :=
+  let maskBits : ℕ := 0x28000000000000000000000040000000000000004000000000000000200000000000000000000000000
+  ⟨⟨-6747,2249,12000⟩,v183,maskBits,(half43x1.extend v183 maskBits [170,327,329] (by decide +kernel)).lower⟩
+
+def half43x3 : Region geometry :=
+  let maskBits : ℕ := 0x40000000003e00000000000000000000004000000000000000400000000000000020000001e000000000000000000
+  ⟨⟨-6747,2249,12000⟩,v203,maskBits,(half43x2.extend v203 maskBits [73,74,75,76,325,326,328,370] (by decide +kernel)).lower⟩
+
+def half43x4 : Region geometry :=
+  let maskBits : ℕ := 0x40000000003e00000000000000000000004000000000000000400000000000000020000001e000000000040000000
+  ⟨⟨-6747,2249,12000⟩,v24,maskBits,(half43x3.extend v24 maskBits [30] (by decide +kernel)).lower⟩
+
+def half44x0 : Region geometry :=
+  let maskBits : ℕ := 0x12000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨12000,11801,-10000⟩,v175,maskBits,(region geometry ⟨12000,11801,-10000⟩ v175 maskBits [313,316] (by decide +kernel)).lower⟩
+
+def half45x0 : Region geometry :=
+  let maskBits : ℕ := 0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-12000,-11801,10000⟩,v188,maskBits,(region geometry ⟨-12000,-11801,10000⟩ v188 maskBits [339] (by decide +kernel)).lower⟩
+
+def half45x1 : Region geometry :=
+  let maskBits : ℕ := 0x8000000000000000000000000000000000000000000000000000000000000004000000000000000000000
+  ⟨⟨-12000,-11801,10000⟩,v50,maskBits,(half45x0.extend v50 maskBits [86] (by decide +kernel)).lower⟩
+
+def half47x0 : Region geometry :=
+  let maskBits : ℕ := 0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-6,-6,5⟩,v197,maskBits,(region geometry ⟨-6,-6,5⟩ v197 maskBits [354] (by decide +kernel)).lower⟩
+
+def half48x0 : Region geometry :=
+  let maskBits : ℕ := 0x2000000000000000000000000000000000000000000000000000000000
+  ⟨⟨5681,6000,-3937⟩,v124,maskBits,(region geometry ⟨5681,6000,-3937⟩ v124 maskBits [229] (by decide +kernel)).lower⟩
+
+def half48x1 : Region geometry :=
+  let maskBits : ℕ := 0x3000000000000000000000000000000000000000000000000000000000
+  ⟨⟨5681,6000,-3937⟩,v123,maskBits,(half48x0.extend v123 maskBits [228] (by decide +kernel)).lower⟩
+
+def half48x2 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000
+  ⟨⟨5681,6000,-3937⟩,v208,maskBits,(half48x1.extend v208 maskBits [374] (by decide +kernel)).lower⟩
+
+def half50x0 : Region geometry :=
+  let maskBits : ℕ := 0x600000000000000000000000000000000000000000000000000000000
+  ⟨⟨12000,11131,10724⟩,v122,maskBits,(region geometry ⟨12000,11131,10724⟩ v122 maskBits [225,226] (by decide +kernel)).lower⟩
+
+def half50x1 : Region geometry :=
+  let maskBits : ℕ := 0x600000000000000000000000000000000000000004000000000000000
+  ⟨⟨12000,11131,10724⟩,v38,maskBits,(half50x0.extend v38 maskBits [62] (by decide +kernel)).lower⟩
+
+def half51x0 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-12000,-11131,-10724⟩,v162,maskBits,(region geometry ⟨-12000,-11131,-10724⟩ v162 maskBits [295] (by decide +kernel)).lower⟩
+
+def half51x1 : Region geometry :=
+  let maskBits : ℕ := 0xc0000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-12000,-11131,-10724⟩,v161,maskBits,(half51x0.extend v161 maskBits [294] (by decide +kernel)).lower⟩
+
+def half51x2 : Region geometry :=
+  let maskBits : ℕ := 0x40000000000c0000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-12000,-11131,-10724⟩,v186,maskBits,(half51x1.extend v186 maskBits [338] (by decide +kernel)).lower⟩
+
+def half51x3 : Region geometry :=
+  let maskBits : ℕ := 0x40000000000c0000000000000000000000000800000000000000000000000000000000000000000000000
+  ⟨⟨-12000,-11131,-10724⟩,v103,maskBits,(half51x2.extend v103 maskBits [191] (by decide +kernel)).lower⟩
+
+def half52x0 : Region geometry :=
+  let maskBits : ℕ := 0x400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨6000,5991,5585⟩,v238,maskBits,(region geometry ⟨6000,5991,5585⟩ v238 maskBits [430] (by decide +kernel)).lower⟩
+
+def half53x0 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-6000,-5991,-5585⟩,v221,maskBits,(region geometry ⟨-6000,-5991,-5585⟩ v221 maskBits [398] (by decide +kernel)).lower⟩
+
+def half53x1 : Region geometry :=
+  let maskBits : ℕ := 0x204000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  ⟨⟨-6000,-5991,-5585⟩,v225,maskBits,(half53x0.extend v225 maskBits [405] (by decide +kernel)).lower⟩
+
+def half54x0 : Region geometry :=
+  let maskBits : ℕ := 0x400000000000000000000000000000800000000000000000000000000000000000
+  ⟨⟨759,-400,1000⟩,v83,maskBits,(region geometry ⟨759,-400,1000⟩ v83 maskBits [143,262] (by decide +kernel)).lower⟩
+
+def half54x1 : Region geometry :=
+  let maskBits : ℕ := 0x4000000000400000000000000000000000000000800000000000000000000000000000000000
+  ⟨⟨759,-400,1000⟩,v167,maskBits,(half54x0.extend v167 maskBits [302] (by decide +kernel)).lower⟩
+
+def half54x2 : Region geometry :=
+  let maskBits : ℕ := 0x3000000000000000000000004000000000400000000000000000000000000000800000000000000000000000000000000000
+  ⟨⟨759,-400,1000⟩,v218,maskBits,(half54x1.extend v218 maskBits [396,397] (by decide +kernel)).lower⟩
+
+def half54x3 : Region geometry :=
+  let maskBits : ℕ := 0x3000000000002000000000004000000000400000000000000000000000000000800000000000000000000000000000000000
+  ⟨⟨759,-400,1000⟩,v193,maskBits,(half54x2.extend v193 maskBits [349] (by decide +kernel)).lower⟩
+
+def half54x4 : Region geometry :=
+  let maskBits : ℕ := 0x300000000000f000000000004000000000400000000000000000000000000000800000000000000000000000000000000000
+  ⟨⟨759,-400,1000⟩,v191,maskBits,(half54x3.extend v191 maskBits [348,350,351] (by decide +kernel)).lower⟩
+
+def half55x0 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000
+  ⟨⟨-759,400,-1000⟩,v237,maskBits,(region geometry ⟨-759,400,-1000⟩ v237 maskBits [195,196,427] (by decide +kernel)).lower⟩
+
+def half55x1 : Region geometry :=
+  let maskBits : ℕ := 0x80000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000004000000000000
+  ⟨⟨-759,400,-1000⟩,v26,maskBits,(half55x0.extend v26 maskBits [50] (by decide +kernel)).lower⟩
+
+def half55x2 : Region geometry :=
+  let maskBits : ℕ := 0x80000000080000000001000000000000000000000000000000000000018000000000000000000000000000000000004000000000000
+  ⟨⟨-759,400,-1000⟩,v217,maskBits,(half55x1.extend v217 maskBits [348,391] (by decide +kernel)).lower⟩
+
+def half55x3 : Region geometry :=
+  let maskBits : ℕ := 0x80000000080000000001000000000000000000000000000000000000018000000000000000000000004040000000004000000000000
+  ⟨⟨-759,400,-1000⟩,v53,maskBits,(half55x2.extend v53 maskBits [90,98] (by decide +kernel)).lower⟩
+
+def half55x4 : Region geometry :=
+  let maskBits : ℕ := 0x80000000080000000001000000000f00000000000000000000000000018000000000000000000000004040000000004000000000000
+  ⟨⟨-759,400,-1000⟩,v168,maskBits,(half55x3.extend v168 maskBits [308,309,310,311] (by decide +kernel)).lower⟩
+
+def half55x5 : Region geometry :=
+  let maskBits : ℕ := 0x80000800080000000001000000000f00000000000000000000000000018000000000000000000000004040000000004000000000000
+  ⟨⟨-759,400,-1000⟩,v226,maskBits,(half55x4.extend v226 maskBits [407] (by decide +kernel)).lower⟩
+
+def half56x0 : Region geometry :=
+  let maskBits : ℕ := 0x418000000000000000000000000000000000100000000000000000000000000000000
+  ⟨⟨703,-5378,-12000⟩,v147,maskBits,(region geometry ⟨703,-5378,-12000⟩ v147 maskBits [128,267,268,274] (by decide +kernel)).lower⟩
+
+def half56x1 : Region geometry :=
+  let maskBits : ℕ := 0x8000000000418000000000000000000000000000000000100000000000100000000000000000000
+  ⟨⟨703,-5378,-12000⟩,v173,maskBits,(half56x0.extend v173 maskBits [80,315] (by decide +kernel)).lower⟩
+
+def half56x2 : Region geometry :=
+  let maskBits : ℕ := 0x400000000000000000000008000000000418000000000000000004000000000000000100000000000100000000000000000000
+  ⟨⟨703,-5378,-12000⟩,v224,maskBits,(half56x1.extend v224 maskBits [194,406] (by decide +kernel)).lower⟩
+
+def half56x3 : Region geometry :=
+  let maskBits : ℕ := 0x28000400000000000000000000008000000000418000000000000000004000000000000000100000000000100000000000000000000
+  ⟨⟨703,-5378,-12000⟩,v236,maskBits,(half56x2.extend v236 maskBits [423,425] (by decide +kernel)).lower⟩
+
+def half56x4 : Region geometry :=
+  let maskBits : ℕ := 0x28000400000000000002000000008000000000418000000000000000004000000000000000100000000000100000040000000000000
+  ⟨⟨703,-5378,-12000⟩,v192,maskBits,(half56x3.extend v192 maskBits [54,349] (by decide +kernel)).lower⟩
+
+def half57x0 : Region geometry :=
+  let maskBits : ℕ := 0x20000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨-703,5378,12000⟩,v83,maskBits,(region geometry ⟨-703,5378,12000⟩ v83 maskBits [147,257] (by decide +kernel)).lower⟩
+
+def half57x1 : Region geometry :=
+  let maskBits : ℕ := 0x880000000000000000000000000000000020000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨-703,5378,12000⟩,v218,maskBits,(half57x0.extend v218 maskBits [391,395] (by decide +kernel)).lower⟩
+
+def half57x2 : Region geometry :=
+  let maskBits : ℕ := 0x880000000000040000000000000000000020000000000000000000000000008000000000000000000000000000000000000
+  ⟨⟨-703,5378,12000⟩,v189,maskBits,(half57x1.extend v189 maskBits [342] (by decide +kernel)).lower⟩
+
+def half57x3 : Region geometry :=
+  let maskBits : ℕ := 0x880000000000040000000000000000000020000000000000000000000000008000000000000000000000000000000000100
+  ⟨⟨-703,5378,12000⟩,v9,maskBits,(half57x2.extend v9 maskBits [8] (by decide +kernel)).lower⟩
+
+def half57x4 : Region geometry :=
+  let maskBits : ℕ := 0x880000080000040000000000000000000020000000000000000000000000008000000000000000000000000000000000100
+  ⟨⟨-703,5378,12000⟩,v201,maskBits,(half57x3.extend v201 maskBits [367] (by decide +kernel)).lower⟩
+
+def half57x5 : Region geometry :=
+  let maskBits : ℕ := 0x880000080000040000800000000000000020000000000000000000000000008000000000000004000000000000000000100
+  ⟨⟨-703,5378,12000⟩,v48,maskBits,(half57x4.extend v48 maskBits [86,323] (by decide +kernel)).lower⟩
+
+def half57x6 : Region geometry :=
+  let maskBits : ℕ := 0x880000080000040001800000000000000020000000000000000000200000008000000000000004000000000000000000100
+  ⟨⟨-703,5378,12000⟩,v179,maskBits,(half57x5.extend v179 maskBits [177,324] (by decide +kernel)).lower⟩
+
+def half57x7 : Region geometry :=
+  let maskBits : ℕ := 0x2800880000080000040001800000000000000020000000000000000000200000008000000000000004000000000000000000100
+  ⟨⟨-703,5378,12000⟩,v227,maskBits,(half57x6.extend v227 maskBits [407,409] (by decide +kernel)).lower⟩
+
+end Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial

@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RationalDynamics
+import Mathlib.Analysis.Complex.Polynomial.Basic
+
+open Polynomial Geometry.Equichordal

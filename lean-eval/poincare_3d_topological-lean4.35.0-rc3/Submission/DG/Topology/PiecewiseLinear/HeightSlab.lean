@@ -1,0 +1,255 @@
+-- Copied from qinz1yang/differential-geometry@fd2f07fb (Apache-2.0; see NOTICE and
+-- LICENSES/differential-geometry/): DifferentialGeometry/Topology/Connected/LevelSet.lean, DifferentialGeometry/Topology/PiecewiseLinear/HeightHalfDisk.lean, DifferentialGeometry/Topology/PiecewiseLinear/HeightSlab.lean.
+-- Changed: module names DifferentialGeometry.* -> Submission.DG.* in imports and `from`; `set_option maxSynthPendingDepth 3` (the library's lakefile option) added; files concatenated in import order, each in its own `section`.
+import Mathlib.Topology.Order.IntermediateValue
+import Submission.DG.Topology.PiecewiseLinear.HeightFiberCircle
+import Submission.DG.Topology.PiecewiseLinear.PlanarSpanningDisk
+import Submission.DG.Topology.PiecewiseLinear.BallReplacement
+
+set_option maxSynthPendingDepth 3
+
+-- ====== begin DifferentialGeometry/Topology/Connected/LevelSet.lean ======
+section
+
+
+open Set
+
+namespace DifferentialGeometry.Topology
+
+variable {X α : Type*} [TopologicalSpace X] [LinearOrder α] [TopologicalSpace α]
+  [OrderClosedTopology α] {S : Set X} {f : X → α} {r : α} {p : X}
+
+theorem connectedComponentIn_sdiff_fiber_eq_inter_lt
+    (hf : ContinuousOn f S) (hconn : IsPreconnected (S ∩ {x | f x < r}))
+    (hp : p ∈ S ∩ {x | f x < r}) :
+    connectedComponentIn (S \ {x | f x = r}) p = S ∩ {x | f x < r} := by
+  have hsub : S ∩ {x | f x < r} ⊆ S \ {x | f x = r} :=
+    fun _ hx => ⟨hx.1, (show f _ < r from hx.2).ne⟩
+  apply Subset.antisymm _ (hconn.subset_connectedComponentIn hp hsub)
+  intro x hx
+  have hxS := connectedComponentIn_subset (S \ {x | f x = r}) p hx
+  refine ⟨hxS.1, ?_⟩
+  change f x < r
+  by_contra h
+  have hpx := mem_connectedComponentIn (hsub hp)
+  obtain ⟨y, hy, hyr⟩ := isPreconnected_connectedComponentIn.intermediate_value hpx hx
+    (hf.mono ((connectedComponentIn_subset _ _).trans sdiff_subset))
+    ⟨(show f p < r from hp.2).le, le_of_not_gt h⟩
+  exact (connectedComponentIn_subset _ _ hy).2 hyr
+
+theorem connectedComponentIn_sdiff_fiber_eq_inter_gt
+    (hf : ContinuousOn f S) (hconn : IsPreconnected (S ∩ {x | r < f x}))
+    (hp : p ∈ S ∩ {x | r < f x}) :
+    connectedComponentIn (S \ {x | f x = r}) p = S ∩ {x | r < f x} := by
+  exact connectedComponentIn_sdiff_fiber_eq_inter_lt (α := αᵒᵈ) hf hconn hp
+
+end DifferentialGeometry.Topology
+end
+-- ====== end DifferentialGeometry/Topology/Connected/LevelSet.lean ======
+
+-- ====== begin DifferentialGeometry/Topology/PiecewiseLinear/HeightHalfDisk.lean ======
+section
+
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem exists_isPLHomeomorphOn_halfSpaces_of_heightIndex_eq_zero
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsPLSphere 2 K.space) (hdimE : Module.finrank ℝ E = 3)
+    (ℓ : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (hinj : InjOn ℓ K.vertices)
+    (hzero : heightIndex K.space ℓ = 0) (r : ℝ)
+    (hbelow : ∃ y ∈ K.space, ℓ y < r) (habove : ∃ z ∈ K.space, r < ℓ z) :
+    ∃ f g : (Fin 3 → ℝ) → E,
+      IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (K.space ∩ {x | ℓ x ≤ r}) ∧
+      IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (K.space ∩ {x | r ≤ ℓ x}) ∧
+      f '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = r} ∧
+      g '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = r} := by
+  have hJ := isPLSphere_one_fiber_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero r hbelow habove
+  obtain ⟨hcllow, hclhigh⟩ := closure_halfSpaces_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero r
+      hbelow habove
+  obtain ⟨hconnlow, hconnhigh⟩ := isPreconnected_halfSpaces_of_heightIndex_eq_zero K hK hdimE ℓ hℓ
+      hinj hzero r
+  obtain ⟨y, hy, hyr⟩ := hbelow
+  obtain ⟨z, hz, hrz⟩ := habove
+  have hdiff : K.space \ (K.space ∩ {x | ℓ x = r}) = K.space \ {x | ℓ x = r} := by
+    ext x
+    simp only [mem_sdiff, mem_inter_iff]
+    tauto
+  obtain ⟨f, hf, hfJ⟩ := hK.exists_isPLHomeomorphOn_closure_connectedComponentIn_sdiff hJ
+    inter_subset_left (show y ∈ K.space \ (K.space ∩ {x | ℓ x = r}) from
+      ⟨hy, fun h => hyr.ne h.2⟩)
+  obtain ⟨g, hg, hgJ⟩ := hK.exists_isPLHomeomorphOn_closure_connectedComponentIn_sdiff hJ
+    inter_subset_left (show z ∈ K.space \ (K.space ∩ {x | ℓ x = r}) from
+      ⟨hz, fun h => hrz.ne h.2.symm⟩)
+  rw [hdiff, Topology.connectedComponentIn_sdiff_fiber_eq_inter_lt ℓ.continuous.continuousOn
+    hconnlow ⟨hy, hyr⟩, hcllow] at hf
+  rw [hdiff, Topology.connectedComponentIn_sdiff_fiber_eq_inter_gt ℓ.continuous.continuousOn
+    hconnhigh ⟨hz, hrz⟩, hclhigh] at hg
+  exact ⟨f, g, hf, hg, hfJ, hgJ⟩
+
+theorem isPLBall_halfSpaces_of_heightIndex_eq_zero
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsPLSphere 2 K.space) (hdimE : Module.finrank ℝ E = 3)
+    (ℓ : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (hinj : InjOn ℓ K.vertices)
+    (hzero : heightIndex K.space ℓ = 0) (r : ℝ)
+    (hbelow : ∃ y ∈ K.space, ℓ y < r) (habove : ∃ z ∈ K.space, r < ℓ z) :
+    IsPLBall 2 (K.space ∩ {x | ℓ x ≤ r}) ∧ IsPLBall 2 (K.space ∩ {x | r ≤ ℓ x}) := by
+  obtain ⟨f, g, hf, hg, -, -⟩ :=
+    exists_isPLHomeomorphOn_halfSpaces_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero r hbelow
+        habove
+  exact ⟨⟨f, hf⟩, ⟨g, hg⟩⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
+-- ====== end DifferentialGeometry/Topology/PiecewiseLinear/HeightHalfDisk.lean ======
+
+-- ====== begin DifferentialGeometry/Topology/PiecewiseLinear/HeightSlab.lean ======
+section
+
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem isPLSphere_slab_of_heightIndex_eq_zero
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsPLSphere 2 K.space) (hdimE : Module.finrank ℝ E = 3)
+    (ℓ : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (hinj : InjOn ℓ K.vertices)
+    (hzero : heightIndex K.space ℓ = 0) {a b : ℝ} (hab : a < b)
+    (hbelow : ∃ y ∈ K.space, ℓ y < a) (habove : ∃ z ∈ K.space, b < ℓ z)
+    {D₀ D₁ : Set E} {g₀ g₁ : (Fin 3 → ℝ) → E}
+    (hg₀ : IsPLHomeomorphOn g₀ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₀)
+    (hg₁ : IsPLHomeomorphOn g₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
+    (hD₀ : D₀ ⊆ {x | ℓ x = a}) (hD₁ : D₁ ⊆ {x | ℓ x = b})
+    (hg₀J : g₀ '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = a})
+    (hg₁J : g₁ '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = b}) :
+    IsPLSphere 2 ((K.space ∩ {x | a ≤ ℓ x ∧ ℓ x ≤ b}) ∪ D₀ ∪ D₁) := by
+  have hbelowb : ∃ y ∈ K.space, ℓ y < b := hbelow.imp fun _ h => ⟨h.1, h.2.trans hab⟩
+  have habovea : ∃ z ∈ K.space, a < ℓ z := habove.imp fun _ h => ⟨h.1, hab.trans h.2⟩
+  obtain ⟨f₀, f₁, hf₀, hf₁, hf₀J, -⟩ :=
+    exists_isPLHomeomorphOn_halfSpaces_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero a hbelow
+        habovea
+  obtain ⟨f₂, f₃, hf₂, hf₃, -, hf₃J⟩ :=
+    exists_isPLHomeomorphOn_halfSpaces_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero b hbelowb
+        habove
+  let A := K.space ∩ {x | a ≤ ℓ x}
+  let B := K.space ∩ {x | ℓ x ≤ a}
+  let C := K.space ∩ {x | b ≤ ℓ x}
+  let P := K.space ∩ {x | a ≤ ℓ x ∧ ℓ x ≤ b}
+  have hJ₀D : K.space ∩ {x | ℓ x = a} ⊆ D₀ := by
+    rw [← hg₀J]
+    rintro _ ⟨x, hx, rfl⟩
+    exact hg₀.bijOn.mapsTo hx.1
+  have hJ₁D : K.space ∩ {x | ℓ x = b} ⊆ D₁ := by
+    rw [← hg₁J]
+    rintro _ ⟨x, hx, rfl⟩
+    exact hg₁.bijOn.mapsTo hx.1
+  have hAB : A ∪ B = K.space := by
+    apply Subset.antisymm (union_subset inter_subset_left inter_subset_left)
+    intro x hx
+    exact (le_total a (ℓ x)).elim (fun h => Or.inl ⟨hx, h⟩) (fun h => Or.inr ⟨hx, h⟩)
+  have hABinter : A ∩ B = K.space ∩ {x | ℓ x = a} := by
+    ext x
+    constructor
+    · rintro ⟨hxA, hxB⟩
+      exact ⟨hxA.1, le_antisymm hxB.2 hxA.2⟩
+    · rintro ⟨hx, hxa⟩
+      have hxa' : ℓ x = a := hxa
+      exact ⟨⟨hx, hxa'.ge⟩, hx, hxa'.le⟩
+  have hAD : A ∩ D₀ = K.space ∩ {x | ℓ x = a} := by
+    ext x
+    constructor
+    · rintro ⟨hxA, hxD⟩
+      exact ⟨hxA.1, hD₀ hxD⟩
+    · rintro ⟨hx, hxa⟩
+      exact ⟨⟨hx, (show ℓ x = a from hxa).ge⟩, hJ₀D ⟨hx, hxa⟩⟩
+  obtain ⟨F, hF, -⟩ := exists_isPLHomeomorphOn_replace_ball
+    (show IsPLBall 2 A from ⟨f₁, hf₁⟩).isPolyhedron hf₀ hg₀ hf₀J hg₀J hABinter hAD
+  have hcap : IsPLSphere 2 (A ∪ D₀) := (hAB.symm ▸ hK).of_isPLHomeomorphOn hF
+  have hP : IsPolyhedron P := by
+    have hpoly := (show IsPLBall 2 A from ⟨f₁, hf₁⟩).isPolyhedron.inter
+      (show IsPLBall 2 (K.space ∩ {x | ℓ x ≤ b}) from ⟨f₂, hf₂⟩).isPolyhedron
+    have heq : A ∩ (K.space ∩ {x | ℓ x ≤ b}) = P := by
+      ext x
+      simp only [A, P, mem_inter_iff, mem_ofPred_eq]
+      tauto
+    exact heq ▸ hpoly
+  have hPC : (P ∪ D₀) ∪ C = A ∪ D₀ := by
+    ext x
+    constructor
+    · rintro ((hxP | hxD) | hxC)
+      · exact Or.inl ⟨hxP.1, hxP.2.1⟩
+      · exact Or.inr hxD
+      · exact Or.inl ⟨hxC.1, hab.le.trans hxC.2⟩
+    · rintro (hxA | hxD)
+      · rcases le_total (ℓ x) b with hle | hge
+        · exact Or.inl (Or.inl ⟨hxA.1, hxA.2, hle⟩)
+        · exact Or.inr ⟨hxA.1, hge⟩
+      · exact Or.inl (Or.inr hxD)
+  have hPCinter : (P ∪ D₀) ∩ C = K.space ∩ {x | ℓ x = b} := by
+    ext x
+    constructor
+    · rintro ⟨hxP | hxD, hxC⟩
+      · exact ⟨hxP.1, le_antisymm hxP.2.2 hxC.2⟩
+      · have hxa := hD₀ hxD
+        have hbx : b ≤ ℓ x := hxC.2
+        change ℓ x = a at hxa
+        exact (hab.not_ge (hxa ▸ hbx)).elim
+    · rintro ⟨hxK, hxb⟩
+      have hxb' : ℓ x = b := hxb
+      exact ⟨Or.inl ⟨hxK, hxb' ▸ hab.le, hxb'.le⟩, hxK, hxb'.ge⟩
+  have hPD : (P ∪ D₀) ∩ D₁ = K.space ∩ {x | ℓ x = b} := by
+    ext x
+    constructor
+    · rintro ⟨hxP | hxD₀, hxD₁⟩
+      · exact ⟨hxP.1, hD₁ hxD₁⟩
+      · exact (hab.ne ((hD₀ hxD₀).symm.trans (hD₁ hxD₁))).elim
+    · rintro ⟨hxK, hxb⟩
+      have hxb' : ℓ x = b := hxb
+      exact ⟨Or.inl ⟨hxK, hxb' ▸ hab.le, hxb'.le⟩, hJ₁D ⟨hxK, hxb⟩⟩
+  obtain ⟨G, hG, -⟩ := exists_isPLHomeomorphOn_replace_ball
+    (hP.union (show IsPLBall 2 D₀ from ⟨g₀, hg₀⟩).isPolyhedron) hf₃ hg₁ hf₃J hg₁J hPCinter hPD
+  exact (hPC.symm ▸ hcap).of_isPLHomeomorphOn hG
+
+theorem exists_isPLSphere_slab_of_heightIndex_eq_zero
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsPLSphere 2 K.space) (hdimE : Module.finrank ℝ E = 3)
+    (ℓ : E →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (hinj : InjOn ℓ K.vertices)
+    (hzero : heightIndex K.space ℓ = 0) {a b : ℝ} (hab : a < b)
+    (hbelow : ∃ y ∈ K.space, ℓ y < a) (habove : ∃ z ∈ K.space, b < ℓ z)
+    {W : Set E} (hW : IsOpen W) (hWconv : Convex ℝ W) (hKW : K.space ⊆ W) :
+    ∃ (D₀ D₁ : Set E) (g₀ g₁ : (Fin 3 → ℝ) → E),
+      IsPLHomeomorphOn g₀ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₀ ∧
+      IsPLHomeomorphOn g₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁ ∧
+      g₀ '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = a} ∧
+      g₁ '' stdSimplexBoundary 2 = K.space ∩ {x | ℓ x = b} ∧
+      D₀ ⊆ W ∩ {x | ℓ x = a} ∧ D₁ ⊆ W ∩ {x | ℓ x = b} ∧
+      IsPLSphere 2 ((K.space ∩ {x | a ≤ ℓ x ∧ ℓ x ≤ b}) ∪ D₀ ∪ D₁) := by
+  have hbelowb : ∃ y ∈ K.space, ℓ y < b := hbelow.imp fun _ h => ⟨h.1, h.2.trans hab⟩
+  have habovea : ∃ z ∈ K.space, a < ℓ z := habove.imp fun _ h => ⟨h.1, hab.trans h.2⟩
+  have hJ₀ := isPLSphere_one_fiber_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero a hbelow
+      habovea
+  have hJ₁ := isPLSphere_one_fiber_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero b hbelowb
+      habove
+  have hlinear : ℓ.toLinearMap ≠ 0 := by
+    intro h
+    apply hℓ
+    ext x
+    exact congrArg (fun f : E →ₗ[ℝ] ℝ => f x) h
+  obtain ⟨D₀, g₀, hg₀, hg₀J, hD₀⟩ := hJ₀.exists_isPLHomeomorphOn_disk_of_subset_fiber hdimE
+    ℓ.toLinearMap hlinear inter_subset_right hW hWconv (inter_subset_left.trans hKW)
+  obtain ⟨D₁, g₁, hg₁, hg₁J, hD₁⟩ := hJ₁.exists_isPLHomeomorphOn_disk_of_subset_fiber hdimE
+    ℓ.toLinearMap hlinear inter_subset_right hW hWconv (inter_subset_left.trans hKW)
+  exact ⟨D₀, D₁, g₀, g₁, hg₀, hg₁, hg₀J, hg₁J, hD₀, hD₁,
+    isPLSphere_slab_of_heightIndex_eq_zero K hK hdimE ℓ hℓ hinj hzero hab hbelow habove hg₀ hg₁
+      (hD₀.trans inter_subset_right) (hD₁.trans inter_subset_right) hg₀J hg₁J⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
+-- ====== end DifferentialGeometry/Topology/PiecewiseLinear/HeightSlab.lean ======

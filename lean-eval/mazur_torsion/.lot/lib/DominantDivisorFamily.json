@@ -1,0 +1,13 @@
+{
+  "name": "DominantDivisorFamily",
+  "module": "Submission.Lib.DominantDivisorFamily",
+  "files": [
+    "Submission/Lib/DominantDivisorFamily.lean"
+  ],
+  "by": "x0109",
+  "gid": "g00196",
+  "from": "here:o051",
+  "purpose": "Smooth covers arising from divisor sums in abelian varieties.",
+  "at": 1795945356.7534394,
+  "sha": "bfaf0bf30598badf569e7d4e679fb8b414bd51f7"
+}

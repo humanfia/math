@@ -1,0 +1,8 @@
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Topology.Homotopy.HomotopyGroup
+
+theorem pi1_circle_mulEquiv_int :
+    Nonempty (HomotopyGroup.Pi 1 Circle (1 : Circle) ≃* Multiplicative ℤ) := by
+  sorry

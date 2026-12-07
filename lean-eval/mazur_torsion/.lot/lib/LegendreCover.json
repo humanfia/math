@@ -1,0 +1,16 @@
+{
+  "name": "LegendreCover",
+  "module": "Submission.Lib.LegendreCover",
+  "files": [
+    "Submission/Lib/LegendreCover.lean",
+    "Submission/Lib/LegendreCover/LegendreFibers.lean",
+    "Submission/Lib/LegendreCover/LegendreJ.lean",
+    "Submission/Lib/LegendreCover/LegendreNormalization.lean"
+  ],
+  "by": "x0179",
+  "gid": "g00253",
+  "from": "here:root",
+  "purpose": "The ordered Legendre cover of the finite j-line and its fibers.",
+  "at": 1795948147.7684367,
+  "sha": "c1fdc33235fe097549192887ccfd864b3a8245f8"
+}

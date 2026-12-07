@@ -1,0 +1,13 @@
+{
+  "name": "CuspDifferentialExpansion",
+  "module": "Submission.Lib.CuspDifferentialExpansion",
+  "files": [
+    "Submission/Lib/CuspDifferentialExpansion.lean"
+  ],
+  "by": "x0090",
+  "gid": "g00107",
+  "from": null,
+  "purpose": "The expansion of an invariant differential along the reciprocal-j chart.",
+  "at": 1795942991.7088928,
+  "sha": "f2d1c35073d6f51f3023a6dbfcd106951f6d6abd"
+}

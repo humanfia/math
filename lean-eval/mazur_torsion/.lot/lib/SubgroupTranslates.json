@@ -1,0 +1,13 @@
+{
+  "name": "SubgroupTranslates",
+  "module": "Submission.Lib.SubgroupTranslates",
+  "files": [
+    "Submission/Lib/SubgroupTranslates.lean"
+  ],
+  "by": "x0123",
+  "gid": "g00170",
+  "from": null,
+  "purpose": "A parameter scheme and flat family for translates of a subgroup scheme.",
+  "at": 1795944533.8598864,
+  "sha": "b110b06904d1e158eb33cc050dfcf97ff651d170"
+}

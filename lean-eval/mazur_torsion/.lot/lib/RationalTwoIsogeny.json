@@ -1,0 +1,14 @@
+{
+  "name": "RationalTwoIsogeny",
+  "module": "Submission.Lib.RationalTwoIsogeny",
+  "files": [
+    "Submission/Lib/RationalTwoIsogeny.lean",
+    "Submission/Lib/RationalTwoIsogeny/Basic.lean"
+  ],
+  "by": "x0001",
+  "gid": "g00006",
+  "from": null,
+  "purpose": "",
+  "at": 1795938949.7828016,
+  "sha": "0a98a751867e231292d73a7cafe8ce9c9faee9b0"
+}

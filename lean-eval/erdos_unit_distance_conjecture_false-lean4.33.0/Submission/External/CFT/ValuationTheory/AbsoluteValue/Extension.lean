@@ -1,0 +1,22 @@
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Topology.UniformSpace.AbsoluteValue
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+set_option linter.style.haveILetI false
+set_option linter.unnecessarySeqFocus false
+
+/-!
+# Extensions of absolute values
+
+A reusable predicate for exact extension along an algebra map.
+-/
+namespace AbsoluteValue
+/-- The target absolute value agrees with the base absolute value along the algebra map. -/
+def Extends {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (v : AbsoluteValue K ℝ) (w : AbsoluteValue L ℝ) : Prop :=
+  ∀ x : K, w (algebraMap K L x) = v x
+
+end AbsoluteValue

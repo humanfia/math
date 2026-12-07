@@ -1,0 +1,15 @@
+{
+  "name": "AbelianQuotientPoints",
+  "module": "Submission.Lib.AbelianQuotientPoints",
+  "files": [
+    "Submission/Lib/AbelianQuotientPoints.lean",
+    "Submission/Lib/AbelianQuotientPoints/PointFiniteness.lean",
+    "Submission/Lib/AbelianQuotientPoints/TraceLift.lean"
+  ],
+  "by": "x0169",
+  "gid": "g00238",
+  "from": "here:o087",
+  "purpose": "Finiteness of rational points passes to abelian variety quotients.",
+  "at": 1795946893.1493278,
+  "sha": "12070a39a192220b2035f9221ae852994d05dfb1"
+}

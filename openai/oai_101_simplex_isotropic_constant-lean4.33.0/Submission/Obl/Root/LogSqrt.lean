@@ -1,0 +1,7 @@
+import Submission.Lib.ScalarLog.Sqrt
+
+namespace Submission.Obl.Root.LogSqrt
+
+export Submission.Lib.ScalarLog (logMinorant hasDerivAt_log_sub_minorant logMinorant_le_log certificatePoly certificatePoly_nonneg log_sqrt_aux scalar_log_sqrt_bound scalar_log_sqrt_ratio_bound scalar_log_sqrt_absorption)
+
+end Submission.Obl.Root.LogSqrt

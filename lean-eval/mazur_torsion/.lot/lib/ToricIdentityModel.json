@@ -1,0 +1,13 @@
+{
+  "name": "ToricIdentityModel",
+  "module": "Submission.Lib.ToricIdentityModel",
+  "files": [
+    "Submission/Lib/ToricIdentityModel.lean"
+  ],
+  "by": "x0224",
+  "gid": "g00314",
+  "from": "here:o098",
+  "purpose": "A marked smooth group over a local trait whose closed fiber is a split torus.",
+  "at": 1795965386.737727,
+  "sha": "4f6d155a54e4668bf7277f4da6d29b9c50ae4f3a"
+}

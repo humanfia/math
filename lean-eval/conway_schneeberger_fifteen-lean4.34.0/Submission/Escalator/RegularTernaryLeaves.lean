@@ -1,0 +1,496 @@
+import Submission.Escalator.RemainingLeaves
+
+open LeanEval.NumberTheory.ConwaySchneebergerFifteenProblem
+
+namespace Submission.Escalator
+
+open Submission.Helpers
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+private def oneOneThreeBadResidue (value : ℕ) : Prop :=
+  value = 0 ∨ value = 54 ∨ value % 9 = 6
+
+private instance (value : ℕ) : Decidable (oneOneThreeBadResidue value) := by
+  unfold oneOneThreeBadResidue
+  infer_instance
+
+private theorem oneOneThree_exception_bad_residue {m : ℕ}
+    (hm : IsOneOneThreeException m) : oneOneThreeBadResidue (m % 81) := by
+  obtain ⟨a, k, rfl⟩ := hm
+  cases a with
+  | zero =>
+      right
+      right
+      simp
+  | succ a =>
+      cases a with
+      | zero =>
+          right
+          left
+          simp [pow_succ]
+          omega
+      | succ a =>
+          left
+          apply Nat.dvd_iff_mod_eq_zero.mp
+          refine ⟨9 ^ a * (9 * k + 6), ?_⟩
+          simp [pow_succ]
+          ring
+
+private theorem oneOneThree_subtractor_selector :
+    ∀ u c : Fin 81, u.val % 9 = 6 → c.val % 9 ≠ 0 →
+      ¬ oneOneThreeBadResidue ((u.val + 81 - c.val) % 81) ∨
+      ¬ oneOneThreeBadResidue ((u.val + 4 * 81 - 4 * c.val) % 81) ∨
+      ¬ oneOneThreeBadResidue ((u.val + 16 * 81 - 16 * c.val) % 81) := by
+  set_option maxRecDepth 100000 in
+    decide
+
+private theorem sub_mul_mod_eq (modulus multiplier m complement : ℕ)
+    (hmodulus : 0 < modulus) (hlt : multiplier * complement ≤ m) :
+    (m - multiplier * complement) % modulus =
+      (m % modulus + multiplier * modulus - multiplier * (complement % modulus)) % modulus := by
+  have hm : m ≡ m % modulus + multiplier * modulus [MOD modulus] := by
+    simp [Nat.ModEq]
+  have hc : multiplier * complement ≡ multiplier * (complement % modulus) [MOD modulus] := by
+    simp [Nat.ModEq]
+  have hresidue :
+      multiplier * (complement % modulus) ≤ m % modulus + multiplier * modulus := by
+    have hle : complement % modulus ≤ modulus := (Nat.mod_lt complement hmodulus).le
+    have hmul := Nat.mul_le_mul_left multiplier hle
+    omega
+  have hres := Nat.ModEq.sub hlt hresidue hm hc
+  exact hres
+
+private theorem oneOneThree_exists_good_subtractor {m complement : ℕ}
+    (hsquarefree : Squarefree m) (hm : IsOneOneThreeException m)
+    (hcomplement : complement % 9 ≠ 0) (hlt : 16 * complement < m) :
+    ¬ IsOneOneThreeException (m - complement) ∨
+      ¬ IsOneOneThreeException (m - 4 * complement) ∨
+      ¬ IsOneOneThreeException (m - 16 * complement) := by
+  have hm9 := squarefree_oneOneThree_exception_mod_nine hsquarefree hm
+  have hu9 : (m % 81) % 9 = 6 := by
+    rw [Nat.mod_mod_of_dvd m (by norm_num : 9 ∣ 81)]
+    exact hm9
+  have hc9 : (complement % 81) % 9 ≠ 0 := by
+    rw [Nat.mod_mod_of_dvd complement (by norm_num : 9 ∣ 81)]
+    exact hcomplement
+  have hselect := oneOneThree_subtractor_selector
+    ⟨m % 81, Nat.mod_lt _ (by norm_num)⟩
+    ⟨complement % 81, Nat.mod_lt _ (by norm_num)⟩ hu9 hc9
+  rcases hselect with hselect | hselect | hselect
+  · left
+    intro hexception
+    have hbad := oneOneThree_exception_bad_residue hexception
+    apply hselect
+    convert hbad using 1
+    simpa using (sub_mul_mod_eq 81 1 m complement (by norm_num) (by omega)).symm
+  · right
+    left
+    intro hexception
+    have hbad := oneOneThree_exception_bad_residue hexception
+    apply hselect
+    convert hbad using 1
+    simpa using (sub_mul_mod_eq 81 4 m complement (by norm_num) (by omega)).symm
+  · right
+    right
+    intro hexception
+    have hbad := oneOneThree_exception_bad_residue hexception
+    apply hselect
+    convert hbad using 1
+    simpa using (sub_mul_mod_eq 81 16 m complement (by norm_num) hlt.le).symm
+
+private def oneTwoFiveBadResidue (value : ℕ) : Prop :=
+  value = 0 ∨ value = 10 ∨ value = 15
+
+private instance (value : ℕ) : Decidable (oneTwoFiveBadResidue value) := by
+  unfold oneTwoFiveBadResidue
+  infer_instance
+
+private theorem oneTwoFive_exception_bad_residue {m : ℕ}
+    (hm : IsOneTwoFiveException m) : oneTwoFiveBadResidue (m % 25) := by
+  obtain ⟨a, k, hm | hm⟩ := hm
+  · subst m
+    cases a with
+    | zero =>
+        right
+        left
+        simp
+    | succ a =>
+        left
+        apply Nat.dvd_iff_mod_eq_zero.mp
+        refine ⟨25 ^ a * (25 * k + 10), ?_⟩
+        simp [pow_succ]
+        ring
+  · subst m
+    cases a with
+    | zero =>
+        right
+        right
+        simp
+    | succ a =>
+        left
+        apply Nat.dvd_iff_mod_eq_zero.mp
+        refine ⟨25 ^ a * (25 * k + 15), ?_⟩
+        simp [pow_succ]
+        ring
+
+private theorem oneTwoFive_subtractor_selector :
+    ∀ u c : Fin 25, (u.val = 10 ∨ u.val = 15) → c.val ≠ 0 →
+      ¬ oneTwoFiveBadResidue ((u.val + 25 - c.val) % 25) ∨
+      ¬ oneTwoFiveBadResidue ((u.val + 4 * 25 - 4 * c.val) % 25) := by
+  decide
+
+theorem oneTwoFive_exists_good_subtractor {m complement : ℕ}
+    (hsquarefree : Squarefree m) (hm : IsOneTwoFiveException m)
+    (hcomplement : complement % 25 ≠ 0) (hlt : 4 * complement < m) :
+    ¬ IsOneTwoFiveException (m - complement) ∨
+      ¬ IsOneTwoFiveException (m - 4 * complement) := by
+  have hm25 := squarefree_oneTwoFive_exception_mod_twentyFive hsquarefree hm
+  have hu25 : m % 25 = 10 ∨ m % 25 = 15 := hm25
+  have hc25 : complement % 25 ≠ 0 := hcomplement
+  have hselect := oneTwoFive_subtractor_selector
+    ⟨m % 25, Nat.mod_lt _ (by norm_num)⟩
+    ⟨complement % 25, Nat.mod_lt _ (by norm_num)⟩ hu25 hc25
+  rcases hselect with hselect | hselect
+  · left
+    intro hexception
+    have hbad := oneTwoFive_exception_bad_residue hexception
+    apply hselect
+    convert hbad using 1
+    simpa using (sub_mul_mod_eq 25 1 m complement (by norm_num) (by omega)).symm
+  · right
+    intro hexception
+    have hbad := oneTwoFive_exception_bad_residue hexception
+    apply hselect
+    convert hbad using 1
+    simpa using (sub_mul_mod_eq 25 4 m complement (by norm_num) hlt.le).symm
+
+inductive RegularTernaryKind
+  | oneOneThree
+  | oneTwoFive
+  deriving DecidableEq, Repr
+
+def RegularTernaryKind.form : RegularTernaryKind → Matrix (Fin 3) (Fin 3) ℤ
+  | .oneOneThree => oneOneThreeTernaryForm
+  | .oneTwoFive => oneTwoFiveTernaryForm
+
+def RegularTernaryKind.IsException : RegularTernaryKind → ℕ → Prop
+  | .oneOneThree => IsOneOneThreeException
+  | .oneTwoFive => IsOneTwoFiveException
+
+def RegularTernaryKind.badResidue : RegularTernaryKind → ℕ → Prop
+  | .oneOneThree, m => m % 9 = 6
+  | .oneTwoFive, m => m % 25 = 10 ∨ m % 25 = 15
+
+instance instDecidableRegularTernaryKindBadResidue
+    (kind : RegularTernaryKind) (m : ℕ) : Decidable (kind.badResidue m) := by
+  cases kind <;> simp only [RegularTernaryKind.badResidue] <;> infer_instance
+
+def RegularTernaryKind.modulus : RegularTernaryKind → ℕ
+  | .oneOneThree => 9
+  | .oneTwoFive => 25
+
+def RegularTernaryKind.maxSquare : RegularTernaryKind → ℕ
+  | .oneOneThree => 16
+  | .oneTwoFive => 4
+
+def RegularTernaryKind.extendedForm (kind : RegularTernaryKind) (complement : ℕ) :
+    Matrix (Fin 4) (Fin 4) ℤ :=
+  !![kind.form 0 0, kind.form 0 1, kind.form 0 2, 0;
+     kind.form 1 0, kind.form 1 1, kind.form 1 2, 0;
+     kind.form 2 0, kind.form 2 1, kind.form 2 2, 0;
+     0, 0, 0, complement]
+
+theorem evalQ_regularExtendedForm (kind : RegularTernaryKind) (complement : ℕ)
+    (x : Fin 4 → ℤ) :
+    evalQ (kind.extendedForm complement) x =
+      evalQ kind.form ![x 0, x 1, x 2] + complement * x 3 ^ 2 := by
+  cases kind <;>
+    simp [RegularTernaryKind.extendedForm, RegularTernaryKind.form,
+      oneOneThreeTernaryForm, oneTwoFiveTernaryForm, evalQ,
+      Fin.sum_univ_four, Fin.sum_univ_three, pow_two] <;> ring
+
+structure RegularLeafCertificate where
+  node : TernaryEscalatorCertificate
+  kind : RegularTernaryKind
+  basisCode : ℕ
+  orthogonalCode : ℕ
+  complement : ℕ
+  smallValues : List ℕ
+  smallCodes : List ℕ
+  deriving Repr
+
+def RegularLeafCertificate.bound (certificate : RegularLeafCertificate) : ℕ :=
+  certificate.kind.maxSquare * certificate.complement
+
+def RegularLeafCertificate.expectedSmallValues (certificate : RegularLeafCertificate) : List ℕ :=
+  (List.range (certificate.bound + 1)).filter
+    (fun m => 0 < m ∧ certificate.kind.badResidue m)
+
+def RegularLeafCertificate.IsValid (certificate : RegularLeafCertificate) : Prop :=
+  gram certificate.node.quaternaryForm
+      (easyCombinedBasis certificate.basisCode certificate.orthogonalCode) =
+        certificate.kind.extendedForm certificate.complement ∧
+    certificate.smallValues = certificate.expectedSmallValues ∧
+    List.Forall₂
+      (fun (m : ℕ) code =>
+        evalQ certificate.node.quaternaryForm (easyRepresentationVector code) = (m : ℤ))
+      certificate.smallValues certificate.smallCodes ∧
+    certificate.complement % certificate.kind.modulus ≠ 0
+
+instance instDecidableRegularLeafCertificateIsValid
+    (certificate : RegularLeafCertificate) : Decidable certificate.IsValid := by
+  unfold RegularLeafCertificate.IsValid
+  infer_instance
+
+theorem RegularLeafCertificate.represents_parent
+    (certificate : RegularLeafCertificate) (hvalid : certificate.IsValid) {m : ℕ}
+    (hrep : Represents certificate.kind.form (m : ℤ)) :
+    Represents certificate.node.quaternaryForm (m : ℤ) := by
+  obtain ⟨x, hx⟩ := hrep
+  have heta : ![x 0, x 1, x 2] = x := by
+    funext i
+    fin_cases i <;> rfl
+  have hextended :
+      Represents (certificate.kind.extendedForm certificate.complement) (m : ℤ) := by
+    refine ⟨![x 0, x 1, x 2, 0], ?_⟩
+    rw [evalQ_regularExtendedForm]
+    simp [heta, hx]
+  rw [← hvalid.1] at hextended
+  exact represents_of_gram hextended
+
+theorem RegularLeafCertificate.represents_of_subtract
+    (certificate : RegularLeafCertificate) (hvalid : certificate.IsValid)
+    (m t : ℕ) (hlt : certificate.complement * t ^ 2 < m)
+    (hrep : Represents certificate.kind.form
+      ((m - certificate.complement * t ^ 2 : ℕ) : ℤ)) :
+    Represents certificate.node.quaternaryForm (m : ℤ) := by
+  obtain ⟨x, hx⟩ := hrep
+  have heta : ![x 0, x 1, x 2] = x := by
+    funext i
+    fin_cases i <;> rfl
+  have hextended :
+      Represents (certificate.kind.extendedForm certificate.complement) (m : ℤ) := by
+    refine ⟨![x 0, x 1, x 2, t], ?_⟩
+    rw [evalQ_regularExtendedForm]
+    simp [heta, hx]
+    exact_mod_cast Nat.sub_add_cancel hlt.le
+  rw [← hvalid.1] at hextended
+  exact represents_of_gram hextended
+
+theorem RegularLeafCertificate.represents_small
+    (certificate : RegularLeafCertificate) (hvalid : certificate.IsValid)
+    (m : ℕ) (hmpos : 0 < m) (_hsquarefree : Squarefree m)
+    (hbad : certificate.kind.badResidue m) (hmle : m ≤ certificate.bound) :
+    Represents certificate.node.quaternaryForm (m : ℤ) := by
+  have hmemExpected : m ∈ certificate.expectedSmallValues := by
+    unfold RegularLeafCertificate.expectedSmallValues
+    simp only [List.mem_filter, List.mem_range]
+    exact ⟨by omega, decide_eq_true ⟨hmpos, hbad⟩⟩
+  have hmem : m ∈ certificate.smallValues := by
+    rw [hvalid.2.1]
+    exact hmemExpected
+  obtain ⟨code, hcode⟩ := exists_right_of_forall₂ hvalid.2.2.1 hmem
+  exact ⟨easyRepresentationVector code, hcode⟩
+
+def RegularTernaryKind.RepresentsNonexceptions (kind : RegularTernaryKind) : Prop :=
+  ∀ m : ℕ, ¬ kind.IsException m → Represents kind.form (m : ℤ)
+
+theorem RegularLeafCertificate.universal
+    (certificate : RegularLeafCertificate) (hvalid : certificate.IsValid)
+    (hregular : certificate.kind.RepresentsNonexceptions) :
+    IsUniversal certificate.node.quaternaryForm := by
+  by_contra hU
+  let m := truant certificate.node.quaternaryForm hU
+  have hmpos : 0 < m := truant_pos hU
+  have hsquarefree : Squarefree m := truant_squarefree hU
+  have hnotParent : ¬ Represents certificate.kind.form (m : ℤ) := by
+    intro hrep
+    exact truant_not_represents hU (certificate.represents_parent hvalid hrep)
+  have hexception : certificate.kind.IsException m := by
+    by_contra hnot
+    exact hnotParent (hregular m hnot)
+  have hbad : certificate.kind.badResidue m := by
+    cases hkind : certificate.kind with
+    | oneOneThree =>
+        simpa [hkind, RegularTernaryKind.badResidue] using
+          squarefree_oneOneThree_exception_mod_nine hsquarefree
+            (by simpa [hkind, RegularTernaryKind.IsException] using hexception)
+    | oneTwoFive =>
+        simpa [hkind, RegularTernaryKind.badResidue] using
+          squarefree_oneTwoFive_exception_mod_twentyFive hsquarefree
+            (by simpa [hkind, RegularTernaryKind.IsException] using hexception)
+  by_cases hmle : m ≤ certificate.bound
+  · exact truant_not_represents hU
+      (certificate.represents_small hvalid m hmpos hsquarefree hbad hmle)
+  have hbound : certificate.bound < m := Nat.lt_of_not_ge hmle
+  cases hkind : certificate.kind with
+  | oneOneThree =>
+      have hgood := oneOneThree_exists_good_subtractor hsquarefree
+        (by simpa [hkind, RegularTernaryKind.IsException] using hexception)
+        (by simpa [RegularLeafCertificate.IsValid, hkind, RegularTernaryKind.modulus] using hvalid.2.2.2)
+        (by simpa [RegularLeafCertificate.bound, hkind, RegularTernaryKind.maxSquare,
+          Nat.mul_comm] using hbound)
+      rcases hgood with hgood | hgood | hgood
+      · apply truant_not_represents hU
+        apply certificate.represents_of_subtract hvalid m 1
+        · have hlarge : 16 * certificate.complement < m := by
+            simpa [RegularLeafCertificate.bound, hkind,
+              RegularTernaryKind.maxSquare] using hbound
+          have : certificate.complement < m := by omega
+          simpa [pow_two] using this
+        · apply hregular
+          simpa [hkind, RegularTernaryKind.IsException] using hgood
+      · apply truant_not_represents hU
+        apply certificate.represents_of_subtract hvalid m 2
+        · have hlarge : 16 * certificate.complement < m := by
+            simpa [RegularLeafCertificate.bound, hkind,
+              RegularTernaryKind.maxSquare] using hbound
+          have : certificate.complement * 4 < m := by omega
+          simpa [pow_two] using this
+        · apply hregular
+          simpa [hkind, RegularTernaryKind.IsException, Nat.mul_comm] using hgood
+      · apply truant_not_represents hU
+        apply certificate.represents_of_subtract hvalid m 4
+        · simpa [pow_two, RegularLeafCertificate.bound, hkind,
+            RegularTernaryKind.maxSquare, Nat.mul_comm] using hbound
+        · apply hregular
+          simpa [hkind, RegularTernaryKind.IsException, Nat.mul_comm] using hgood
+  | oneTwoFive =>
+      have hgood := oneTwoFive_exists_good_subtractor hsquarefree
+        (by simpa [hkind, RegularTernaryKind.IsException] using hexception)
+        (by simpa [RegularLeafCertificate.IsValid, hkind, RegularTernaryKind.modulus] using hvalid.2.2.2)
+        (by simpa [RegularLeafCertificate.bound, hkind, RegularTernaryKind.maxSquare,
+          Nat.mul_comm] using hbound)
+      rcases hgood with hgood | hgood
+      · apply truant_not_represents hU
+        apply certificate.represents_of_subtract hvalid m 1
+        · have hlarge : 4 * certificate.complement < m := by
+            simpa [RegularLeafCertificate.bound, hkind,
+              RegularTernaryKind.maxSquare] using hbound
+          have : certificate.complement < m := by omega
+          simpa [pow_two] using this
+        · apply hregular
+          simpa [hkind, RegularTernaryKind.IsException] using hgood
+      · apply truant_not_represents hU
+        apply certificate.represents_of_subtract hvalid m 2
+        · simpa [pow_two, RegularLeafCertificate.bound, hkind,
+            RegularTernaryKind.maxSquare, Nat.mul_comm] using hbound
+        · apply hregular
+          simpa [hkind, RegularTernaryKind.IsException, Nat.mul_comm] using hgood
+
+
+def oneOneThreeLeafCertificates : List RegularLeafCertificate :=
+[
+  ⟨⟨17, 1, 3, 6, 2, 0, 0⟩, .oneOneThree, 112301561, 486238, 51, [6, 15, 24, 33, 42, 51, 60, 69, 78, 87, 96, 105, 114, 123, 132, 141, 150, 159, 168, 177, 186, 195, 204, 213, 222, 231, 240, 249, 258, 267, 276, 285, 294, 303, 312, 321, 330, 339, 348, 357, 366, 375, 384, 393, 402, 411, 420, 429, 438, 447, 456, 465, 474, 483, 492, 501, 510, 519, 528, 537, 546, 555, 564, 573, 582, 591, 600, 609, 618, 627, 636, 645, 654, 663, 672, 681, 690, 699, 708, 717, 726, 735, 744, 753, 762, 771, 780, 789, 798, 807, 816], [136314751, 136314364, 140590973, 140590844, 136313977, 140574074, 136297207, 136297210, 140573815, 136313590, 140573687, 142737017, 140573557, 136280180, 136296691, 136296694, 136313203, 140573300, 142736630, 140589812, 136313209, 136279794, 140589683, 134133103, 136279665, 136312816, 140572913, 142736243, 134166130, 136296046, 136296049, 142719473, 136279409, 140572654, 136279277, 142719345, 136312429, 140572526, 142735856, 134165743, 136312435, 140572396, 136279019, 142719087, 136245869, 136295530, 136295533, 142718957, 136278893, 136312042, 140572139, 142735469, 134165356, 136312048, 140588651, 142685547, 136278633, 134148585, 134131942, 140588522, 136245349, 136278504, 134148456, 134131813, 136311655, 140571752, 142735082, 134164969, 136311661, 144881770, 136294885, 136294888, 142718312, 136278248, 140538341, 142685029, 140571493, 136278116, 142718184, 136228322, 140538213, 136311268, 140571365, 142734695, 134164582, 136311274, 144881383, 142684773, 140571235, 136277858, 142717926]⟩,
+  ⟨⟨18, 1, 3, 6, 0, 0, 0⟩, .oneOneThree, 112301561, 557023, 6, [6, 15, 24, 33, 42, 51, 60, 69, 78, 87, 96], [136314751, 136314364, 136314367, 134167675, 136313977, 136313980, 134167288, 136264054, 136264057, 136313590, 136313593]⟩,
+  ⟨⟨8, 1, 3, 3, 2, 0, 0⟩, .oneOneThree, 112301561, 486238, 24, [6, 15, 24, 33, 42, 51, 60, 69, 78, 87, 96, 105, 114, 123, 132, 141, 150, 159, 168, 177, 186, 195, 204, 213, 222, 231, 240, 249, 258, 267, 276, 285, 294, 303, 312, 321, 330, 339, 348, 357, 366, 375, 384], [140591360, 140574589, 136297594, 136297465, 142720892, 140574075, 140573944, 140590457, 140590590, 136280439, 140573688, 140590199, 140557048, 136280181, 140573428, 136280051, 140590074, 140573301, 140556658, 136296433, 142719860, 144833395, 136296304, 142719731, 142686580, 136279667, 140572914, 140556271, 140556274, 140572783, 136279406, 140589429, 140589296, 140539503, 136279278, 134132587, 134132590, 140572527, 140555884, 140555887, 140589038, 144832621, 136279020]⟩,
+  ⟨⟨9, 1, 3, 3, 0, 0, 0⟩, .oneOneThree, 112301561, 557023, 3, [6, 15, 24, 33, 42], [136298110, 136297723, 136281082, 134134393, 136297336]⟩,
+  ⟨⟨11, 1, 3, 4, 2, 0, 0⟩, .oneOneThree, 112301561, 486238, 33, [6, 15, 24, 33, 42, 51, 60, 69, 78, 87, 96, 105, 114, 123, 132, 141, 150, 159, 168, 177, 186, 195, 204, 213, 222, 231, 240, 249, 258, 267, 276, 285, 294, 303, 312, 321, 330, 339, 348, 357, 366, 375, 384, 393, 402, 411, 420, 429, 438, 447, 456, 465, 474, 483, 492, 501, 510, 519, 528], [140591359, 140591102, 136314237, 136314108, 140590715, 142737403, 136280697, 140590456, 140590459, 140590328, 142737016, 140590198, 140590201, 134150131, 142703606, 136280050, 140589941, 142736629, 136279923, 136313076, 134166386, 140556530, 136312947, 134166257, 140556401, 140589554, 142736242, 136279536, 144882931, 144882934, 136279405, 140556144, 140589295, 140589298, 134149228, 142702703, 140589167, 142735855, 136279149, 144882544, 140589037, 140589040, 134148970, 142702445, 136262379, 140555760, 136278889, 140555628, 136262249, 140588780, 142735468, 136278762, 144882157, 144882160, 136311915, 134165225, 140555369, 142702059, 140538727]⟩,
+  ⟨⟨12, 1, 3, 4, 0, 0, 0⟩, .oneOneThree, 112301561, 557023, 4, [6, 15, 24, 33, 42, 51, 60], [136314623, 136297854, 136297595, 136297466, 136280825, 136264314, 136297209]⟩,
+  ⟨⟨14, 1, 3, 5, 2, 0, 0⟩, .oneOneThree, 112301561, 486238, 42, [6, 15, 24, 33, 42, 51, 60, 69, 78, 87, 96, 105, 114, 123, 132, 141, 150, 159, 168, 177, 186, 195, 204, 213, 222, 231, 240, 249, 258, 267, 276, 285, 294, 303, 312, 321, 330, 339, 348, 357, 366, 375, 384, 393, 402, 411, 420, 429, 438, 447, 456, 465, 474, 483, 492, 501, 510, 519, 528, 537, 546, 555, 564, 573, 582, 591, 600, 609, 618, 627, 636, 645, 654, 663, 672], [136314622, 140591101, 140591104, 140574333, 140590714, 140590717, 136297208, 136313719, 140573816, 140590327, 140590330, 136313461, 140573558, 142736889, 136296692, 142736759, 140589940, 140589943, 142719988, 142719991, 140573172, 140556529, 140556532, 140573043, 140556400, 140589553, 140589556, 142719601, 142719604, 136296047, 142736114, 140572787, 136312558, 140572655, 142735986, 136246125, 140589166, 140589169, 142719214, 142719217, 136312300, 140572397, 142735728, 144832621, 134132330, 136295531, 142735598, 140572271, 136262248, 140588779, 140588782, 142718827, 142718830, 136262121, 140555502, 140572011, 140555368, 140555371, 142702060, 142685417, 140571882, 140555239, 140555242, 142701931, 140588392, 140588395, 142718440, 142718443, 136261734, 140555115, 136294886, 142734953, 140571626, 136261603, 136261606]⟩,
+  ⟨⟨15, 1, 3, 5, 0, 0, 0⟩, .oneOneThree, 112301561, 557023, 5, [6, 15, 24, 33, 42, 51, 60, 69, 78], [136314622, 136314365, 136297594, 136297465, 136313978, 136280827, 134150648, 136313719, 136313722]⟩
+]
+
+def oneTwoFiveLeafCertificates : List RegularLeafCertificate :=
+[
+  ⟨⟨72, 2, 5, 8, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 180, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715], [136314622, 140591361, 136297723, 136314235, 140590844, 136297598, 140590716, 136297337, 136313850, 136297207, 136280567, 136313721, 134167030, 136280438, 140557178, 142703866, 140590199, 142703734, 140540405, 136280181, 136296692, 136263538, 144850296, 134166647, 134133361, 140540147, 134133366, 136279925, 140540017, 140556664, 140540022, 136279796, 136296305, 140556535, 140539893, 134166260, 140589554, 140539760, 134132979, 136279536, 142669808, 136262893, 144849651, 136262898, 134166002, 142702831, 140539502, 136312560, 134165869, 136279277, 140556017, 142702705, 136312431, 136295788, 136279148, 140555885, 142702576, 144816109]⟩,
+  ⟨⟨77, 2, 5, 9, 4, 2, 0⟩, .oneTwoFive, 112301561, 238111, 770, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865, 1885, 1890, 1910, 1915, 1935, 1940, 1960, 1965, 1985, 1990, 2010, 2015, 2035, 2040, 2060, 2065, 2085, 2090, 2110, 2115, 2135, 2140, 2160, 2165, 2185, 2190, 2210, 2215, 2235, 2240, 2260, 2265, 2285, 2290, 2310, 2315, 2335, 2340, 2360, 2365, 2385, 2390, 2410, 2415, 2435, 2440, 2460, 2465, 2485, 2490, 2510, 2515, 2535, 2540, 2560, 2565, 2585, 2590, 2610, 2615, 2635, 2640, 2660, 2665, 2685, 2690, 2710, 2715, 2735, 2740, 2760, 2765, 2785, 2790, 2810, 2815, 2835, 2840, 2860, 2865, 2885, 2890, 2910, 2915, 2935, 2940, 2960, 2965, 2985, 2990, 3010, 3015, 3035, 3040, 3060, 3065], [140591359, 140591231, 140590973, 142737791, 142721022, 140574204, 140574075, 140574076, 142720633, 142753918, 140557306, 142720506, 142737017, 140573686, 144867064, 140590198, 140573560, 140590203, 142736760, 142736761, 142686968, 140606716, 140573299, 140589944, 140556660, 140556661, 142719862, 142686710, 142769787, 140639738, 140573041, 140589686, 140556402, 140556403, 144882932, 142769525, 147046396, 140606200, 142736115, 140589424, 144849522, 144849523, 140522990, 142653172, 142769267, 140572654, 140639220, 144832751, 142735856, 144882545, 142669422, 147012594, 142685932, 146979311, 144865774, 142719087, 144865779, 146995824, 140555758, 151272688, 142718956, 142752241, 146995695, 146995696, 149142382, 142652522, 142735470, 142735471, 142718966, 140572140, 144832238, 146978927, 144882028, 142752118, 144848749, 147012080, 147012082, 142685417, 146962155, 146962156, 144848617, 146995306, 146978666, 146995311, 142751992, 144898548, 144865129, 142735082, 146995180, 140588393, 142652006, 142685158, 142718448, 146961899, 144898284, 144848359, 146978407, 144848364, 142685030, 146961767, 142651882, 151221991, 146994919, 144848232, 144831590, 140521700, 144848237, 146978284, 151221865, 142751473, 144798307, 144848103, 144831461, 142718058, 146961510, 146961511, 142818036, 140504929, 146994661, 144847972, 146994666, 144847977, 146928230, 142684642, 142717932, 151254759, 144864484, 144897767, 146977891, 142717798, 146977896, 146961251, 142651366, 140637672, 144831210, 144814567, 144847714, 140554472, 144847719, 151304424, 147077610, 146961125, 149091169, 153417830, 147010917, 146994274, 146977634, 146994279, 142750960, 144830948, 144830950, 144847593, 151237729, 151254376, 151237734, 147010790, 142717408, 151287525, 146960865, 146960866, 153417572, 146927718, 153400933, 151237604, 151237606, 144897252, 146927585, 146977379, 146977381, 151254114, 144814048, 142584540, 151254119, 140637158, 146993889, 146993890, 151287268, 144913765, 151204190, 147077094, 142683868, 151237343, 142683873, 153384032, 149140447, 146993760, 149140452, 142817000, 146960477, 153450466, 149090524, 151237213, 149090529, 151237218, 151220574, 147010272, 151303650, 146976989, 147010277, 151253726, 153466980, 153400415, 142633816, 146877404, 155563748, 151220445, 146927067, 147010145, 144846813, 144846814, 146960220, 146960221, 155497182, 144830176, 140570074, 151236961, 153367003, 142666842, 144879965, 151270108, 146976734, 151253469, 142716637, 153416802, 153383516, 144813403, 155497058, 151270118, 155530208, 146926809, 144863194, 146976601, 144863199, 146976606, 151236698, 142650076, 155546717, 153383390, 153383392, 153366747, 149139802, 155513434, 149139807, 146976472, 147043042, 151253213]⟩,
+  ⟨⟨32, 2, 4, 5, 4, 0, 0⟩, .oneTwoFive, 161129686, 668101, 80, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315], [138444672, 140574718, 138427772, 138444285, 142687996, 140557692, 140574073, 138410874, 140557435, 138427256, 138410615, 138394104, 142703863, 138410486, 140540535, 140540536, 142703738, 140540404, 138393718, 138410229, 142653944, 138393587, 140523634, 142703480, 140573302, 138393460]⟩,
+  ⟨⟨78, 2, 5, 8, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 195, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765], [136314622, 136298110, 136314367, 136314235, 140574333, 136297465, 142721023, 140574206, 140590586, 136313851, 142737276, 140590457, 136280437, 142737147, 136280442, 140573688, 140557046, 136296820, 140573693, 140573561, 136263539, 142703605, 134133495, 140556788, 136263412, 140589944, 140556658, 134116723, 140556663, 140589815, 140556529, 140523510, 140556534, 134149750, 136246511, 140556401, 136263025, 136296175, 134116335, 140572916, 136262894, 142702960, 134132850, 140572785, 140556143, 142719475, 140572790, 140589296, 136279276, 142735986, 136279281, 134099434, 140589167, 136312432, 142735857, 134149100, 140522734, 142669420, 132002412, 132002413, 136245869, 140522739]⟩,
+  ⟨⟨52, 2, 5, 6, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 130, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515], [140591360, 140591230, 140574592, 140590973, 136314108, 136297465, 136280825, 140574073, 136280697, 140557434, 140590456, 136313854, 142720506, 142720507, 140590331, 142720375, 136313463, 136296820, 136280180, 140556917, 140573428, 140590073, 140556789, 140556790, 140573301, 140573302, 144883318, 131986672, 140573172, 140573173, 144883189, 136246639, 140573041, 140589686, 140556402, 140556403, 136312818, 136296175, 136279535, 140556272, 134132845, 144816498]⟩,
+  ⟨⟨80, 2, 5, 8, 0, 0, 0⟩, .oneTwoFive, 112301561, 557023, 8, [10, 15], [136314622, 136297981]⟩,
+  ⟨⟨53, 2, 5, 6, 2, 2, 0⟩, .oneTwoFive, 112301561, 235933, 530, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865, 1885, 1890, 1910, 1915, 1935, 1940, 1960, 1965, 1985, 1990, 2010, 2015, 2035, 2040, 2060, 2065, 2085, 2090, 2110, 2115], [140607871, 140608003, 140574461, 142754302, 142754566, 140590847, 142720763, 140607226, 140573946, 140573947, 140573816, 142687482, 142737019, 144883707, 142736887, 140590199, 142736892, 142687094, 142720118, 142770043, 142720254, 142736629, 142719991, 140573301, 142753141, 142736502, 140573171, 146980086, 142753012, 142736373, 142753017, 144849779, 140556401, 142736242, 142719604, 142736247, 142686454, 140556271, 142719473, 140589425, 146996212, 146963058, 142735984, 142686192, 146996081, 144882679, 142686197, 144832752, 142735858, 151289462, 140572526, 147012598, 151305974, 144882417, 146962669, 144849134, 140572398, 146979182, 144898928, 147012334, 142718958, 144849006, 146979053, 144832363, 144882158, 147012206, 146995566, 146995567, 146912748, 140588783, 147028717, 144882029, 146995436, 144898674, 142685552, 146978796, 147078646, 151288819, 144915181, 147011951, 144848620, 142751856, 140571881, 146995313, 147011818, 144881772, 147011823, 144848489, 144881777, 151238764, 153418604, 146978542, 151321709, 149141737, 144848361, 149125096, 144831718, 149125101, 146961768, 147044842, 147011564, 146994921, 153434986, 151288302, 144831591, 144831592, 147028072, 142684902, 146994791, 144881387, 144881389, 146978151, 144831462, 151254886, 146978156, 147044584, 147011306, 146994663, 144847974, 144847975, 144831331, 151221606, 144831336, 147044594, 151287911, 144881127, 142668001, 144847844, 146977895, 151254628, 146961252, 146961253, 147011044, 149141092, 147011049, 149124451, 144847717, 149124456, 146927968, 146977768, 151320935, 151237859, 153434341, 147010919, 153417702, 153417703, 151254372, 151254373, 142651102, 144914157, 151304167, 151287524, 146994146, 142717546, 153450860, 146977506, 142717410, 153400934, 153400936, 153384289, 151304039, 147010658, 153417443, 146994019, 155464676, 153400801, 155530987, 153400806, 151237473, 151237474]⟩,
+  ⟨⟨82, 2, 5, 9, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 205, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815], [140591488, 136314624, 136297855, 140574461, 140590843, 142737661, 136313979, 136297336, 136280696, 140557433, 136280566, 140557303, 136280571, 136280437, 142703863, 136280442, 140590198, 136280312, 140590203, 142720246, 136296691, 142720251, 140556788, 144850294, 140573300, 136296565, 142686838, 134166518, 140573171, 136296436, 134133237, 134166389, 136296304, 140539890, 140556401, 136263157, 140589553, 140539759, 140589558, 142719601, 140523120, 142719606, 142686320, 144849649, 140589563, 136279409, 140539501, 140556148, 140539506, 136279276, 142702702, 136279281, 140539375, 134132725, 136279147, 140555884, 136279152, 136262507, 136312302, 136295659, 136279019, 140555756, 142669295, 140555894, 140588908, 142685806]⟩,
+  ⟨⟨85, 2, 5, 9, 0, 2, 0⟩, .oneTwoFive, 112301561, 521119, 34, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135], [140608001, 140591360, 140591104, 142754562, 142721280, 140607488, 140607359, 140574074, 142753917, 142737276, 140590459]⟩,
+  ⟨⟨87, 2, 5, 10, 4, 2, 0⟩, .oneTwoFive, 112301561, 238111, 870, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865, 1885, 1890, 1910, 1915, 1935, 1940, 1960, 1965, 1985, 1990, 2010, 2015, 2035, 2040, 2060, 2065, 2085, 2090, 2110, 2115, 2135, 2140, 2160, 2165, 2185, 2190, 2210, 2215, 2235, 2240, 2260, 2265, 2285, 2290, 2310, 2315, 2335, 2340, 2360, 2365, 2385, 2390, 2410, 2415, 2435, 2440, 2460, 2465, 2485, 2490, 2510, 2515, 2535, 2540, 2560, 2565, 2585, 2590, 2610, 2615, 2635, 2640, 2660, 2665, 2685, 2690, 2710, 2715, 2735, 2740, 2760, 2765, 2785, 2790, 2810, 2815, 2835, 2840, 2860, 2865, 2885, 2890, 2910, 2915, 2935, 2940, 2960, 2965, 2985, 2990, 3010, 3015, 3035, 3040, 3060, 3065, 3085, 3090, 3110, 3115, 3135, 3140, 3160, 3165, 3185, 3190, 3210, 3215, 3235, 3240, 3260, 3265, 3285, 3290, 3310, 3315, 3335, 3340, 3360, 3365, 3385, 3390, 3410, 3415, 3435, 3440, 3460, 3465], [140608000, 140591230, 140590972, 140624386, 140590846, 142754305, 142737403, 142720895, 140573946, 140573947, 140573816, 142720504, 140657152, 142720509, 142687223, 140606839, 144867068, 140606844, 140590071, 140590072, 142703477, 142687231, 142719989, 140573301, 142703350, 144850036, 140573171, 140623096, 144849908, 142670065, 142753015, 140573043, 144866423, 144916342, 142719602, 140589556, 142702963, 142669809, 142736113, 140606065, 142702832, 144849520, 144882808, 142686192, 144882674, 142769403, 142686197, 142719349, 144932596, 146996084, 140572526, 144849263, 140522732, 142685933, 147062515, 142719085, 140572398, 140572399, 142685804, 144882422, 142752238, 142718957, 142702317, 142702318, 144799212, 144849010, 142735468, 144882158, 142702187, 146979059, 146945771, 142685547, 144898806, 144815595, 144848746, 142718702, 144848751, 146995439, 146995441, 142702064, 142718569, 144865261, 144848621, 146995309, 142735483, 151338737, 146928871, 140538600, 144865133, 140588392, 140571754, 146978538, 142685162, 146961895, 142668519, 144865002, 142718315, 142701672, 146978410, 147061615, 142701677, 146961905, 142734823, 144898155, 142701542, 140588136, 140604780, 142684902, 144814951, 146961641, 146961643, 147011431, 142718057, 142701414, 146994796, 140588010, 144814822, 151271665, 151238381, 144864615, 146994664, 144847976, 144847978, 147044590, 142684646, 146961383, 142668003, 142668004, 142717795, 147027818, 146977894, 144881132, 140587752, 142684653, 142634719, 142684519, 144864357, 144864358, 144847718, 146977764, 149141097, 146961121, 146977769, 146961126, 149091169, 140537696, 144847585, 146994277, 142700897, 146961131, 146944489, 142684257, 151271015, 146960998, 144797663, 147010786, 142750690, 146994149, 142700769, 142700770, 140570721, 144814176, 146911072, 146944224, 151237600, 151254247, 146927581, 146977375, 147043945, 146977380, 144814045, 151287399, 144814050, 142634207, 142634209, 147027170, 144863843, 144913762, 144780765, 151303908, 140653804, 142683869, 146943965, 153450595, 144797277, 144797278, 149140447, 144847070, 149140452, 146943973, 142683879, 151270499, 149090524, 146943836, 149090529, 140586980, 144880223, 146993631, 142733533, 151237221, 146960348, 144896870, 144813660, 144813661, 151237086, 151237087, 142683617, 147010141, 144896736, 144846811, 146993506, 144846816, 151253597, 146910427, 155547111, 146943579, 153450214, 144796889, 146926936, 151220317, 146976730, 151286749, 146976735, 146960090, 144863331, 144813400, 153400158, 144813405, 142683358, 142666713, 151220189, 147043165, 146976603, 146976604, 146959960, 151253339, 146959965, 142633429, 151186905, 146943323, 144796632, 151220058, 149139802, 147043036, 146976474, 146976475, 146959831, 157710048, 149089879, 144813142, 149089884, 146943194, 146943196, 151236575, 146959841, 142666458, 146976343, 151269722, 151253080, 146959703, 151253085, 155496665, 151186649, 153383128, 146976353, 144796373, 155529818, 147009496, 151302876, 146992859, 146992861, 151252952, 153449567, 153399640, 144812886, 146942934, 151253095, 151219671]⟩,
+  ⟨⟨55, 2, 5, 6, 0, 2, 0⟩, .oneTwoFive, 112301561, 521119, 22, [10, 15, 35, 40, 60, 65, 85], [140607871, 140591230, 140590972, 142754302, 140590846, 142754307, 142704379]⟩,
+  ⟨⟨88, 2, 5, 9, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 220, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865], [136314752, 140591360, 136297724, 136297856, 136314107, 136280953, 140590715, 136313980, 140590585, 136297208, 136280568, 140590456, 136297082, 136280439, 140557177, 140590331, 136313462, 142737020, 140557050, 134166774, 136313335, 134133491, 140540277, 140556787, 134133363, 140556792, 134116720, 140556660, 134166520, 146996983, 136246639, 140556531, 136312948, 140523512, 136246510, 140556400, 136312817, 140556405, 134116333, 134166129, 136262893, 134132846, 140539632, 140589428, 140556142, 142736117, 140556147, 140589295, 136295921, 136279278, 140556016, 142735989, 140589166, 136295789, 136279149, 136279150, 142735860, 144832750, 140589038, 136312303, 142735727, 140539249, 144832621, 134132331, 136312172, 134115688, 136245740, 134165484, 136262248, 134132201]⟩,
+  ⟨⟨90, 2, 5, 9, 0, 0, 0⟩, .oneTwoFive, 112301561, 557023, 9, [10, 15, 35], [136314752, 136314624, 136281342]⟩,
+  ⟨⟨23, 2, 3, 5, 2, 0, 2⟩, .oneTwoFive, 73239061, 654109, 230, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915], [136331134, 138477694, 140624255, 134200828, 138493948, 136347261, 138493953, 136330489, 136347002, 138477049, 136363514, 136346873, 138510207, 136380025, 134200055, 136330104, 138493303, 136346616, 136329976, 138526456, 134216440, 134199797, 132053107, 136362999, 134199667, 138476404, 136362869, 134183029, 134199538, 136346231, 132052851, 136362741, 129972595, 134199410, 136429177, 134232564, 138492658, 136345971, 138492663, 138525811, 134232437, 134215794, 134282227, 134265588, 134232306, 134232307, 136378999, 136345712, 132135411, 136378864, 136362224, 132085487, 134281970, 134265329, 136378735, 132101998, 136362096, 134215405, 134265200, 136411891, 136378607, 132052075, 142785525, 127841773, 132135022, 134281715, 129988335, 138525166, 134231792, 132085101, 142818547, 134264943, 136428277, 132118256]⟩,
+  ⟨⟨92, 2, 5, 10, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 230, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915], [136314751, 140591490, 140591234, 140574460, 136314106, 140590845, 136297469, 134167417, 140590586, 140557432, 142737274, 140590457, 142703993, 142737145, 140573687, 136296952, 136313461, 140590200, 136296824, 134166772, 142720250, 140573429, 140556787, 142720119, 140573299, 140589944, 140556660, 140556661, 140573170, 140589815, 140556531, 140556532, 136246643, 140573042, 140556400, 142719732, 136312816, 140589555, 136296179, 134166127, 142719605, 142702962, 140572784, 136296049, 142719474, 142719475, 142736119, 140589296, 129872749, 142735984, 134149230, 142702703, 140589167, 136279283, 142735855, 136279149, 142702574, 136262506, 136279154, 142685934, 136279018, 140555755, 136279023, 136262378, 136312171, 140588910, 136295534, 134165482, 142718960, 142702317, 134132203, 140538989, 136295404, 140522344]⟩,
+  ⟨⟨58, 2, 5, 6, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 145, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565], [140591489, 136314494, 136297725, 140574460, 140590844, 136314109, 136297336, 140590717, 140574077, 136297209, 136313720, 134150521, 144867322, 142720505, 140573687, 134166903, 140590199, 136313464, 136263671, 142720248, 140590072, 140573429, 134116851, 134116852, 140573299, 136263413, 140573304, 134133232, 140573170, 134133237, 140573175, 134133103, 140589685, 140573042, 142686580, 131986418, 140589554, 136312819, 136263028, 142719603, 134166133, 132002797, 140572784, 134166000, 136246256, 134132717]⟩,
+  ⟨⟨93, 2, 5, 10, 2, 2, 0⟩, .oneTwoFive, 112301561, 235933, 930, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865, 1885, 1890, 1910, 1915, 1935, 1940, 1960, 1965, 1985, 1990, 2010, 2015, 2035, 2040, 2060, 2065, 2085, 2090, 2110, 2115, 2135, 2140, 2160, 2165, 2185, 2190, 2210, 2215, 2235, 2240, 2260, 2265, 2285, 2290, 2310, 2315, 2335, 2340, 2360, 2365, 2385, 2390, 2410, 2415, 2435, 2440, 2460, 2465, 2485, 2490, 2510, 2515, 2535, 2540, 2560, 2565, 2585, 2590, 2610, 2615, 2635, 2640, 2660, 2665, 2685, 2690, 2710, 2715, 2735, 2740, 2760, 2765, 2785, 2790, 2810, 2815, 2835, 2840, 2860, 2865, 2885, 2890, 2910, 2915, 2935, 2940, 2960, 2965, 2985, 2990, 3010, 3015, 3035, 3040, 3060, 3065, 3085, 3090, 3110, 3115, 3135, 3140, 3160, 3165, 3185, 3190, 3210, 3215, 3235, 3240, 3260, 3265, 3285, 3290, 3310, 3315, 3335, 3340, 3360, 3365, 3385, 3390, 3410, 3415, 3435, 3440, 3460, 3465, 3485, 3490, 3510, 3515, 3535, 3540, 3560, 3565, 3585, 3590, 3610, 3615, 3635, 3640, 3660, 3665, 3685, 3690, 3710, 3715], [140608000, 140607872, 140607614, 142754560, 142754304, 142754305, 142787585, 140574075, 140573944, 142737276, 140573949, 142753788, 142737281, 140623611, 142703867, 140606839, 140573559, 140573560, 140540407, 142736759, 147047170, 144883447, 142736631, 140573299, 140606587, 140573304, 142753144, 147113730, 142703219, 140556531, 142753015, 140573041, 142703090, 140573046, 142736244, 142736245, 147013112, 144882935, 140556275, 142736114, 140572785, 140572786, 142669678, 142686458, 142735987, 144882673, 142702839, 144866036, 144866038, 142686062, 140539375, 142769275, 142785782, 140555886, 142702579, 142752369, 140572396, 144865777, 142702448, 146946294, 142752238, 142735599, 144882290, 140572269, 140555627, 146962540, 144832366, 142735469, 142685680, 142669033, 140522344, 140555498, 144898806, 140572145, 144865388, 142619374, 147012078, 147012079, 142685417, 144898677, 144881900, 142751854, 147028590, 142701929, 151305454, 140555241, 144915189, 144881908, 144865131, 144865132, 146962028, 147011822, 142685158, 142701805, 142685163, 144881642, 140604904, 147011690, 146995050, 146995051, 142685168, 140554985, 144881512, 142734824, 144864875, 149125101, 140571496, 147044848, 142734965, 140554856, 144881383, 142751335, 144864746, 147011434, 147028078, 142734701, 142651622, 140654569, 144814821, 144881255, 147027946, 144897900, 146944868, 147044590, 142684642, 140554596, 144814690, 146961380, 144864486, 144864487, 146994534, 142701155, 142684652, 144947691, 140654311, 144831208, 144880997, 142667874, 144897642, 147011048, 147011050, 149141092, 142684385, 149124451, 151287782, 144831080, 144864227, 142734179, 151304430, 140521054, 142651105, 140570850, 140554208, 144864235, 146960996, 142651110, 147010788, 147010789, 147027433, 144864103, 140570719, 146944358, 140570724, 142684130, 142684132, 142667485, 144880613, 142750563, 147043945, 142783844, 144830689, 146877916, 146960735, 144814045, 144780898, 144814050, 144863841, 144863842, 151320686, 147010534, 151303906, 142700513, 146960605, 144830563, 146960610, 140504031, 147010400, 146944238, 146993761, 149140447, 140520542, 144830430, 140570334, 146960476, 144830435, 146960481, 146910684, 144880222, 146993629, 144863585, 146993634, 144896870, 146927198, 142617310, 151220575, 144813660, 146960353, 153433699, 147010143, 144863453, 142733406, 142733407, 142650332, 142700263, 140619999, 151270239, 144813532, 140570079, 146943578, 146943718, 147043298, 146993371, 144879970, 146993376, 144830043, 144830044, 142650206, 142683352, 151270114, 146960095, 146943451, 147043165, 144863196, 146993244, 142749790, 146943456, 142699865, 144946401, 140619741, 142683223, 153416668, 151253342, 142666584, 147043036, 147009758, 146993115, 151303135, 149123161, 144829785, 144829786, 151269992, 151303140, 142683098, 149139812, 142666453, 149123171, 144896220, 146992984, 151303006, 146992989, 155463640, 146926555, 153433053, 153433054, 144813016, 146959708, 146943064, 151203292, 147009498, 147009499, 147026143, 144862811, 144862813, 144896096, 151286376, 151219805, 146876626, 144812886, 146942933, 153416287, 144796243, 147026010, 146992726, 142583248, 146992731, 144879325, 144779606, 144829398, 151269469, 146959448, 146959450, 155612765, 142682850, 140552661, 147009239, 144796118, 146992600, 144862552]⟩,
+  ⟨⟨95, 2, 5, 10, 0, 2, 0⟩, .oneTwoFive, 112301561, 521119, 38, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140], [140608000, 140607872, 140607614, 140590973, 142754304, 142737663, 142721023, 140574073, 140607230, 140573945, 140590591, 142753788]⟩,
+  ⟨⟨60, 2, 5, 6, 0, 0, 0⟩, .oneTwoFive, 112301561, 557023, 6, [10, 15], [136314753, 136314494]⟩,
+  ⟨⟨42, 2, 5, 5, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 105, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415], [140591490, 140591231, 140574460, 140591105, 140590845, 136297466, 140574337, 140574074, 140557432, 140573944, 140590457, 140557305, 136263925, 136280439, 136296952, 142720377, 140590200, 136296821, 140540406, 142720250, 140573429, 136296694, 140540279, 134116850, 140589944, 140540148, 140556661, 134116723, 140589815, 142686709, 140556532, 136246640, 140573042, 136296307]⟩,
+  ⟨⟨98, 2, 5, 10, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 245, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965], [136314751, 140591359, 136297723, 140591104, 136314106, 136297598, 140590714, 136297337, 136280697, 136297207, 140557567, 140573948, 136263926, 134134011, 142737149, 136263797, 136313461, 140557047, 136280180, 134166772, 136296692, 136263540, 136280053, 140573565, 140589943, 140573300, 134133366, 142719988, 140589814, 140573171, 134116591, 142719859, 136296305, 136263155, 136279666, 136246512, 136312816, 142703089, 136279535, 134166127, 140539765, 136262895, 140556277, 140572920, 136262900, 140556144, 142702831, 134099565, 136246123, 147012980, 142735988, 136262636, 140539372, 136295788, 136245997, 140572529, 136262507, 134099306, 140589037, 136295660, 136279020, 136279021, 134099177, 134132329, 136312171, 134132334, 136278890, 134165482, 131985644, 136262250, 140555632, 140572275, 136262255, 136295405, 140555499, 140555500, 129872104, 140538857]⟩,
+  ⟨⟨62, 2, 5, 7, 4, 0, 0⟩, .oneTwoFive, 112301561, 415453, 155, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615], [140591359, 136314493, 136297724, 140590972, 140574334, 142721021, 136280824, 140557561, 140590587, 136297208, 136313719, 140590458, 142720504, 134167033, 140573688, 140573689, 142720379, 142703736, 136280179, 140556916, 136280184, 140573430, 136313338, 142720121, 136263411, 136263412, 140540283, 136296568, 140540018, 142686707, 134116591, 136296439, 140539889, 140573043, 136312951, 142719734, 136263024, 136263025, 136279534, 140556271, 136279539, 136262894, 140572785, 140572786, 142719476, 142702833, 136312558, 140589297, 142719343, 134165872]⟩,
+  ⟨⟨63, 2, 5, 7, 2, 2, 0⟩, .oneTwoFive, 112301561, 235933, 630, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865, 1885, 1890, 1910, 1915, 1935, 1940, 1960, 1965, 1985, 1990, 2010, 2015, 2035, 2040, 2060, 2065, 2085, 2090, 2110, 2115, 2135, 2140, 2160, 2165, 2185, 2190, 2210, 2215, 2235, 2240, 2260, 2265, 2285, 2290, 2310, 2315, 2335, 2340, 2360, 2365, 2385, 2390, 2410, 2415, 2435, 2440, 2460, 2465, 2485, 2490, 2510, 2515], [140591359, 140591231, 140590973, 140607616, 142737533, 142721023, 142754047, 140624000, 142720633, 142737278, 140573815, 142720506, 140606971, 142687485, 142720511, 140590198, 140623484, 144866937, 142753402, 144900089, 142703477, 147030271, 142736633, 140589944, 140556658, 142736500, 140573170, 144866551, 140573175, 142736371, 142719733, 140589686, 140556400, 144866425, 144866292, 144866293, 142702963, 146979831, 142752757, 140589424, 142702832, 144849523, 144832879, 142735985, 147029365, 142686195, 142669551, 140556013, 144816244, 144865905, 140572525, 142752502, 144832622, 146979311, 142752505, 142719087, 140589041, 144865780, 142719092, 151322483, 142718956, 147012337, 142702317, 142702318, 140555628, 144832367, 142752112, 147062129, 142702187, 147062267, 146945771, 142685545, 142735340, 144898673, 144848749, 140605294, 151338738, 151288813, 151322101, 147011947, 144848617, 142718572, 146978666, 144831977, 140571885, 142652135, 147011821, 147011957, 142735086, 144865135, 144898419, 147011826, 147028331, 142751731, 151255275, 144848359, 146978407, 149125096, 144831722, 149125101, 147011560, 147044845, 147011565, 144848232, 142701542, 144831589, 144848237, 142684900, 147028075, 142684905, 142668261, 144848103, 142784619, 144831460, 144848108, 146961509, 147011302, 147044587, 147011307, 144847972, 142734570, 144847977, 144831335, 146978026, 147027815, 151254761, 151254763, 151337835, 146977891, 142717798, 146977896, 147027823, 151254631, 142651365, 147011047, 149141092, 144847714, 149124451, 144847719, 144831074, 151271146, 151287789, 155564519, 147010915, 144914149, 151287654, 146977634, 153484267, 142700897, 146927841, 146944489, 153401061, 147027430, 142684260, 153450853, 147044074, 142717408, 142734053, 151254243, 146960864, 144847464, 144814175, 147043942, 147060581, 144863971, 155547625, 146944229, 146977379, 146977381, 146960736, 151254118, 153484015, 147010530, 151287265, 147027175, 151287270, 153367521, 144863845, 153400673, 155597290, 144863848, 151237343, 146943965, 149140447, 153433827, 149123806, 155580514, 149123811, 144830429, 155514083, 155514085, 151237213, 157760491, 146943836, 153433697, 144896864, 151270370, 146976989, 151287015, 153400416, 146960350, 144846947]⟩,
+  ⟨⟨100, 2, 5, 10, 0, 0, 0⟩, .oneTwoFive, 112301561, 557023, 10, [10, 15, 35, 40], [136314751, 136298110, 136314756, 136298115]⟩,
+  ⟨⟨68, 2, 5, 7, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 170, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665], [136314623, 136314493, 140574591, 136314236, 140590843, 136297466, 136280826, 136297338, 134150648, 136313983, 136313719, 144850939, 136280438, 134150389, 140573686, 134166901, 140590198, 136296821, 136280181, 136280182, 136296693, 140573428, 136313338, 140573433, 134116854, 140573301, 140556659, 144883453, 134133236, 140573172, 140556530, 129839983, 136296306, 140573041, 136312951, 140573046, 140589553, 136296176, 136279536, 136279537, 134132847, 142702962, 140572783, 134165998, 140572788, 134149361, 136312558, 132002670, 136279277, 134149228, 134132588, 136262637, 140556019, 140572662]⟩,
+  ⟨⟨15, 2, 2, 5, 0, 0, 2⟩, .oneTwoFive, 73239061, 590815, 6, [10, 15], [138477825, 138477695]⟩,
+  ⟨⟨47, 2, 5, 6, 4, 2, 0⟩, .oneTwoFive, 112301561, 238111, 470, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465, 485, 490, 510, 515, 535, 540, 560, 565, 585, 590, 610, 615, 635, 640, 660, 665, 685, 690, 710, 715, 735, 740, 760, 765, 785, 790, 810, 815, 835, 840, 860, 865, 885, 890, 910, 915, 935, 940, 960, 965, 985, 990, 1010, 1015, 1035, 1040, 1060, 1065, 1085, 1090, 1110, 1115, 1135, 1140, 1160, 1165, 1185, 1190, 1210, 1215, 1235, 1240, 1260, 1265, 1285, 1290, 1310, 1315, 1335, 1340, 1360, 1365, 1385, 1390, 1410, 1415, 1435, 1440, 1460, 1465, 1485, 1490, 1510, 1515, 1535, 1540, 1560, 1565, 1585, 1590, 1610, 1615, 1635, 1640, 1660, 1665, 1685, 1690, 1710, 1715, 1735, 1740, 1760, 1765, 1785, 1790, 1810, 1815, 1835, 1840, 1860, 1865], [140607871, 140591232, 140590974, 140590975, 142737535, 142704381, 142720765, 140607226, 144867324, 142703992, 140590460, 142720508, 140590330, 147030527, 142736889, 144866935, 144900221, 144866940, 142720120, 144850166, 140556788, 142736631, 142703347, 140540146, 144866548, 142719860, 142703220, 142703221, 142753012, 142719731, 142703091, 142703092, 144866290, 147012980, 142702960, 147029625, 140556272, 147029759, 142719475, 140606067, 151289588, 144849526, 146996080, 144849392, 146996085, 146946287, 151339517, 144865903, 144899189, 144865908, 144832624, 142719220, 144815981, 146979317, 146946029, 142719089, 144832496, 146962542, 149142382, 147012338, 151272430, 142702315, 146962413, 146962414, 144865518, 144865519, 146978926, 147062131, 151255663, 142669039, 146995435, 144865389, 146995440, 144848750, 144848752, 153402221, 147028589, 151238893, 146978803, 146978667, 144831978, 146962024, 151238762, 144815336, 147011822, 151271915, 151255273, 153451889, 146961898, 140588394, 149141737, 151288427, 149141742, 146945259, 151255283, 144831720, 149091814, 153385195, 149091819, 151271656, 146978280, 151255017, 146961637, 153351910, 153385067, 144814948, 151271528, 151321453, 153401576, 151172073, 151205093, 151238247, 157711598, 144814819, 153434730, 153434731, 146978022, 146978023, 151238117, 144831333, 146961384, 157678184, 151271270, 153434602, 155581291, 151238125, 151204837, 151237989, 157678054, 155531370, 149141092, 151271140, 153401189, 151254501, 155547881, 153384549, 149091169, 144831076, 149091174, 151287653, 155581031, 159807973, 151204577, 146977635, 153384422, 157677797, 153367779, 153367780, 151287663, 151270883]⟩,
+  ⟨⟨70, 2, 5, 7, 0, 0, 0⟩, .oneTwoFive, 112301561, 557023, 7, [10, 15], [136314623, 136314493]⟩,
+  ⟨⟨48, 2, 5, 5, 2, 0, 0⟩, .oneTwoFive, 112301561, 414364, 120, [10, 15, 35, 40, 60, 65, 85, 90, 110, 115, 135, 140, 160, 165, 185, 190, 210, 215, 235, 240, 260, 265, 285, 290, 310, 315, 335, 340, 360, 365, 385, 390, 410, 415, 435, 440, 460, 465], [140591359, 136297982, 140591104, 140590972, 136297598, 136280955, 136297337, 136264445, 136297207, 140590588, 140573948, 136297078, 142720504, 140573819, 136263797, 136296953, 140557047, 140557048, 144850424, 140540405, 136263540, 136263541, 142686965, 140556789, 140573300, 144850166, 136246768, 134133234, 140573171, 140540017, 136246641, 134133105, 136263155, 140539888, 136246512, 140556402, 142719736, 144849779]⟩
+]
+
+theorem oneOneThreeLeafCertificates_valid :
+    oneOneThreeLeafCertificates.Forall (·.IsValid) := by
+  set_option maxHeartbeats 0 in
+    rw [oneOneThreeLeafCertificates]
+    simp only [List.forall_cons]
+    repeat' apply And.intro
+    all_goals try simp only [List.forall₂_cons, List.forall₂_nil_left_iff]
+    repeat' apply And.intro
+    all_goals first | rfl | decide
+
+theorem oneTwoFiveLeafCertificates_valid :
+    oneTwoFiveLeafCertificates.Forall (·.IsValid) := by
+  set_option maxHeartbeats 0 in
+    rw [oneTwoFiveLeafCertificates]
+    simp only [List.forall_cons]
+    repeat' apply And.intro
+    all_goals try simp only [List.forall₂_cons, List.forall₂_nil_left_iff]
+    repeat' apply And.intro
+    all_goals first | rfl | decide
+
+theorem oneOneThreeLeafCertificates_kind :
+    oneOneThreeLeafCertificates.Forall (fun certificate =>
+      certificate.kind = .oneOneThree) := by
+  decide
+
+theorem oneTwoFiveLeafCertificates_kind :
+    oneTwoFiveLeafCertificates.Forall (fun certificate =>
+      certificate.kind = .oneTwoFive) := by
+  decide
+
+theorem oneOneThreeLeafCertificates_nodes :
+    oneOneThreeLeafCertificates.map (·.node) = oneOneThreeTernaryCertificates := by
+  decide
+
+theorem oneTwoFiveLeafCertificates_nodes :
+    oneTwoFiveLeafCertificates.map (·.node) = fiveAdicTernaryCertificates := by
+  set_option maxRecDepth 100000 in
+    decide
+
+theorem oneOneThreeTernaryCertificates_universal
+    (hregular : RegularTernaryKind.oneOneThree.RepresentsNonexceptions) :
+    oneOneThreeTernaryCertificates.Forall
+      (fun certificate => IsUniversal certificate.quaternaryForm) := by
+  rw [← oneOneThreeLeafCertificates_nodes, List.forall_map_iff,
+    List.forall_iff_forall_mem]
+  intro certificate hcertificate
+  have hvalid := oneOneThreeLeafCertificates_valid
+  have hkind := oneOneThreeLeafCertificates_kind
+  rw [List.forall_iff_forall_mem] at hvalid hkind
+  apply certificate.universal
+  · exact hvalid certificate hcertificate
+  · simpa [hkind certificate hcertificate] using hregular
+
+theorem fiveAdicTernaryCertificates_universal
+    (hregular : RegularTernaryKind.oneTwoFive.RepresentsNonexceptions) :
+    fiveAdicTernaryCertificates.Forall
+      (fun certificate => IsUniversal certificate.quaternaryForm) := by
+  rw [← oneTwoFiveLeafCertificates_nodes, List.forall_map_iff,
+    List.forall_iff_forall_mem]
+  intro certificate hcertificate
+  have hvalid := oneTwoFiveLeafCertificates_valid
+  have hkind := oneTwoFiveLeafCertificates_kind
+  rw [List.forall_iff_forall_mem] at hvalid hkind
+  apply certificate.universal
+  · exact hvalid certificate hcertificate
+  · simpa [hkind certificate hcertificate] using hregular
+
+end Submission.Escalator

@@ -1,0 +1,13 @@
+{
+  "name": "CuspDivisorFiber",
+  "module": "Submission.Lib.CuspDivisorFiber",
+  "files": [
+    "Submission/Lib/CuspDivisorFiber.lean"
+  ],
+  "by": "x0167",
+  "gid": "g00224",
+  "from": null,
+  "purpose": "Geometric divisor points of the reciprocal modular chart over the zero of its parameter.",
+  "at": 1795946204.2996652,
+  "sha": "841b937a62098923212a4c9485b4c9ae53ace901"
+}

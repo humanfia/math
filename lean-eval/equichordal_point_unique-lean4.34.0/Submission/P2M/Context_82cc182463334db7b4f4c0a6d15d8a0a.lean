@@ -1,0 +1,7 @@
+import Submission.Definitions.Def_Geometry_Equichordal_ProjectiveCartesian
+import Submission.Definitions.Def_Geometry_Equichordal_ProjectiveAffineCharts
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Topology.Maps.Proper.Basic
+
+open Geometry.Equichordal Set Filter Topology
+open scoped Manifold ContDiff

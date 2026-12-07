@@ -1,0 +1,14 @@
+{
+  "name": "PrimeChartCusps",
+  "module": "Submission.Lib.PrimeChartCusps",
+  "files": [
+    "Submission/Lib/PrimeChartCusps.lean",
+    "Submission/Lib/PrimeChartCusps/Fricke.lean"
+  ],
+  "by": "x0106",
+  "gid": "g00142",
+  "from": "here:o050",
+  "purpose": "The width-level cusp of the normalized reciprocal-j chart and its expansions.",
+  "at": 1795944039.738871,
+  "sha": "4b40f95d4e7a01978b9634d8474a76a3b6b1f646"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "RationalTorsionShape",
+  "module": "Submission.Lib.RationalTorsionShape",
+  "files": [
+    "Submission/Lib/RationalTorsionShape.lean",
+    "Submission/Lib/RationalTorsionShape/Doubles.lean",
+    "Submission/Lib/RationalTorsionShape/TwoTorsion.lean"
+  ],
+  "by": "x0001",
+  "gid": "g00001",
+  "from": null,
+  "purpose": "",
+  "at": 1795937982.473953,
+  "sha": "c40016674ab47b6db4c5cc13295536c529d6d059"
+}

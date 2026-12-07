@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_conway_schneeberger_fifteen",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "conway_schneeberger_fifteen-lean4.33.0",
+    "conway_schneeberger_fifteen-lean4.34.0"
+  ]
+}

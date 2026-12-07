@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineTrajectories
+import Submission.Definitions.Def_Geometry_Equichordal_HorizontalEndpointMatches
+import Mathlib.Topology.DerivedSet
+
+open Geometry.Equichordal Set Filter Topology Metric Function

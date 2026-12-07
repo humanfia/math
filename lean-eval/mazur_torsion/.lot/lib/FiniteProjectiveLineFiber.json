@@ -1,0 +1,16 @@
+{
+  "name": "FiniteProjectiveLineFiber",
+  "module": "Submission.Lib.FiniteProjectiveLineFiber",
+  "files": [
+    "Submission/Lib/FiniteProjectiveLineFiber.lean",
+    "Submission/Lib/FiniteProjectiveLineFiber/AffineClosedFiber.lean",
+    "Submission/Lib/FiniteProjectiveLineFiber/FiniteOverlap.lean",
+    "Submission/Lib/FiniteProjectiveLineFiber/ReciprocalCover.lean"
+  ],
+  "by": "x0098",
+  "gid": "g00198",
+  "from": "here:o047",
+  "purpose": "The reciprocal affine parameters on the projective line.",
+  "at": 1795945429.7072103,
+  "sha": "fa2897e626dce6a7f1e6f83901801b8e60be9c8d"
+}

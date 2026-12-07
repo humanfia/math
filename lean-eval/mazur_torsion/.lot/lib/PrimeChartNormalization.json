@@ -1,0 +1,13 @@
+{
+  "name": "PrimeChartNormalization",
+  "module": "Submission.Lib.PrimeChartNormalization",
+  "files": [
+    "Submission/Lib/PrimeChartNormalization.lean"
+  ],
+  "by": "x0044",
+  "gid": "g00054",
+  "from": "here:o024",
+  "purpose": "The normalized reciprocal-j chart, its coordinate algebra, and its function field.",
+  "at": 1795941834.2905612,
+  "sha": "6377957776fb42b3ef8f3250a5e2b35759cea5a6"
+}

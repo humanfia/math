@@ -1,0 +1,13 @@
+{
+  "name": "LevelTwentyFiveRank",
+  "module": "Submission.Lib.LevelTwentyFiveRank",
+  "files": [
+    "Submission/Lib/LevelTwentyFiveRank.lean"
+  ],
+  "by": "x0071",
+  "gid": "g00116",
+  "from": null,
+  "purpose": "The generic division-point presentation, the period test, and divisors on the",
+  "at": 1795943057.3840458,
+  "sha": "b3caad70f5ab2702a5a632fd7b48238de2dc729e"
+}

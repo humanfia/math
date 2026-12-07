@@ -1,0 +1,15 @@
+{
+  "name": "AbelianImageQuotient",
+  "module": "Submission.Lib.AbelianImageQuotient",
+  "files": [
+    "Submission/Lib/AbelianImageQuotient.lean",
+    "Submission/Lib/AbelianImageQuotient/HeckeAction.lean",
+    "Submission/Lib/AbelianImageQuotient/Universal.lean"
+  ],
+  "by": "x0187",
+  "gid": "g00254",
+  "from": "here:o050",
+  "purpose": "Construct the geometric Eisenstein quotient of the prime-level Hecke model.",
+  "at": 1795948251.4637747,
+  "sha": "a6e07b54e6a2fb10a9478ca373220edadbae0c97"
+}

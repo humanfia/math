@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_sym_action_range_eq_centralizer_gl_action",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "symAction_range_eq_centralizer_glAction-lean4.32.0-rc1"
+  ]
+}

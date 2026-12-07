@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-eval-proof/submitted_pending/poincare_3d_smooth/proof-original.tar.zst (October proof)",
+  "lean_version": "4.35.0-rc3",
+  "other_versions_of_same_problem": [
+    "poincare_3d_smooth-lean4.36.0"
+  ]
+}

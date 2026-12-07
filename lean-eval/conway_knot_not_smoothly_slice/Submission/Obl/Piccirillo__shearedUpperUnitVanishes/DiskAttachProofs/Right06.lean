@@ -1,0 +1,22 @@
+-- Adapted from LOT o145, 15bdda61 at 15bdda615153, Submission/Obl/Piccirillo__shearedGridReducedLeeRank/DiskAttachProofs/Right06.lean.
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskAttachment
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskStageData.Right06
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskRowChecks.Right06
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskLabelChecks.Right05To08
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskCovered.Right05To08
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskForestChecks.Right05To08
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskJointChecks.Right05To08
+
+/- Ported from this LOT tree, o134/x0351, e7a49bd, DiskAttachProofs/Right06.lean. -/
+
+/-! Integer data from the two-disk computation of o145/x0319 (989b770). -/
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskReplay
+
+theorem right06Attachment : right06Stage.Attachment := by
+  refine ⟨by decide +kernel,right06Ports,right06Rows,?_,right06Covered,right06ForestOK,right06JointEntries⟩
+  intro q hit
+  change ∀ p ∈ (right06Cache.ops right06Crossing right06Layout).incoming q, p.1 < 2^((right06Crossing.geometry right05Reduced).ports ⟨q.src,q.low⟩).2
+  rw [← right06Ports]
+  exact bounds_on_hit _ _ _ right06Labels q hit
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskReplay

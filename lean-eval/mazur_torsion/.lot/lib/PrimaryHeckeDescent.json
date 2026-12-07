@@ -1,0 +1,13 @@
+{
+  "name": "PrimaryHeckeDescent",
+  "module": "Submission.Lib.PrimaryHeckeDescent",
+  "files": [
+    "Submission/Lib/PrimaryHeckeDescent.lean"
+  ],
+  "by": "x0187",
+  "gid": "g00290",
+  "from": "here:o087",
+  "purpose": "Rational Hecke field quotients, primary scalar isogenies, and",
+  "at": 1795954803.6245198,
+  "sha": "55fc23331a7d40775998b999b4daf857d793fce0"
+}

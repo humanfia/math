@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/oai-traj/lean/oai_101_simplex_isotropic_constant/zy42-oai-101-gw2 (teammate root, per hmzprover/lean-check-24 INDEX)",
+  "lean_version": "4.33.0",
+  "other_versions_of_same_problem": [
+    "oai_101_simplex_isotropic_constant-lean4.35.0-rc3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "CyclicIdealDescent",
+  "module": "Submission.Lib.CyclicIdealDescent",
+  "files": [
+    "Submission/Lib/CyclicIdealDescent.lean"
+  ],
+  "by": "x0006",
+  "gid": "g00023",
+  "from": null,
+  "purpose": "",
+  "at": 1795940291.488099,
+  "sha": "6b1f388b1d0603a0b6337b2bae12aa33f19375c2"
+}

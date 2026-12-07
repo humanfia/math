@@ -1,0 +1,13 @@
+{
+  "name": "CuspidalTorsion",
+  "module": "Submission.Lib.CuspidalTorsion",
+  "files": [
+    "Submission/Lib/CuspidalTorsion.lean"
+  ],
+  "by": "x0112",
+  "gid": "g00160",
+  "from": null,
+  "purpose": "Differences of rational cusps as degree-zero divisors, and prime torsion on simple",
+  "at": 1795944369.1679723,
+  "sha": "72924e92f3d22cce97f4a7636c585d85dff704d4"
+}

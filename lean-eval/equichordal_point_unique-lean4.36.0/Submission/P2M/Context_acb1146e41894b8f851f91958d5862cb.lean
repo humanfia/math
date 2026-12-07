@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanCharacteristics
+import Mathlib.Analysis.SpecialFunctions.Exp
+
+open Geometry.Equichordal Metric Set Filter Topology

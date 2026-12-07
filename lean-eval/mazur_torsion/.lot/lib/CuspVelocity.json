@@ -1,0 +1,13 @@
+{
+  "name": "CuspVelocity",
+  "module": "Submission.Lib.CuspVelocity",
+  "files": [
+    "Submission/Lib/CuspVelocity.lean"
+  ],
+  "by": "x0077",
+  "gid": "g00105",
+  "from": "here:o037",
+  "purpose": "Pullback of an invariant differential in the formal parameter at the cusp.",
+  "at": 1795942974.126628,
+  "sha": "fbc0317cd5b06acc3fa3834d08254a472424fc97"
+}

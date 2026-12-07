@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_FanWords
+import Mathlib.Logic.Function.Iterate
+
+open Geometry.Equichordal

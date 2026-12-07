@@ -1,0 +1,18 @@
+{
+  "name": "CuspDiskDescent",
+  "module": "Submission.Lib.CuspDiskDescent",
+  "files": [
+    "Submission/Lib/CuspDiskDescent.lean",
+    "Submission/Lib/CuspDiskDescent/BranchDescent.lean",
+    "Submission/Lib/CuspDiskDescent/CuspParameter.lean",
+    "Submission/Lib/CuspDiskDescent/CuspTaylor.lean",
+    "Submission/Lib/CuspDiskDescent/FiveAdicCusp.lean",
+    "Submission/Lib/CuspDiskDescent/Translation.lean"
+  ],
+  "by": "x0033",
+  "gid": "g00064",
+  "from": "here:o017",
+  "purpose": "Rational points on the width-one cusp disk",
+  "at": 1795942087.2139673,
+  "sha": "8e5e08cf6bc8d2f4bf080c104685c0fb12f48333"
+}

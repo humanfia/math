@@ -1,0 +1,14 @@
+{
+  "name": "PrimeEisensteinQuotient",
+  "module": "Submission.Lib.PrimeEisensteinQuotient",
+  "files": [
+    "Submission/Lib/PrimeEisensteinQuotient.lean",
+    "Submission/Lib/PrimeEisensteinQuotient/Ideal.lean"
+  ],
+  "by": "x0169",
+  "gid": "g00244",
+  "from": "here:o087",
+  "purpose": "The prime-level Hecke algebra on the rational pointed Albanese and the",
+  "at": 1795947182.4572802,
+  "sha": "11c262a3ad28fd5a47fe092431ab7f40dbaace7e"
+}

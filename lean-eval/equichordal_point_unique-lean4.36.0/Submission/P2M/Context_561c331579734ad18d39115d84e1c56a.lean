@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineTrajectories
+import Mathlib.Analysis.Analytic.Basic
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+open Geometry.Equichordal Set Topology Filter

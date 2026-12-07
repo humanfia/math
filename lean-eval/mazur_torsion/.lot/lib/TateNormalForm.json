@@ -1,0 +1,15 @@
+{
+  "name": "TateNormalForm",
+  "module": "Submission.Lib.TateNormalForm",
+  "files": [
+    "Submission/Lib/TateNormalForm.lean",
+    "Submission/Lib/TateNormalForm/Basic.lean",
+    "Submission/Lib/TateNormalForm/ChangePoints.lean"
+  ],
+  "by": "x0001",
+  "gid": "g00002",
+  "from": null,
+  "purpose": "",
+  "at": 1795938226.6873405,
+  "sha": "88e020a26d10fc189de4ed9072e67b4ffeb552b3"
+}

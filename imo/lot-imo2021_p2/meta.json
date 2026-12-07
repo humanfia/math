@@ -1,0 +1,31 @@
+{
+ "id": "imo2021_p2",
+ "competition": "IMO 2021",
+ "problem": 2,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 69.3,
+ "started_utc": "2026-11-14T06:37:25Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "cauchy_psd"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "kernel_quadratic_integral"
+  }
+ },
+ "decomposed": true,
+ "sessions": 8,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

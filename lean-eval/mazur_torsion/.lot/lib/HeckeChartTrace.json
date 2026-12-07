@@ -1,0 +1,14 @@
+{
+  "name": "HeckeChartTrace",
+  "module": "Submission.Lib.HeckeChartTrace",
+  "files": [
+    "Submission/Lib/HeckeChartTrace.lean",
+    "Submission/Lib/HeckeChartTrace/Descent.lean"
+  ],
+  "by": "x0077",
+  "gid": "g00133",
+  "from": "here:o037",
+  "purpose": "Realizing a coefficient functional by a chart map to the Albanese.",
+  "at": 1795943749.04728,
+  "sha": "01946e6e2d2a1affc63ffb9227b6f8b5c835eb5b"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "PrimeModularDiscriminant",
+  "module": "Submission.Lib.PrimeModularDiscriminant",
+  "files": [
+    "Submission/Lib/PrimeModularDiscriminant.lean",
+    "Submission/Lib/PrimeModularDiscriminant/Asymptotics.lean",
+    "Submission/Lib/PrimeModularDiscriminant/Resultant.lean"
+  ],
+  "by": "x0029",
+  "gid": "g00049",
+  "from": "lean-pool:Chudnovsky",
+  "purpose": "The discriminant of the prime modular polynomial has leading coefficient ±pᵖ.",
+  "at": 1795941615.9208772,
+  "sha": "875f4dda12780251fa49ca96c438847f2184662b"
+}

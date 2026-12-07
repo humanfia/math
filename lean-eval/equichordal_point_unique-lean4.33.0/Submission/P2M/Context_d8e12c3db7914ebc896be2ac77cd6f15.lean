@@ -1,0 +1,7 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineMatching
+import Submission.Definitions.Def_Geometry_Equichordal_ParametrizedImageGerms
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
+open Geometry.Equichordal Filter Topology Set Function TopologicalSpace
+open scoped Manifold ContDiff

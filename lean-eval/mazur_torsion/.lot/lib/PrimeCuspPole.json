@@ -1,0 +1,13 @@
+{
+  "name": "PrimeCuspPole",
+  "module": "Submission.Lib.PrimeCuspPole",
+  "files": [
+    "Submission/Lib/PrimeCuspPole.lean"
+  ],
+  "by": "x0166",
+  "gid": "g00229",
+  "from": "here:o084",
+  "purpose": "Locating geometric points of the complete curve in the reciprocal-j chart.",
+  "at": 1795946369.1779418,
+  "sha": "3cc208d43e923d894328e79004b5b5e4fa6d7199"
+}

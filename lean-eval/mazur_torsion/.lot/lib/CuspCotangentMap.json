@@ -1,0 +1,13 @@
+{
+  "name": "CuspCotangentMap",
+  "module": "Submission.Lib.CuspCotangentMap",
+  "files": [
+    "Submission/Lib/CuspCotangentMap.lean"
+  ],
+  "by": "x0077",
+  "gid": "g00122",
+  "from": "here:o037",
+  "purpose": "The q-expansion on the cotangent fiber at the Albanese identity.",
+  "at": 1795943308.3829947,
+  "sha": "3fa47f9193b3c1aa3a97ab572f15a692d7461147"
+}

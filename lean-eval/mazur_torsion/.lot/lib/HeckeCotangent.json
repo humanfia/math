@@ -1,0 +1,20 @@
+{
+  "name": "HeckeCotangent",
+  "module": "Submission.Lib.HeckeCotangent",
+  "files": [
+    "Submission/Lib/HeckeCotangent.lean",
+    "Submission/Lib/HeckeCotangent/AugmentedCotangent.lean",
+    "Submission/Lib/HeckeCotangent/CotangentProduct.lean",
+    "Submission/Lib/HeckeCotangent/CotangentRigidity.lean",
+    "Submission/Lib/HeckeCotangent/FaithfulCotangent.lean",
+    "Submission/Lib/HeckeCotangent/HeckeRepresentation.lean",
+    "Submission/Lib/HeckeCotangent/OriginGerm.lean",
+    "Submission/Lib/HeckeCotangent/RationalAnnihilator.lean"
+  ],
+  "by": "x0187",
+  "gid": "g00288",
+  "from": "here:o035",
+  "purpose": "Faithful action of geometric Hecke endomorphisms on rational cotangents",
+  "at": 1795954269.268237,
+  "sha": "8723720090d648beed4cd0a34fb4911819cf5403"
+}

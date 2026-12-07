@@ -1,0 +1,23 @@
+-- Adapted from LOT o145, 08bbd42e at 08bbd42ec69b, Submission/Obl/Piccirillo__shearedGridReducedLeeRank/SchurAudit/Pages/S18/Base.lean.
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Stages.S18
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskData.Left18
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.SchurAudit.PackedComparisonData
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.SchurAudit.Pointers.S18
+
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S18
+
+open DiskReplay Stages.S18
+
+abbrev expanded := view left18Expanded
+abbrev reduced := view left18Reduced
+/-- Discarded columns and rows, checked against the pivot roles at every site. -/
+def expandedMasks : Audit.PackedComparison.Masks := ⟨0x294848042010a5029424009295012529004205284804088a50290a50814a0100094a0005284200124852814a1008014a120090814904020104a0408a5084024a524008400a50849000084a500090a502942012400824804a500092949215210248821002940920940910494a0010814a48014a0494a48424880949249104252924010804082949002940,0x4221050854010804300002840144084052950852550a001880481082021002aa22105408410c540020c402104a30021042a0a542450a85412151801082188010892220a81082100aa02118e2200108062094402a0091111082a00422400508890290a8842a24042a2000021514a5421031421500219221102a43241240210840114a55182842062842a⟩
+
+def reducedMasks : Audit.PackedComparison.Masks :=
+  let removed := 0x2d6a5854a550b582d72400bad51565ad056b55ad6d54a88bd82d8b58a16b012aab6b0545ac52c5524a5ec16b14ab016b162a9ad56d54aa5516b5588b58a58a4b5ad22a4a8b58a590aa0a5bde2290b582f6295642a82d915b582a92d6b615718ad8ab1a8ad6ab60d6ab10496b515ad56b4b156b5496bda6358aad7b65b50635ad2515ad558aad6962ad6a
+  ⟨removed,removed⟩
+
+abbrev expandedBlock := Audit.PackedComparison.page stage false left18Expanded Audit.Pointers.S18.expanded expandedMasks
+abbrev reducedBlock := Audit.PackedComparison.page stage true left18Reduced Audit.Pointers.S18.reduced reducedMasks
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskSchur.Views.S18

@@ -1,0 +1,13 @@
+{
+  "name": "HeckePrimeIndex",
+  "module": "Submission.Lib.HeckePrimeIndex",
+  "files": [
+    "Submission/Lib/HeckePrimeIndex.lean"
+  ],
+  "by": "x0126",
+  "gid": "g00203",
+  "from": null,
+  "purpose": "At a prime index the triangular representatives consist of the translated",
+  "at": 1795945609.569472,
+  "sha": "210fc26f7dea60055c0886487358cbe94d1b113a"
+}

@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_gleason_theorem_separable",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "gleason_theorem_separable-lean4.32.2"
+  ]
+}

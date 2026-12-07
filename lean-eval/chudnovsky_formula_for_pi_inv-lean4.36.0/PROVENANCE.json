@@ -1,0 +1,8 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_chudnovsky_formula_for_pi_inv",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "chudnovsky_formula_for_pi_inv-lean4.33.0",
+    "chudnovsky_formula_for_pi_inv-lean4.34.0"
+  ]
+}

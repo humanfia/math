@@ -1,0 +1,14 @@
+{
+  "name": "GroupHomExtension",
+  "module": "Submission.Lib.GroupHomExtension",
+  "files": [
+    "Submission/Lib/GroupHomExtension.lean",
+    "Submission/Lib/GroupHomExtension/Descent.lean"
+  ],
+  "by": "x0075",
+  "gid": "g00114",
+  "from": "here:o035",
+  "purpose": "Extending a generic-fiber homomorphism from an open on which it is defined.",
+  "at": 1795943079.3690612,
+  "sha": "83ae223957f27b96dfe125aa46a6d372660d38b5"
+}

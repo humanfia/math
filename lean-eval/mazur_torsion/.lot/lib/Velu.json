@@ -1,0 +1,13 @@
+{
+  "name": "Velu",
+  "module": "Submission.Lib.Velu",
+  "files": [
+    "Submission/Lib/Velu.lean"
+  ],
+  "by": "x0053",
+  "gid": "g00069",
+  "from": null,
+  "purpose": "Vélu's coordinate sums for a finite subgroup of odd order",
+  "at": 1795942069.4468453,
+  "sha": "e6d75381da4ca58d6947723b9f3a6f63ca3b4e3b"
+}

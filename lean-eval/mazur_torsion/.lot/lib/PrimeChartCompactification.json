@@ -1,0 +1,16 @@
+{
+  "name": "PrimeChartCompactification",
+  "module": "Submission.Lib.PrimeChartCompactification",
+  "files": [
+    "Submission/Lib/PrimeChartCompactification.lean",
+    "Submission/Lib/PrimeChartCompactification/AffineClosure.lean",
+    "Submission/Lib/PrimeChartCompactification/ChartModel.lean",
+    "Submission/Lib/PrimeChartCompactification/ProjectiveLine.lean"
+  ],
+  "by": "x0074",
+  "gid": "g00125",
+  "from": "here:o034",
+  "purpose": "Proper flat models of the reciprocal modular chart at prime level.",
+  "at": 1795943512.7079215,
+  "sha": "27238a3cff5fc0ac9c4299f1018f3b4ce4804cf4"
+}

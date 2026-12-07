@@ -1,0 +1,20 @@
+{
+  "name": "CurvePicard",
+  "module": "Submission.Lib.CurvePicard",
+  "files": [
+    "Submission/Lib/CurvePicard.lean",
+    "Submission/Lib/CurvePicard/Abel.lean",
+    "Submission/Lib/CurvePicard/Cartier.lean",
+    "Submission/Lib/CurvePicard/CurvePoints.lean",
+    "Submission/Lib/CurvePicard/LocalEquations.lean",
+    "Submission/Lib/CurvePicard/PicardClasses.lean",
+    "Submission/Lib/CurvePicard/Relative.lean",
+    "Submission/Lib/CurvePicard/Weil.lean"
+  ],
+  "by": "x0148",
+  "gid": "g00226",
+  "from": "here:o076",
+  "purpose": "Line bundle classes, their geometric divisor presentation and the relative",
+  "at": 1795946207.1021378,
+  "sha": "2bca774031db9f773261f6b2479542a9f8f60938"
+}

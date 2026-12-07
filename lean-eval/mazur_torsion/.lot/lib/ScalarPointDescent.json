@@ -1,0 +1,13 @@
+{
+  "name": "ScalarPointDescent",
+  "module": "Submission.Lib.ScalarPointDescent",
+  "files": [
+    "Submission/Lib/ScalarPointDescent.lean"
+  ],
+  "by": "x0202",
+  "gid": "g00293",
+  "from": "here:o087",
+  "purpose": "Primary isogeny descent by indices and height bounds, together with the",
+  "at": 1795956468.039321,
+  "sha": "66c2b81accfb9aaf204f36c27638ad79d17e1082"
+}

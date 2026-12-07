@@ -1,0 +1,23 @@
+import Mathlib
+import ChallengeDeps
+import Submission.Obl.SphereFlow__PIC2__bw_active_constraints_euler.Euler
+set_option linter.unusedVariables false
+
+/-!
+# `Submission.SphereFlow.PIC2.bw_active_constraints_euler`
+
+Prove the theorem at the end of this file and keep its statement exactly as
+it is. Put helper declarations in `namespace Submission.Obl.SphereFlow__PIC2__bw_active_constraints_euler`, where others can
+reuse them, or make them `private`. Only this file and `Submission/Obl/SphereFlow__PIC2__bw_active_constraints_euler/`
+belong to this obligation.
+-/
+
+open Submission.Obl.SphereFlow__PIC2__bw_active_constraints_euler
+open Submission.Obl.SphereFlow__PIC2__strict_pic2_margin
+open Submission.Obl.SphereFlow__PIC2__shifted_pinching_remainder
+
+set_option maxHeartbeats 800000
+
+theorem Submission.SphereFlow.PIC2.bw_active_constraints_euler : ∀ n:ℕ, 4≤n→ (fun (alg:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ Prop)=>(fun (round:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (ric:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ ℝ))=>(fun (scal:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ ℝ)=>(fun (Q:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (frame:(Fin 4→ Fin n→ ℝ)→ Prop)=>(fun (test:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin 4→ Fin n→ ℝ)→ ℝ→ ℝ→ ℝ)=>(fun (pic:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ Prop)=>(fun (b:ℝ→ ℝ)=>(fun (a:ℝ→ ℝ)=>(fun (p:ℝ→ ℝ)=>(fun (kn:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (deform:ℝ→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (undo:ℝ→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (X:ℝ→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (gap:ℝ→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ (Fin n→ ℝ)→ ℝ)=>(fun (pinch:ℝ→ (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)→ Prop)=>(fun (cones:ℝ→ Set (Fin n→ Fin n→ Fin n→ Fin n→ ℝ))=>(fun (linearFacts:Prop)=>(fun (ricciGain:Prop)=>(fun (activePIC:Prop)=>(fun (euler:Prop)=>linearFacts→ activePIC→ ricciGain→ euler) (∀ α β:ℝ, 0<α→ α≤β→ ∃ c τ:ℝ, 0<c∧0<τ∧∀ s ∈ Set.Icc α β, ∀ R ∈ cones s, ‖R‖=1→ ∀ t ∈ Set.Ioc 0 τ, ∀ S:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ), alg S→ ‖S - (R+t • Q R)‖≤c*t→ S ∈ cones s)) (∀ s:ℝ, 0<s→ ∀ R:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ), pic R→ pinch s R→ R≠0→ ∀ e:(Fin 4→ Fin n→ ℝ), frame e→ ∀ x y:ℝ, x ∈ Set.Icc (-1:ℝ) 1→ y ∈ Set.Icc (-1:ℝ) 1→ test R e x y=0→ 0<test (X s R) e x y)) (∀ s:ℝ, 0<s→ ∀ R:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ), pic R→ pinch s R→ R≠0→ ∀ v:(Fin n→ ℝ), (∑ i, v i*v i)=1→ gap s R v=0→ 0<gap s (X s R) v)) ((∀ s:ℝ, 0<s→ ∀ R:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ), alg R→ alg (deform s R)∧alg (undo s R)∧undo s (deform s R)=R∧deform s (undo s R)=R)∧(∀ R:(Fin n→ Fin n→ Fin n→ Fin n→ ℝ), alg R→ alg (Q R))∧ContinuousOn (fun z:ℝ × (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)=>deform z.1 z.2) (Set.prod (Set.Ioi 0) Set.univ)∧ContinuousOn (fun z:ℝ × (Fin n→ Fin n→ Fin n→ Fin n→ ℝ)=>undo z.1 z.2) (Set.prod (Set.Ioi 0) Set.univ))) (fun s=>{R | ∃ S, pic S∧pinch s S∧R=deform s S})) (fun s R=>∀ v:(Fin n→ ℝ), p s*scal R/(n:ℝ)*(∑ i, v i*v i)≤∑ i, ∑ j, ric R i j*v i*v j)) (fun s R v=>(∑ i, ∑ j, ric R i j*v i*v j) - p s*scal R/(n:ℝ)*(∑ i, v i*v i))) (fun s R=>undo s (Q (deform s R)))) (fun s R i j k l=>R i j k l - (b s/(1+((n:ℝ) - 2)*b s))*kn R i j k l+(2*(b s/(1+((n:ℝ) - 2)*b s) - a s/(1+2*((n:ℝ) - 1)*a s))*scal R/(n:ℝ))*round i j k l)) (fun s R i j k l=>R i j k l+b s*kn R i j k l+(2*(a s - b s)*scal R/(n:ℝ))*round i j k l)) (fun R i j k l=>ric R i k*(if j=l then 1 else 0) - ric R i l*(if j=k then 1 else 0) - ric R j k*(if i=l then 1 else 0)+ric R j l*(if i=k then 1 else 0))) (fun s=>if s≤(1:ℝ)/2 then 1 - 1/(1+((n:ℝ) - 2)*s ^ 2) else 1 - 4/((n:ℝ) - 2+8*s))) (fun s=>if s≤(1:ℝ)/2 then (2*s+((n:ℝ) - 2)*s ^ 2)/(2*(1+((n:ℝ) - 2)*s ^ 2)) else s)) (fun s=>if s≤(1:ℝ)/2 then s else 1/2)) (fun R=>alg R∧∀ e:(Fin 4→ Fin n→ ℝ), frame e→ ∀ a b:ℝ, a ∈ Set.Icc (-1:ℝ) 1→ b ∈ Set.Icc (-1:ℝ) 1→ 0≤test R e a b)) (fun R e a b=>(∑ i, ∑ j, ∑ k, ∑ l, R i j k l*e 0 i*e 2 j*e 0 k*e 2 l)+a ^ 2*(∑ i, ∑ j, ∑ k, ∑ l, R i j k l*e 0 i*e 3 j*e 0 k*e 3 l)+b ^ 2*(∑ i, ∑ j, ∑ k, ∑ l, R i j k l*e 1 i*e 2 j*e 1 k*e 2 l)+a ^ 2*b ^ 2*(∑ i, ∑ j, ∑ k, ∑ l, R i j k l*e 1 i*e 3 j*e 1 k*e 3 l) - 2*a*b*(∑ i, ∑ j, ∑ k, ∑ l, R i j k l*e 0 i*e 1 j*e 2 k*e 3 l))) (fun e=>∀ a b, ∑ i, e a i*e b i=if a=b then 1 else 0)) (fun R i j k l=>∑ p, ∑ q, (R i j p q*R k l p q+2*R i p k q*R j p l q - 2*R i p l q*R j p k q))) (fun R=>∑ i, ∑ j, R i j i j)) (fun R i j=>∑ k, R i k j k)) (fun i j k l=>(if i=k then 1 else 0)*(if j=l then 1 else 0) - (if i=l then 1 else 0)*(if j=k then 1 else 0))) (fun R=>(∀ i j k l, R i j k l=-R j i k l)∧(∀ i j k l, R i j k l=R k l i j)∧∀ i j k l, R i j k l+R j k i l+R k i j l=0) := by
+  intro n hn
+  exact euler (n := n) hn

@@ -1,0 +1,18 @@
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.ArchimedeanPowerIndex
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.FinitePlaceCompletionInstances
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.LocalResidueArithmetic
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.FinitePlacePowerIndex
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.NormContainment
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.SupportedIdeleIndex
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.SupportedPrincipalQuotient
+import Submission.External.CFT.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.PrimePowerKummerIndex
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+/-!
+# Idele-class power-local-unit quotient
+
+This aggregate preserves the public import path while the implementation is
+organized by the mathematical stages of the norm-index argument.
+-/

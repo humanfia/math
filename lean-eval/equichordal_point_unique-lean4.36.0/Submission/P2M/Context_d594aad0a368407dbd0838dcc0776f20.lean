@@ -1,0 +1,5 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RegularAffineTrajectories
+import Submission.Definitions.Def_Geometry_Equichordal_FiniteBoundaryHistoryModels
+import Mathlib.Topology.DiscreteSubset
+
+open Geometry.Equichordal Set Metric Topology

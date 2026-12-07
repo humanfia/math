@@ -1,0 +1,20 @@
+{
+  "name": "AbelDegreeSpecialization",
+  "module": "Submission.Lib.AbelDegreeSpecialization",
+  "files": [
+    "Submission/Lib/AbelDegreeSpecialization.lean",
+    "Submission/Lib/AbelDegreeSpecialization/GenericDegree.lean",
+    "Submission/Lib/AbelDegreeSpecialization/ModelAbelSum.lean",
+    "Submission/Lib/AbelDegreeSpecialization/OrderedAbelSum.lean",
+    "Submission/Lib/AbelDegreeSpecialization/RationalAbelDegree.lean",
+    "Submission/Lib/AbelDegreeSpecialization/ResidueDegree.lean",
+    "Submission/Lib/AbelDegreeSpecialization/TupleGeometry.lean",
+    "Submission/Lib/AbelDegreeSpecialization/VerticalValuation.lean"
+  ],
+  "by": "x0181",
+  "gid": "g00263",
+  "from": "here:o037",
+  "purpose": "Specializing degrees of dominant ordered Abel maps over a discrete valuation ring.",
+  "at": 1795948751.6202724,
+  "sha": "eeabafee9c4ae1df31c72791b5d839b10e866233"
+}

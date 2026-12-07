@@ -1,0 +1,13 @@
+{
+  "name": "VeluCovariance",
+  "module": "Submission.Lib.VeluCovariance",
+  "files": [
+    "Submission/Lib/VeluCovariance.lean"
+  ],
+  "by": "x0033",
+  "gid": "g00086",
+  "from": "here:o017",
+  "purpose": "Vélu quotient equations under a field embedding and a change of Weierstrass variables.",
+  "at": 1795942633.4073079,
+  "sha": "2e2c7d775e1ab8226d5e91f2efe3d5dc3e09afda"
+}

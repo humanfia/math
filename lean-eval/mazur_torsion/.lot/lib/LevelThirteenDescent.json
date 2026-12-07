@@ -1,0 +1,13 @@
+{
+  "name": "LevelThirteenDescent",
+  "module": "Submission.Lib.LevelThirteenDescent",
+  "files": [
+    "Submission/Lib/LevelThirteenDescent.lean"
+  ],
+  "by": "x0026",
+  "gid": "g00036",
+  "from": null,
+  "purpose": "Rings, elements, and ideals used for two-descent on the level-13 sextic.",
+  "at": 1795940962.6572359,
+  "sha": "b82551553fb0dee2c49ce4419a8bc03ba05adb6b"
+}

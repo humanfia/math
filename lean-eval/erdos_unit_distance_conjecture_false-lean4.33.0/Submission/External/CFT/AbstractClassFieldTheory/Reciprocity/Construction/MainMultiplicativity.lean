@@ -1,0 +1,18 @@
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.FrobeniusActionRemainder
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.ConjugatePrimeNorm
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.CorrectionSum
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.FrobeniusPowerSumRelation
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.NormClassRelation
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.PrimeUnitDifferences
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.FiniteStageCorrections
+import Submission.External.CFT.AbstractClassFieldTheory.Reciprocity.Construction.MainMultiplicativity.ReciprocityMapMul
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+/-!
+# Multiplicativity of the abstract reciprocity map
+
+This aggregate exposes the construction proving that the abstract reciprocity
+map respects multiplication.
+-/

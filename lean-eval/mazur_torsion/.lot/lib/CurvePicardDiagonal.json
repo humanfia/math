@@ -1,0 +1,21 @@
+{
+  "name": "CurvePicardDiagonal",
+  "module": "Submission.Lib.CurvePicardDiagonal",
+  "files": [
+    "Submission/Lib/CurvePicardDiagonal.lean",
+    "Submission/Lib/CurvePicardDiagonal/Conormal.lean",
+    "Submission/Lib/CurvePicardDiagonal/Diagonal.lean",
+    "Submission/Lib/CurvePicardDiagonal/DiagonalIdeal.lean",
+    "Submission/Lib/CurvePicardDiagonal/Effective.lean",
+    "Submission/Lib/CurvePicardDiagonal/Generators.lean",
+    "Submission/Lib/CurvePicardDiagonal/IdealStalk.lean",
+    "Submission/Lib/CurvePicardDiagonal/PointIdeal.lean",
+    "Submission/Lib/CurvePicardDiagonal/UniversalClass.lean"
+  ],
+  "by": "x0148",
+  "gid": "g00248",
+  "from": "here:o076",
+  "purpose": "The diagonal line class of a smooth proper pointed relative curve and",
+  "at": 1795947537.8430123,
+  "sha": "0de2746e66de45c95951ad21bf6ff5b250b93e3c"
+}

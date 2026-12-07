@@ -1,0 +1,15 @@
+{
+  "name": "RationalCurveConstancy",
+  "module": "Submission.Lib.RationalCurveConstancy",
+  "files": [
+    "Submission/Lib/RationalCurveConstancy.lean",
+    "Submission/Lib/RationalCurveConstancy/Affine.lean",
+    "Submission/Lib/RationalCurveConstancy/RationalJet.lean"
+  ],
+  "by": "x0099",
+  "gid": "g00197",
+  "from": "here:o048",
+  "purpose": "Rational curves in a proper group scheme.",
+  "at": 1795945367.4696884,
+  "sha": "fd5f7eda9eebad05d5128b2fe423330f303f5c2b"
+}

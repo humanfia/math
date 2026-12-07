@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_ProjectiveCoordinateRatios
+
+open Filter Topology Set Geometry.Equichordal
+open scoped Manifold ContDiff

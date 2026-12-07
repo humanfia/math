@@ -1,0 +1,8 @@
+import Submission.Obl.Weinstein__stationaryWindowActionConcentration.MixedMultiplication
+import Submission.Obl.Weinstein__perturbedRampUpperLimit.ReferenceFlow.ShiftedEstimates
+
+namespace Submission.Obl.Weinstein__perturbedRampUpperLimit.ReferenceFlow.MixedMultiplication
+
+export Submission.Obl.Weinstein__stationaryWindowActionConcentration.MixedMultiplication (core mixed mixed_test mixed_value)
+
+end Submission.Obl.Weinstein__perturbedRampUpperLimit.ReferenceFlow.MixedMultiplication

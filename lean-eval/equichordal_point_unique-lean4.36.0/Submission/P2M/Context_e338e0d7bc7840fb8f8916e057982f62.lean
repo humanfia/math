@@ -1,0 +1,7 @@
+import Submission.Definitions.Def_Geometry_Equichordal_RawBoundaryTrajectories
+import Mathlib.Topology.IsLocalHomeomorph
+import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Topology.Algebra.GroupWithZero
+
+open Geometry.Equichordal Filter Topology Set Function

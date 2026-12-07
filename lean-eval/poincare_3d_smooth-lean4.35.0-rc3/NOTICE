@@ -1,0 +1,45 @@
+NOTICE
+
+The submitted source tree of `poincare_3d_smooth`.
+
+This submission includes code from qinz1yang/differential-geometry (Apache-2.0) at fd2f07fb
+(https://github.com/qinz1yang/differential-geometry/tree/fd2f07fba4c6c102ba626c59153ad98da8f0d442).
+Authors of differential-geometry (its CITATION.cff): Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang, Hongzhou Lin, Zijian Zhang, Ligeng Zhu, Peng Lu, Bennett Chow.
+
+Code copied into this tree
+--------------------------
+
+- Submission/DG/**: 11360 files of differential-geometry's DifferentialGeometry/
+  (exactly the import closure of DifferentialGeometry.Topology.ThreeManifold.PoincareSmooth), in 6381 Lean files.
+  Changes: module names DifferentialGeometry.* renamed to Submission.DG.* (imports and
+  `open private ... from`); `set_option maxSynthPendingDepth 3` (the option the library's
+  lakefile sets) added after each header; a comment naming the source file(s) added at the
+  top of each file. Groups of files are concatenated into one Lean file each, in
+  import order, each original file's text unchanged inside its own `section ... end`
+  (closing the scopes it leaves open), so that the tree has fewer modules.
+  In 6 files, 6 compile-time axiom-audit `run_cmd` blocks
+  (each only checked that the declarations it lists use no axioms beyond propext,
+  Classical.choice and Quot.sound; none declares anything) are replaced by a comment.
+  Files: DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/ChildComparisonInputReduction.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassGeneratorFrontier.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassMinimalHypotheses.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassReduction.lean, DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LocalClassRealizationTransport.lean, DifferentialGeometry/Topology/Algebra/Module/InfiniteCyclicCriterion.lean.
+  The library's LICENSE, NOTICE, CITATION.cff and README.md are in
+  LICENSES/differential-geometry/.
+
+  Third-party code vendored by differential-geometry (DifferentialGeometry/External/)
+  and contained in the copied files; their licences, notices and provenance records are
+  in LICENSES/differential-geometry/External/<name>/:
+  - External/CanonicalTopology: canonical-topology/Poincare (Ayush Khaitan and contributors), with adapted source from plby/HopfProblem; Apache-2.0
+  - External/ClassificationOfSurfaces: mccorvie/classification-of-surfaces @ e3c7230f (the ClassificationOfSurfaces contributors, Steven Sivek, Kai Lam); Apache-2.0
+  - External/DeGiorgi: scottnarmstrong/DeGiorgi @ 4c1b307 (Scott Armstrong, Julia Kempe); Apache-2.0
+  - External/RiemannMapping: see External/RiemannMapping/UPSTREAM.json and its LICENSE; Apache-2.0
+  - External/Schoenflies: alonamaloh/schoenflies-lean @ 05a43d29 (Alvaro Begue); Apache-2.0
+  - External/TauCeti: TauCetiProject/TauCeti @ 3358033b (Joseph Tooby-Smith and the Tau Ceti contributors); Apache-2.0
+
+Imported libraries (pinned in lake-manifest.json; not part of this tree)
+-------------------------------------------------------------------------
+
+- Lean core (Init, Std, Lean, Lake), leanprover/lean4:v4.35.0-rc3: Apache-2.0
+- mathlib https://github.com/leanprover-community/mathlib4.git @ 5e0c4e5239cb0a2d86d68a884bf52cfd963fce22: Apache-2.0
+  and its dependencies (batteries 33131f4f, aesop a90fbf7b, Qq 37b0ba0b, plausible fb13df72,
+  importGraph 7e81a29b, proofwidgets c643bbb3, LeanSearchClient 29ff4702: Apache-2.0; Cli 843844fa: MIT)
+- lean-pool https://github.com/Vilin97/lean-pool.git @ e9d53e9cbcff8dfd0cc816ba94db7a26b082929f: required by
+  the problem's lakefile; this tree imports none of it

@@ -1,0 +1,13 @@
+{
+  "name": "TwoChartSections",
+  "module": "Submission.Lib.TwoChartSections",
+  "files": [
+    "Submission/Lib/TwoChartSections.lean"
+  ],
+  "by": "x0073",
+  "gid": "g00088",
+  "from": null,
+  "purpose": "Lifting sections on two polynomial charts from congruences on their overlap.",
+  "at": 1795942650.313895,
+  "sha": "49dde6830ff9d99d15dd27595d760c9a22f8604f"
+}

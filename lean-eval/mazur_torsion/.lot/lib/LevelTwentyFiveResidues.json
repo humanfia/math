@@ -1,0 +1,13 @@
+{
+  "name": "LevelTwentyFiveResidues",
+  "module": "Submission.Lib.LevelTwentyFiveResidues",
+  "files": [
+    "Submission/Lib/LevelTwentyFiveResidues.lean"
+  ],
+  "by": "x0092",
+  "gid": "g00120",
+  "from": null,
+  "purpose": "Numerators of functions with one possible pole on the level-25 curve and their",
+  "at": 1795943255.1338904,
+  "sha": "9664853808938610ce91751d327a04a3f5004075"
+}

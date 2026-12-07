@@ -1,0 +1,3 @@
+import Submission.Degree41Finite.CertificatePart09
+
+set_option warningAsError true

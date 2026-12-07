@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_ising_2d_phase_transition",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "ising_2d_phase_transition-lean4.32.2"
+  ]
+}

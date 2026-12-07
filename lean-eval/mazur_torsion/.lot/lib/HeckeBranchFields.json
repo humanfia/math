@@ -1,0 +1,13 @@
+{
+  "name": "HeckeBranchFields",
+  "module": "Submission.Lib.HeckeBranchFields",
+  "files": [
+    "Submission/Lib/HeckeBranchFields.lean"
+  ],
+  "by": "x0138",
+  "gid": "g00179",
+  "from": null,
+  "purpose": "Function fields of Hecke branches on the common ramified cusp disk.",
+  "at": 1795944739.0485358,
+  "sha": "983bc1245513d329a9dce884ee3b4b5419893bcf"
+}

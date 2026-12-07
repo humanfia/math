@@ -1,0 +1,13 @@
+{
+  "name": "SplitToricReduction",
+  "module": "Submission.Lib.SplitToricReduction",
+  "files": [
+    "Submission/Lib/SplitToricReduction.lean"
+  ],
+  "by": "x0217",
+  "gid": "g00306",
+  "from": "here:o093",
+  "purpose": "A marked Néron model and its split toric identity component over the",
+  "at": 1795960627.6258402,
+  "sha": "ed23ab47dbff6edfc1b13a9368b2d4215c915514"
+}

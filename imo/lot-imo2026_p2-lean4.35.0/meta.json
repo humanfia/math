@@ -1,0 +1,388 @@
+{
+ "id": "imo2026_p2",
+ "competition": "IMO 2026",
+ "problem": 2,
+ "result": "proved",
+ "statement_source": "AxiomMath/IMO2026 c5a6a08 problem.lean (written by AxiomProver; its solution.lean is not used)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h; harness bench/imo2125/run.sh (branch zhengyang-imo2125-lot461)",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 979.8,
+ "revives": 1,
+ "started_utc": "2026-11-18T11:25:43Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "sine_rule_L"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "sine_rule_K"
+  },
+  "o003": {
+   "state": "waiting-children",
+   "lean_name": "core_scalene"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "core_isosceles"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "iso_angle_conv"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "iso_side_order"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "iso_mirror_angles"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "iso_dist_eq"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "iso_circumcentre"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "pow_M"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "pow_N"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "lens_M"
+  },
+  "o013": {
+   "state": "accepted",
+   "lean_name": "lens_N"
+  },
+  "o014": {
+   "state": "waiting-children",
+   "lean_name": "trig_core"
+  },
+  "o015": {
+   "state": "superseded",
+   "lean_name": "iso_mirror_reflect_K"
+  },
+  "o016": {
+   "state": "superseded",
+   "lean_name": "iso_mirror_reflect_L"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "iso_mirror_angle_transport"
+  },
+  "o018": {
+   "state": "accepted",
+   "lean_name": "tc_keq_leq"
+  },
+  "o019": {
+   "state": "accepted",
+   "lean_name": "tc_cot_relations"
+  },
+  "o020": {
+   "state": "accepted",
+   "lean_name": "tc_cot_lambda"
+  },
+  "o021": {
+   "state": "accepted",
+   "lean_name": "tc_cot_chi"
+  },
+  "o022": {
+   "state": "waiting-children",
+   "lean_name": "tc_dagger"
+  },
+  "o023": {
+   "state": "accepted",
+   "lean_name": "tc_final"
+  },
+  "o024": {
+   "state": "accepted",
+   "lean_name": "lensM_MK"
+  },
+  "o025": {
+   "state": "accepted",
+   "lean_name": "lensM_inside"
+  },
+  "o026": {
+   "state": "accepted",
+   "lean_name": "lensM_AXK"
+  },
+  "o027": {
+   "state": "accepted",
+   "lean_name": "lensM_MX"
+  },
+  "o028": {
+   "state": "accepted",
+   "lean_name": "lensM_ne"
+  },
+  "o029": {
+   "state": "accepted",
+   "lean_name": "powN_angle_order"
+  },
+  "o030": {
+   "state": "accepted",
+   "lean_name": "powN_inside_setup"
+  },
+  "o031": {
+   "state": "accepted",
+   "lean_name": "powN_circle_criterion"
+  },
+  "o032": {
+   "state": "accepted",
+   "lean_name": "lensN_sine_L"
+  },
+  "o033": {
+   "state": "accepted",
+   "lean_name": "lensN_setup"
+  },
+  "o034": {
+   "state": "accepted",
+   "lean_name": "lensN_angle_AYL"
+  },
+  "o035": {
+   "state": "accepted",
+   "lean_name": "lensN_sine_Y"
+  },
+  "o036": {
+   "state": "accepted",
+   "lean_name": "tc_chi_sine"
+  },
+  "o037": {
+   "state": "accepted",
+   "lean_name": "tc_chi_kelim"
+  },
+  "o038": {
+   "state": "accepted",
+   "lean_name": "tc_chi_lelim"
+  },
+  "o039": {
+   "state": "accepted",
+   "lean_name": "tc_chi_core"
+  },
+  "o040": {
+   "state": "accepted",
+   "lean_name": "lam_sine"
+  },
+  "o041": {
+   "state": "accepted",
+   "lean_name": "lam_core"
+  },
+  "o042": {
+   "state": "superseded",
+   "lean_name": "dagger_ratio"
+  },
+  "o043": {
+   "state": "superseded",
+   "lean_name": "dagger_keq"
+  },
+  "o044": {
+   "state": "superseded",
+   "lean_name": "dagger_leq"
+  },
+  "o045": {
+   "state": "superseded",
+   "lean_name": "dagger_close"
+  },
+  "o046": {
+   "state": "superseded",
+   "lean_name": "dagger_final"
+  },
+  "o047": {
+   "state": "superseded",
+   "lean_name": "powN_ray_AKC"
+  },
+  "o048": {
+   "state": "superseded",
+   "lean_name": "powN_ray_BKL"
+  },
+  "o049": {
+   "state": "superseded",
+   "lean_name": "powN_K_in_ABL"
+  },
+  "o050": {
+   "state": "superseded",
+   "lean_name": "powN_sum_two_pi"
+  },
+  "o051": {
+   "state": "superseded",
+   "lean_name": "powN_angle_lt_final"
+  },
+  "o052": {
+   "state": "accepted",
+   "lean_name": "chi_nv"
+  },
+  "o053": {
+   "state": "accepted",
+   "lean_name": "chi_core_lin"
+  },
+  "o054": {
+   "state": "accepted",
+   "lean_name": "chi_core_const"
+  },
+  "o055": {
+   "state": "accepted",
+   "lean_name": "chi_elim"
+  },
+  "o056": {
+   "state": "accepted",
+   "lean_name": "chi_bridge"
+  },
+  "o057": {
+   "state": "accepted",
+   "lean_name": "lensM_position"
+  },
+  "o058": {
+   "state": "superseded",
+   "lean_name": "lensM_order"
+  },
+  "o059": {
+   "state": "superseded",
+   "lean_name": "lensM_setup"
+  },
+  "o060": {
+   "state": "accepted",
+   "lean_name": "chi_cot_angle"
+  },
+  "o061": {
+   "state": "accepted",
+   "lean_name": "lam_nv"
+  },
+  "o062": {
+   "state": "superseded",
+   "lean_name": "bridge_prod_ident"
+  },
+  "o063": {
+   "state": "superseded",
+   "lean_name": "bridge_final"
+  },
+  "o064": {
+   "state": "accepted",
+   "lean_name": "lensM_XL_cross"
+  },
+  "o065": {
+   "state": "accepted",
+   "lean_name": "dagger_ratio"
+  },
+  "o066": {
+   "state": "open",
+   "lean_name": "dagger_close"
+  },
+  "o067": {
+   "state": "accepted",
+   "lean_name": "dagger_final"
+  },
+  "o068": {
+   "state": "accepted",
+   "lean_name": "lensN_K_inside_angle"
+  },
+  "o069": {
+   "state": "accepted",
+   "lean_name": "lensN_crossing"
+  },
+  "o070": {
+   "state": "accepted",
+   "lean_name": "lensN_noncollinear"
+  },
+  "o071": {
+   "state": "accepted",
+   "lean_name": "lensN_any_angle"
+  },
+  "o072": {
+   "state": "accepted",
+   "lean_name": "lensN_ay_angle"
+  },
+  "o073": {
+   "state": "accepted",
+   "lean_name": "lensN_sine_rule_ANY"
+  },
+  "o074": {
+   "state": "accepted",
+   "lean_name": "lensN_degenerate_Y"
+  },
+  "o075": {
+   "state": "superseded",
+   "lean_name": "powN_inside_noncollinear"
+  },
+  "o076": {
+   "state": "superseded",
+   "lean_name": "powN_inside_opposite_side"
+  },
+  "o077": {
+   "state": "superseded",
+   "lean_name": "powN_inside_angle_sum"
+  },
+  "o078": {
+   "state": "superseded",
+   "lean_name": "lensM_MX_angle_AMX"
+  },
+  "o079": {
+   "state": "superseded",
+   "lean_name": "lensM_MX_angle_AXM"
+  },
+  "o080": {
+   "state": "superseded",
+   "lean_name": "lensM_MX_sine_rule"
+  },
+  "o081": {
+   "state": "accepted",
+   "lean_name": "lensM_XL_nondegenerate"
+  },
+  "o082": {
+   "state": "accepted",
+   "lean_name": "lensM_XL_B_opposite_C"
+  },
+  "o083": {
+   "state": "accepted",
+   "lean_name": "lensM_XL_L_same_C"
+  },
+  "o084": {
+   "state": "accepted",
+   "lean_name": "lensM_XL_X_same_M"
+  },
+  "o085": {
+   "state": "accepted",
+   "lean_name": "dagger_sines"
+  },
+  "o086": {
+   "state": "accepted",
+   "lean_name": "dagger_trig"
+  },
+  "o087": {
+   "state": "superseded",
+   "lean_name": "dagger_sinx_zero"
+  },
+  "o088": {
+   "state": "superseded",
+   "lean_name": "dagger_siny_zero"
+  },
+  "o089": {
+   "state": "superseded",
+   "lean_name": "dagger_sinf_zero"
+  },
+  "o090": {
+   "state": "superseded",
+   "lean_name": "dagger_sing_zero"
+  },
+  "o091": {
+   "state": "superseded",
+   "lean_name": "dagger_main"
+  }
+ },
+ "decomposed": true,
+ "sessions": 231,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

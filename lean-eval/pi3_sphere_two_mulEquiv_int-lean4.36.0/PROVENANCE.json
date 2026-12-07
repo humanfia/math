@@ -1,0 +1,7 @@
+{
+  "origin": "hf:hmzprover/lean-perf-bench@1a1c7e0ec2 row lean_eval_pi3_sphere_two_mul_equiv_int",
+  "lean_version": "4.36.0",
+  "other_versions_of_same_problem": [
+    "pi3_sphere_two_mulEquiv_int-lean4.32.0-rc1"
+  ]
+}

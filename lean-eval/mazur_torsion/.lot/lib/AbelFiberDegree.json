@@ -1,0 +1,17 @@
+{
+  "name": "AbelFiberDegree",
+  "module": "Submission.Lib.AbelFiberDegree",
+  "files": [
+    "Submission/Lib/AbelFiberDegree.lean",
+    "Submission/Lib/AbelFiberDegree/AbelFiber.lean",
+    "Submission/Lib/AbelFiberDegree/DivisorPencil.lean",
+    "Submission/Lib/AbelFiberDegree/GenericFinite.lean",
+    "Submission/Lib/AbelFiberDegree/GeometricFibers.lean"
+  ],
+  "by": "x0181",
+  "gid": "g00255",
+  "from": "here:o058",
+  "purpose": "Degree bounds from point counts for generically finite Abel maps.",
+  "at": 1795948283.4449687,
+  "sha": "ff06790c10eb2604bed6e4e5181d91bf497cd687"
+}

@@ -1,0 +1,23 @@
+-- Adapted from LOT o145, 59fe0038 at 59fe003816c6, Submission/Obl/Piccirillo__shearedGridReducedLeeRank/DiskProductData/Right07.lean.
+import Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskProductStage
+
+/- Ported from this LOT tree, o134/x0351, d08cc0d, DiskProductData/Right07.lean. -/
+
+/-! Integer data from the two-disk computation of o145/x0319 (989b770). -/
+namespace Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskReplay
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 12000000
+
+-- The matching bank and physical slots are those of o059/x0206,
+-- DiskSchur/Stages/S38.lean (ef66185).
+
+private def right07patterns : Pages :=
+  (.block 31 0x33a29180e7450123ce468a039c0d049738091a2c56723018ace0246958d1c051a2b380856341270ac2468e0d15849c0a291b381234567)
+
+private def right07slots : Pages :=
+  (.block 64 0x100028101000100010201c1c1c003000102010101000384010401c301c001000000000000000000010003008100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000282810001000100028283000100010001810100010000000000000000000000000000000000000000000000000000000000000000840101010281000100010003028100010000000000000000000100014081000100000000000000000001000242810001000100034301c001000100008081000100010000808300010001000303034001)
+
+def right07Products : Products.Stage := ⟨8,right07patterns,5,right07slots⟩
+
+end Submission.Obl.Piccirillo__shearedUpperUnitVanishes.DiskReplay

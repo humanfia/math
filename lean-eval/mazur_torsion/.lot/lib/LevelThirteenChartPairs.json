@@ -1,0 +1,13 @@
+{
+  "name": "LevelThirteenChartPairs",
+  "module": "Submission.Lib.LevelThirteenChartPairs",
+  "files": [
+    "Submission/Lib/LevelThirteenChartPairs.lean"
+  ],
+  "by": "x0063",
+  "gid": "g00085",
+  "from": "here:o031",
+  "purpose": "Integral chart coordinates and congruences for ideals of the level-13 sextic.",
+  "at": 1795942592.6232674,
+  "sha": "9230c4e12684e43020e4a9ab66af3685f140faaa"
+}

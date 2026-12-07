@@ -1,0 +1,127 @@
+{
+ "id": "imo2023_p6",
+ "competition": "IMO 2023",
+ "problem": 6,
+ "result": "proved",
+ "statement_source": "dwrensha/compfiles 1745e6ce (proofs stripped; answer of a determine problem written into the statement)",
+ "lean": "v4.35.0",
+ "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+ "prover": "LOT 4.6.1 (humanfia/hmz-prover-dev a4e8a83), hmz-47 (humanize-lot ccd53e30), boundary=h",
+ "model": "deepseek-v4.1-flash-1017 for every role (Claude Code CLI, Infini), one-model tree",
+ "search_engine": "none",
+ "wall_minutes": 442.3,
+ "started_utc": "2026-11-14T06:36:52Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "p6.nondegenerate"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "p6.coaxal"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "p6.two_points"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "p6.reflection_perpBisector"
+  },
+  "o005": {
+   "state": "superseded",
+   "lean_name": "p6.reflection_mem_affineSpan"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "p6.eq_of_mem_line_perpBisector"
+  },
+  "o007": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.similarity"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.transfer"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.coordinates"
+  },
+  "o010": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.angle"
+  },
+  "o011": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.circles"
+  },
+  "o012": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.radical"
+  },
+  "o013": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_normal_form"
+  },
+  "o014": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_medians"
+  },
+  "o015": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_meet_coords"
+  },
+  "o016": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_circle_image"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_angle_relation"
+  },
+  "o018": {
+   "state": "superseded",
+   "lean_name": "p6.two_points_intersection"
+  },
+  "o019": {
+   "state": "accepted",
+   "lean_name": "p6coaxal.median_lines"
+  },
+  "o020": {
+   "state": "superseded",
+   "lean_name": "p6coaxal.interior_bounds"
+  },
+  "o021": {
+   "state": "superseded",
+   "lean_name": "p6coaxal.scalene_separates"
+  },
+  "o022": {
+   "state": "superseded",
+   "lean_name": "p6coaxal.inter_a2"
+  },
+  "o023": {
+   "state": "superseded",
+   "lean_name": "p6coaxal.inter_b2"
+  },
+  "o024": {
+   "state": "superseded",
+   "lean_name": "p6coaxal.inter_c2"
+  },
+  "o025": {
+   "state": "superseded",
+   "lean_name": "p6twopoints.power_sign"
+  },
+  "o026": {
+   "state": "superseded",
+   "lean_name": "p6twopoints.circles_meet"
+  }
+ },
+ "decomposed": true,
+ "sessions": 57,
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; official check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

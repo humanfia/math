@@ -1,0 +1,13 @@
+{
+  "name": "SpecializedBranchCount",
+  "module": "Submission.Lib.SpecializedBranchCount",
+  "files": [
+    "Submission/Lib/SpecializedBranchCount.lean"
+  ],
+  "by": "x0099",
+  "gid": "g00221",
+  "from": "here:o048",
+  "purpose": "Specialization of conjugate branches by the trace of an idempotent in a finite fiber.",
+  "at": 1795946036.7839825,
+  "sha": "192bf2236bad4262b1787edb00f6195c3a62a5f1"
+}

@@ -1,0 +1,25 @@
+import Mathlib.FieldTheory.Galois.Infinite
+import Mathlib.FieldTheory.Galois.Profinite
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+/-!
+# Closed fixing subgroups
+
+This module packages the closed subgroup attached to an intermediate field in
+the Krull topology.
+-/
+
+noncomputable section
+
+namespace RamificationTheory
+
+/-- The closed fixing subgroup attached to an intermediate field. -/
+@[implicit_reducible]
+noncomputable def closedFixingSubgroup
+    (k Ω : Type*) [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
+    (K : IntermediateField k Ω) : ClosedSubgroup Gal(Ω/k) :=
+  ⟨K.fixingSubgroup, InfiniteGalois.fixingSubgroup_isClosed K⟩
+
+end RamificationTheory

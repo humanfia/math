@@ -1,0 +1,92 @@
+{
+ "id": "imo2026_p5",
+ "competition": "IMO 2026",
+ "problem": 5,
+ "tree": "imo26p5-base",
+ "result": "proved",
+ "lot_result": "proved",
+ "statement_source": "AxiomMath/IMO2026 c5a6a089 problem.lean (MIT), its theorems as the holes; for a determine problem the answer is a definition hole (`def answer ... := sorry`) that the model fills and proves",
+ "lean": "v4.33.0",
+ "mathlib": "6f1ef4e5",
+ "prover": "LOT 4.4 (00dfd46) with hmz a9532a2e, preset default, placement=local in one bubblewrap sandbox per tree, solve_pool 2, dec_pool 1, carry-on off (LOT_CARRY_OFF=1), gate trusted-v8 (LOT 4.4 trusted/lean-eval tools for Lean 4.33, comparator c0c5a52); our own flow eval (TraceLearning docs/eval-flow.md), not the bench/imo2125 harness of the IMO 2021-2025 entries",
+ "model": "Qwen3.8-27B, original BF16 weights (HF revision 1d4bf0f2, not fine-tuned), for every role; self-hosted SGLang 0.5.22 on 4 x H200 (TP4) with MTP speculative decoding; Claude Code 2.1.308; one-model tree; no presence penalty (temperature 1.0, top_k 20, top_p 0.95)",
+ "search_engine": "none (sandbox without network)",
+ "hours_limit": 12,
+ "running_hours": 1.59,
+ "hours_to_proof": 1.59,
+ "started_utc": "2026-11-15T21:28:36Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "superseded",
+   "lean_name": "P5.soundness"
+  },
+  "o002": {
+   "state": "superseded",
+   "lean_name": "P5.completeness"
+  },
+  "o003": {
+   "state": "superseded",
+   "lean_name": "P5s.trans_admissible"
+  },
+  "o004": {
+   "state": "accepted",
+   "lean_name": "P5s.feq_and_nonneg"
+  },
+  "o005": {
+   "state": "accepted",
+   "lean_name": "P5s.shift_bound"
+  },
+  "o006": {
+   "state": "accepted",
+   "lean_name": "P5s.shift_constant"
+  },
+  "o007": {
+   "state": "superseded",
+   "lean_name": "P5s.feq"
+  },
+  "o008": {
+   "state": "superseded",
+   "lean_name": "P5s.shift_nonneg"
+  },
+  "o009": {
+   "state": "superseded",
+   "lean_name": "P5s.bound_from_squeeze"
+  },
+  "o010": {
+   "state": "superseded",
+   "lean_name": "P5s.admissibility_squares"
+  },
+  "o011": {
+   "state": "superseded",
+   "lean_name": "P5s.pos_shifts_equal"
+  },
+  "o012": {
+   "state": "superseded",
+   "lean_name": "P5s.no_fixed_beside_pos_shift"
+  }
+ },
+ "decomposed": true,
+ "sessions": 24,
+ "sessions_by_role": {
+  "prove": 10,
+  "dec": 8,
+  "aud": 5,
+  "final": 1
+ },
+ "model_calls": 926,
+ "input_tokens": 67696030,
+ "output_tokens": 3998244,
+ "input_tokens_server_final_usage": 9089109,
+ "calls_at_64k_output_cap": 20,
+ "tokens_note": "input_tokens: prompt tokens per call summed over the transcripts in trajectories/ (input + cache creation + cache read, as for the other directories); model_calls, output_tokens and input_tokens_server_final_usage from the model server proxy's log",
+ "hardware": {
+  "gpu_hours": 7.0,
+  "layout": "NVIDIA H200, 4 GPUs per tree (TP4)"
+ },
+ "training_use": "these trajectories are the source of the amort-A / amort-B training sets of the TraceLearning project",
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; trusted-v8 check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

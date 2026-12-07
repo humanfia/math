@@ -1,0 +1,15 @@
+{
+  "name": "EtaleGroupPower",
+  "module": "Submission.Lib.EtaleGroupPower",
+  "files": [
+    "Submission/Lib/EtaleGroupPower.lean",
+    "Submission/Lib/EtaleGroupPower/FirstOrder.lean",
+    "Submission/Lib/EtaleGroupPower/SquareZero.lean"
+  ],
+  "by": "x0076",
+  "gid": "g00195",
+  "from": "here:o036",
+  "purpose": "Étale multiplication and group schemes killed by an invertible integer over a field.",
+  "at": 1795945287.7191799,
+  "sha": "81c974a4ad89f46b92eee132540ed3eabcba2abf"
+}

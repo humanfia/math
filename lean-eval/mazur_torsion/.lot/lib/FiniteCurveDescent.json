@@ -1,0 +1,19 @@
+{
+  "name": "FiniteCurveDescent",
+  "module": "Submission.Lib.FiniteCurveDescent",
+  "files": [
+    "Submission/Lib/FiniteCurveDescent.lean",
+    "Submission/Lib/FiniteCurveDescent/ConjugatePolynomial.lean",
+    "Submission/Lib/FiniteCurveDescent/CurveFiber.lean",
+    "Submission/Lib/FiniteCurveDescent/FiberFlatness.lean",
+    "Submission/Lib/FiniteCurveDescent/Normalization.lean",
+    "Submission/Lib/FiniteCurveDescent/OrbitPolynomial.lean",
+    "Submission/Lib/FiniteCurveDescent/WildQuotient.lean"
+  ],
+  "by": "x0210",
+  "gid": "g00302",
+  "from": "here:o093",
+  "purpose": "Descent of normal geometric fibers through finite covers of relative curves.",
+  "at": 1795959577.3644602,
+  "sha": "2536ae374dd5c17fe75a6970df569b21631bc414"
+}

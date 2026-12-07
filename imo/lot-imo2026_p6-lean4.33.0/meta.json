@@ -1,0 +1,124 @@
+{
+ "id": "imo2026_p6",
+ "competition": "IMO 2026",
+ "problem": 6,
+ "tree": "imo26p6-base",
+ "result": "proved",
+ "lot_result": "proved",
+ "statement_source": "AxiomMath/IMO2026 c5a6a089 problem.lean (MIT), its theorems as the holes; for a determine problem the answer is a definition hole (`def answer ... := sorry`) that the model fills and proves",
+ "lean": "v4.33.0",
+ "mathlib": "6f1ef4e5",
+ "prover": "LOT 4.4 (00dfd46) with hmz a9532a2e, preset default, placement=local in one bubblewrap sandbox per tree, solve_pool 2, dec_pool 1, carry-on off (LOT_CARRY_OFF=1), gate trusted-v8 (LOT 4.4 trusted/lean-eval tools for Lean 4.33, comparator c0c5a52); our own flow eval (TraceLearning docs/eval-flow.md), not the bench/imo2125 harness of the IMO 2021-2025 entries",
+ "model": "Qwen3.8-27B, original BF16 weights (HF revision 1d4bf0f2, not fine-tuned), for every role; self-hosted SGLang 0.5.22 on 4 x H200 (TP4) with MTP speculative decoding; Claude Code 2.1.308; one-model tree; no presence penalty (temperature 1.0, top_k 20, top_p 0.95)",
+ "search_engine": "none (sandbox without network)",
+ "hours_limit": 12,
+ "running_hours": 4.65,
+ "hours_to_proof": 4.65,
+ "started_utc": "2026-11-16T01:49:10Z",
+ "obligations": {
+  "root": {
+   "state": "accepted",
+   "lean_name": null
+  },
+  "o001": {
+   "state": "accepted",
+   "lean_name": "p6.enum_lemma"
+  },
+  "o002": {
+   "state": "accepted",
+   "lean_name": "p6.greedy_enum"
+  },
+  "o003": {
+   "state": "accepted",
+   "lean_name": "p6.admissible_periodic"
+  },
+  "o004": {
+   "state": "superseded",
+   "lean_name": "p6.greedy_term_admissible"
+  },
+  "o005": {
+   "state": "superseded",
+   "lean_name": "p6.greedy_admissible_term"
+  },
+  "o006": {
+   "state": "superseded",
+   "lean_name": "p6.finite_minimal_prime_sets"
+  },
+  "o007": {
+   "state": "superseded",
+   "lean_name": "p6.admissible_residues"
+  },
+  "o008": {
+   "state": "accepted",
+   "lean_name": "p6.residue_window"
+  },
+  "o009": {
+   "state": "accepted",
+   "lean_name": "p6.tail_count"
+  },
+  "o010": {
+   "state": "superseded",
+   "lean_name": "p6.few_new_essential_stages"
+  },
+  "o011": {
+   "state": "superseded",
+   "lean_name": "p6.prefix_minimal_bounded"
+  },
+  "o012": {
+   "state": "superseded",
+   "lean_name": "p6.minimal_family_bridge"
+  },
+  "o013": {
+   "state": "superseded",
+   "lean_name": "p6.residue_construct"
+  },
+  "o014": {
+   "state": "accepted",
+   "lean_name": "p6.window_residue_in"
+  },
+  "o015": {
+   "state": "accepted",
+   "lean_name": "p6.window_residue_unique"
+  },
+  "o016": {
+   "state": "superseded",
+   "lean_name": "p6.essential_cofactor"
+  },
+  "o017": {
+   "state": "superseded",
+   "lean_name": "p6.same_cofactor_bound"
+  },
+  "o018": {
+   "state": "superseded",
+   "lean_name": "p6.window_quotient_bounds"
+  },
+  "o019": {
+   "state": "superseded",
+   "lean_name": "p6.window_quotient_base"
+  },
+  "o020": {
+   "state": "superseded",
+   "lean_name": "p6.window_quotient_next"
+  }
+ },
+ "decomposed": true,
+ "sessions": 31,
+ "sessions_by_role": {
+  "prove": 7,
+  "dec": 14,
+  "aud": 9,
+  "final": 1
+ },
+ "model_calls": 2689,
+ "input_tokens": 218126292,
+ "output_tokens": 10383690,
+ "input_tokens_server_final_usage": 25199955,
+ "calls_at_64k_output_cap": 22,
+ "tokens_note": "input_tokens: prompt tokens per call summed over the transcripts in trajectories/ (input + cache creation + cache read, as for the other directories); model_calls, output_tokens and input_tokens_server_final_usage from the model server proxy's log",
+ "hardware": {
+  "gpu_hours": 19.3,
+  "layout": "NVIDIA H200, 4 GPUs per tree (TP4)"
+ },
+ "training_use": "these trajectories are the source of the amort-A / amort-B training sets of the TraceLearning project",
+ "regrade": "fresh workspace from the trusted pristine.tar + only the Submission sources; trusted-v8 check.sh root (comparator, nanoda + Lean kernel replay): okay"
+}

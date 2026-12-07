@@ -1,0 +1,21 @@
+-- Adapted from LOT tree conway_knot_not_smoothly_slice, o148/x0353 at ecc2894,
+-- Submission/Obl/Piccirillo__twistedClaspSurvivorToShearedBand/TwistedBandStart/Spatial/Groups.lean.
+-- Pickup polygons and individual separating axes from o132/x0289 at 27a098a.
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes0
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes1
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes2
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes3
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes4
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes5
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes6
+import Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial.Planes7
+
+namespace Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial
+
+open FastPickup MeshCertificate
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+
+end Submission.Obl.Piccirillo__spliceFramesOfTorusBand.TwistedBandStart.Spatial

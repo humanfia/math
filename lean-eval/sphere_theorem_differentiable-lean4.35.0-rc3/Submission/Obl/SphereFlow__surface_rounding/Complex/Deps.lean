@@ -1,0 +1,18 @@
+import Mathlib
+import ChallengeDeps
+import LeanPool.JacobianDiffgeo.GenusSphereHeadline
+import LeanPool.JacobianDiffgeo.SphereTopology.GlobalPrimitive
+import LeanPool.JacobianDiffgeo.ProperDegree.GenusZeroFinisher
+import LeanPool.JacobianDiffgeo.MappingDegree.Degree
+import LeanPool.JacobianDiffgeo.LocalMultiplicity.Composition
+import Submission.Obl.SphereFlow__conformal_surface_rounding
+import Submission.Obl.constant_curvature_sphere.LocalSphericalFrame
+import Submission.Obl.constant_curvature_sphere.FlatAtlas
+import Submission.Obl.constant_curvature_sphere.InverseFunction
+import Submission.Obl.constant_curvature_sphere.ChartCurvature
+import Submission.Obl.SphereFlow__surface_poisson_normalization
+import Submission.Obl.SphereFlow__SurfaceParabolic__short_time.Geometry.Ident
+
+/-!
+# Dependencies of the complex-analytic route (build anchor)
+-/

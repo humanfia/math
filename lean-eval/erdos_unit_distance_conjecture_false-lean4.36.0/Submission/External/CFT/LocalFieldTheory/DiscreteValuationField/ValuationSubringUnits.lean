@@ -1,0 +1,21 @@
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.RangeRestriction
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.CyclicValueGroup
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.IntegerValuation
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.SeriesValuationEstimates
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.IntegerValuationUniformizer
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.CompleteRangeRestriction
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.UniformizerIntegerValuation
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.RangeRestrictedTopology
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.ValuationSubringUnitMap
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.LocalFieldRangeRestriction
+import Submission.External.CFT.LocalFieldTheory.DiscreteValuationField.ValuationSubringUnits.ValuedExtensionUnitMap
+
+set_option linter.deprecated false
+set_option linter.style.haveILetI false
+set_option linter.ambiguousOpen false
+/-!
+# Units of valuation subrings
+
+This aggregate collects the range-restriction, integer-valuation, topology,
+uniformizer, and extension maps used for units of discrete valuation rings.
+-/

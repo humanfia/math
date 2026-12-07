@@ -1,0 +1,4 @@
+import Submission.Definitions.Def_Geometry_Equichordal_CartesianAffine
+import Submission.Definitions.Def_Geometry_Equichordal_FanCoordinates
+
+open Geometry.Equichordal
