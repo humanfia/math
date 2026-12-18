@@ -1,0 +1,548 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Haus}{\mathcal{H}}
+\newcommand{\Eop}{\mathcal{E}}
+\newcommand{\Dop}{\mathcal{D}}
+\newcommand{\Rop}{\mathcal{R}}
+\newcommand{\Jop}{\mathcal{J}}
+\newcommand{\Ssec}{\mathcal{S}_+}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\divg}{div}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\horiz}{horiz}
+\DeclareMathOperator{\partX}{partX}
+\DeclareMathOperator{\partZ}{partZ}
+\DeclareMathOperator{\swap}{swap}
+\DeclareMathOperator{\chart}{chart}
+\DeclareMathOperator{\slice}{slice}
+\DeclareMathOperator{\coneFn}{coneFn}
+\DeclareMathOperator{\gaussianMass}{gaussianMass}
+\DeclareMathOperator{\gaussianArea}{gaussianArea}
+\DeclareMathOperator{\linkMass}{linkMass}
+\DeclareMathOperator{\sphereArea}{sphereArea}
+\DeclareMathOperator{\diskMean}{diskMean}
+\DeclareMathOperator{\linkMean}{linkMean}
+\DeclareMathOperator{\moment}{moment}
+\DeclareMathOperator{\capped}{capped}
+
+\title[Nonplanar Self-Shrinking Disk in $\R^5$ and All-Dimension Return in $S^{k+4}$]{A Nonplanar $O(2)\times O(2)$-Equivariant Self-Shrinking Disk in $\R^5$\\ and Its All-Dimension Return to Minimal Hyperspheres in $S^{k+4}$}
+
+\subjclass[2020]{Primary 53E10, 53A10, 53C42; Secondary 35J70, 65G20, 68V20}
+\keywords{Mean curvature flow, self-shrinkers, spherical Bernstein problem, minimal cones, Clifford torus, degenerate elliptic equations, Gaussian concentration, computer-assisted proof, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We construct a smooth, properly embedded, nonplanar, $O(2)\times O(2)$-invariant and swap-odd mean curvature flow self-shrinking hypersurface $\Sigma^4 = f^{-1}(0) \subset \R^5 = \R^2_u \oplus \R^2_v \oplus \R_t$ diffeomorphic to $\R^4$ and smoothly asymptotic at infinity, with an explicit $r^{-2}$ collar expansion, to a regular non-minimal $O(2)\times O(2)$-equivariant swap-odd cone $C(L_\infty)$ whose spherical mean curvature balances the $O(r^{-1})$ collar drift. Furthermore, we prove that for \emph{every} sufficiently large integer $k \ge k_0$ (of either parity), $\Sigma^4$ desingularizes into a smooth, non-equatorial, $O(2)\times O(2)\times O(k)$-invariant and swap-odd minimal hypercone $B_k^{-1}(0) \subset \R^5 \oplus \R^k \cong \R^{k+5}$---smooth and regular across the collapsed orbit stratum $Z = 0$---whose spherical link $M_k^{k+3} := B_k^{-1}(0) \cap S^{k+4}$ is an embedded minimal hypersphere diffeomorphic to $S^{k+3}$. Under the concentration chart $\chart_k(x) = (x, \sqrt{k-1}\,e_1)$, rescaled slices $g_k(x) = B_k(\chart_k(x))$ converge to $f(x)$ in $C^\infty_{\mathrm{loc}}(\R^5)$, and the normalized spherical link areas return to the Gaussian area (Colding--Minicozzi entropy) of $\Sigma^4$:
+\[
+  \lim_{k\to\infty} \frac{\Haus^{k+3}(B_k^{-1}(0)\cap S^{k+4})}{\Haus^{k+3}(S^{k+3})}
+  = \frac{\int_{\Sigma^4} e^{-|x|^2/2}\,d\Haus^4(x)}{\int_{\R^4} e^{-|y|^2/2}\,d\Haus^4(y)} < \infty.
+\]
+The proof combines: (i) a singularity-free $(1,2)$-homogeneous profile operator $\Eop_l[H]$ at scale $l_k = (k-1)^{-1}$ whose collapsed face $s=0$ exhibits a positive outward Fichera--Keldysh drift; (ii) a computer-assisted existence and linearized nondegeneracy proof for the Gaussian disk profile $H$ built around a $114\times 301$ dyadic rational Chebyshev trial polynomial with uniform real residual $\le 2\times 10^{-46}$ and three-zone constrained Jacobi coercivity; (iii) uniform commuted Bernstein jet estimates across $s=0$ paired with a geometric desingularization on round spheres $S^{k+3}$ via $SO(k+4)$ rotation generators; and (iv) a parameter-free minimal-cone tangential divergence inequality bounding the exterior second moment by $\frac{5}{k+4}\linkMean_k(A_k)$, combined with Kolmogorov's Strong Law of Large Numbers. We also provide a module-by-module cross-reference to the accompanying Lean~4 formalization.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction and Statement of the Main Theorem}\label{sec:intro}
+
+\subsection{Ambient spaces, symmetries, and level-set curvature operators}
+For a finite index set $I$, write $E(I) := \R^I$ equipped with the standard Euclidean inner product $\ip{x}{y} := \sum_{i\in I} x_i y_i$ and norm $|x| := \sqrt{\ip{x}{x}}$. Set
+\begin{equation}\label{eq:ambient}
+  X := E(\mathrm{Fin}\,5) \cong \R^2_u \oplus \R^2_v \oplus \R_t,
+  \qquad
+  W_k := E(\mathrm{Fin}\,5 \oplus \mathrm{Fin}\,k) \cong X \oplus \R^k_Z,
+\end{equation}
+with canonical projections $\partX : W_k \to X$ and $\partZ : W_k \to \R^k$. For a smooth function $f : E(I) \to \R$ with Euclidean gradient $\nabla f(x)$, Hessian $\nabla^2 f(x)$, and Laplacian $\Delta f(x) = \sum_{i\in I}\partial_{ii}^2 f(x)$, define the \emph{unnormalized level-set mean curvature operator}
+\begin{equation}\label{eq:curvature-op}
+  \Dop[f](x) := |\nabla f(x)|^2 \Delta f(x) - \ip{\nabla f(x)}{\nabla^2 f(x)\nabla f(x)}
+  = |\nabla f(x)|^3 \divg\!\left(\frac{\nabla f}{|\nabla f|}\right)(x).
+\end{equation}
+At a regular zero ($f(x) = 0$ and $|\nabla f(x)| > 0$), the hypersurface $M = f^{-1}(0)$ is minimal ($H_M = 0$) if and only if $\Dop[f](x) = 0$, and satisfies the mean curvature flow self-shrinker equation $\vec{H}_M + \frac{1}{2}x^\perp = 0$ if and only if
+\begin{equation}\label{eq:shrinker-level}
+  \Dop[f](x) = |\nabla f(x)|^2\,\ip{x}{\nabla f(x)}.
+\end{equation}
+
+On $X = \R^5$, the subgroup $O(2)\times O(2) \subset O(5)$ rotates the two planar blocks $(x_0, x_1)$ and $(x_2, x_3)$ independently while fixing $x_4$. Define the block-orbit equivalence relation and the block-swapping reflection $\swap : X \to X$ by
+\begin{align}
+  \mathrm{sameBlocks}(x, y) &:\Longleftrightarrow x_0^2 + x_1^2 = y_0^2 + y_1^2 \;\wedge\; x_2^2 + x_3^2 = y_2^2 + y_3^2 \;\wedge\; x_4 = y_4, \label{eq:sameblocks}\\
+  \swap(x_0, x_1, x_2, x_3, x_4) &:= (x_2, x_3, x_0, x_1, -x_4). \label{eq:swap}
+\end{align}
+On $W_k = X \oplus \R^k$, $O(k)$ acts orthogonally on $\partZ(u)$ while $\widetilde{\swap}(x, z) := (\swap(x), z)$ extends the swap involution.
+
+\subsection{Admissible self-shrinking disks, minimal cones, charts, and areas}
+
+\begin{definition}[Properly embedded self-shrinking disk with $r^{-2}$ collar]\label{def:disk}
+A function $f : X \to \R$ satisfies $\mathrm{disk}(f)$ if:
+\begin{enumerate}[label=(\roman*)]
+  \item $f \in C^\infty(X)$, $f(x) = f(y)$ whenever $\mathrm{sameBlocks}(x, y)$, and $f(\swap(x)) = -f(x)$ for all $x \in X$;
+  \item \emph{Nonplanarity}: there exists $x \in X$ with $f(x) = 0$ and $x_4 \ne 0$;
+  \item \emph{Regular self-shrinker}: for every $x \in f^{-1}(0)$, $|\nabla f(x)|^2 > 0$ and $\Dop[f](x) = |\nabla f(x)|^2\ip{x}{\nabla f(x)}$;
+  \item \emph{Proper disk topology}: there exists a smooth proper topological embedding and immersion $F : \R^4 \to X$ such that $\range(F) = f^{-1}(0)$;
+  \item \emph{Smooth $r^{-2}$ collar at infinity ($\mathrm{collar}(f)$)}: there exist $\delta > 0$ and $h \in C^\infty(\R\times X, \R)$ such that $\{y \in S^4 : h(0, y) = 0\} \ne \emptyset$, $\proj_{T_y S^4}\nabla_y h(0, y) \ne 0$ whenever $|y| = 1$ and $h(0, y) = 0$, and for all $r > 0$ with $r^{-2} < \delta$ and all $y \in S^4$,
+  \begin{equation}\label{eq:collar}
+    h(r^{-2}, y) = 0 \Longleftrightarrow f(r y) = 0.
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Symmetric smooth minimal hypersphere cone]\label{def:cone}
+For $k \in \N$, a function $B : W_k \to \R$ satisfies $\mathrm{cone}(k, B)$ if:
+\begin{enumerate}[label=(\roman*)]
+  \item $B \in C^\infty(W_k \setminus \{0\})$ and $B(a u) = a B(u)$ for all $a > 0$ and $u \in W_k$;
+  \item $B(u) = B(v)$ whenever $\mathrm{sameBlocks}(\partX u, \partX v)$ and $|\partZ u|^2 = |\partZ v|^2$, and $B(\widetilde{\swap}\,u) = -B(u)$ for all $u \in W_k$;
+  \item \emph{Regularity and minimality across $Z = 0$}: for \emph{every} $u \in W_k \setminus \{0\}$ (including points with $\partZ(u) = 0$) satisfying $B(u) = 0$, one has $|\nabla B(u)|^2 > 0$ and $\Dop[B](u) = 0$;
+  \item \emph{Non-equatoriality}: there exists $u \in W_k \setminus \{0\}$ with $B(u) = 0$ and $(\partX u)_4 \ne 0$;
+  \item \emph{Norm-preserving spherical cone parametrization}: there exists a smooth injective immersion $F : \R^{k+4} \to W_k$ satisfying $|F(w)|^2 = |w|^2$ for all $w \in \R^{k+4}$ and $\range(F) = B^{-1}(0)$.
+\end{enumerate}
+\end{definition}
+
+For each $k \ge 1$, define the affine concentration chart $\chart_k : X \to W_k$ by
+\begin{equation}\label{eq:chart}
+  \chart_k(x) := \bigl(x;\, \sqrt{k - 1},\, 0, \dots, 0\bigr),
+\end{equation}
+and define the normalized Gaussian area and normalized spherical link area in $[0, \infty]$ by
+\begin{equation}\label{eq:areas}
+  \gaussianArea(f) := \frac{\int_{f^{-1}(0)} e^{-|x|^2/2}\,d\Haus^4(x)}{\int_{\{x_4=0\}} e^{-|x|^2/2}\,d\Haus^4(x)},
+  \qquad
+  \sphereArea_k(B) := \frac{\Haus^{k+3}\bigl(B^{-1}(0)\cap S^{k+4}\bigr)}{\Haus^{k+3}\bigl(\{u\in S^{k+4} : (\partX u)_4 = 0\}\bigr)}.
+\end{equation}
+
+\begin{theorem}[Main Theorem --- \texttt{clifford\_gaussian\_return}]\label{thm:main}
+There exist a smooth function $f : X \to \R$, an integer threshold $k_0 \ge 2$, and families $B_k : W_k \to \R$ and $g_k : X \to \R$ ($k \in \N$) such that $\mathrm{disk}(f)$ holds, and for \emph{every integer $k \ge k_0$}:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathrm{cone}(k, B_k)$ holds, so $M_k^{k+3} := B_k^{-1}(0)\cap S^{k+4}$ is a smooth embedded non-equatorial minimal hypersphere in $S^{k+4}$ diffeomorphic to $S^{k+3}$;
+  \item $g_k \in C^\infty(X)$, and for all $x \in X$,
+  \begin{equation}\label{eq:slice-zero-sign}
+    \bigl(g_k(x) = 0 \Longleftrightarrow B_k(\chart_k(x)) = 0\bigr)
+    \quad\text{and}\quad
+    \bigl(g_k(x) < 0 \Longleftrightarrow B_k(\chart_k(x)) < 0\bigr);
+  \end{equation}
+  \item $\gaussianArea(f) < \infty$, and
+  \begin{equation}\label{eq:area-return}
+    \lim_{k\to\infty} \sphereArea_k(B_k) = \gaussianArea(f);
+  \end{equation}
+  \item $g_k \to f$ in $C^\infty_{\mathrm{loc}}(X)$: for every compact set $C \subset X$ and every $j \in \N$,
+  \begin{equation}\label{eq:cinf-return}
+    \lim_{k\to\infty} \sup_{x\in C} \bigl\|D^j g_k(x) - D^j f(x)\bigr\| = 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Geometric context and relation to prior work}
+Theorem~\ref{thm:main} connects three classical problems in geometric analysis:
+\begin{enumerate}[leftmargin=*]
+  \item \emph{Nonplanar self-shrinking disks beyond dimension two and cohomogeneity one.}
+  In $\R^3$, Brendle~\cite{Brendle2016} proved that the only embedded genus-$0$ self-shrinkers are the plane $\R^2$, the round sphere $S^2(\sqrt{2})$, and the cylinder $S^1(\sqrt{2})\times\R$; in particular, $\R^3$ admits no nonplanar embedded self-shrinking disk. Likewise, Kleene and M\o ller~\cite{KleeneMoller2014} proved that every complete embedded $O(n)$-invariant self-shrinking topological disk in $\R^{n+1}$ is a hyperplane. Theorem~\ref{thm:main} shows that relaxing $O(4)$ to the cohomogeneity-two action $O(2)\times O(2)$ with swap-odd reflection on $\R^5$ produces a genuine nonplanar properly embedded self-shrinking disk $\Sigma^4 \cong \R^4$, asymptotic via~\eqref{eq:collar} to an output regular non-minimal cone $C(L_\infty)$ whose spherical mean curvature balances the $O(r^{-1})$ collar drift (and which uniquely determines $\Sigma^4$ by L.~Wang's uniqueness theorem~\cite{Wang2014}; see also~\cite{Wang2022,Ketover2024}).
+
+  \item \emph{Chern's spherical Bernstein problem across all sufficiently high dimensions (both parities).}
+  Initiated by Chern (1968/1970) and pioneered in finitely many dimensions by Hsiang~\cite{Hsiang1983} (and recently in $S^4$ under suspended Hopf symmetry by Wang--Wang--Zhou~\cite{WangWangZhou2026}), high-dimensional equivariant minimal hyperspheres exhibit delicate rigidity versus flexibility: Cheng, Lai, and Wei~\cite{ChengLaiWei2026} recently proved \emph{equatorial rigidity} for embedded $O(p)\times O(q)$-invariant minimal hyperspheres when $p, q \ge 4$, whereas Qin, Wang, and Zhou~\cite{QinWangZhou2026} constructed non-equatorial minimal hyperspheres in $S^{k+5}$ for \emph{even} $k \ge 4$ using the Cartan $SO(3)\times O(k)$ action on $\mathrm{Sym}_0(3,\R)\oplus\R^k$. By splitting $\R^4$ into $2 + 2$ plus a swap-odd line $\R_t$, Theorem~\ref{thm:main}(1) constructs an incongruent $O(2)\times O(2)\times O(k)$-equivariant family of smooth embedded minimal hyperspheres $M_k^{k+3} \cong S^{k+3} \subset S^{k+4}$ uniformly for \emph{every} integer $k \ge k_0$---\emph{both odd and even}---by desingularizing a single five-dimensional self-shrinking disk $\Sigma^4$, and determines their common microscopic limit and asymptotic normalized volume as $k \to \infty$.
+
+  \item \emph{Poincar\'e--Maxwell Gaussian concentration of minimal submanifolds.}
+  Under the concentration chart $\chart_k(x) = (x, \sqrt{k-1}\,e_1)$, the ambient sphere $\sqrt{k}\,S^{k+4} \subset \R^5 \oplus \R^k$ concentrates Gaussianly onto $\R^5$ as $k \to \infty$, turning spherical minimality formally into~\eqref{eq:shrinker-level} (compare related dimension-reduction heuristics for shrinking tori and high-index minimal hyperspheres~\cite{Carlotto2019,CarlottoSchulzWiygul2024,SunWangZhou2020,Sharp2017}). Turning this formal limit into a rigorous bidirectional existence and area-return theorem for closed topological spheres requires overcoming three analytic obstacles: (i) proving existence and linearized Jacobi nondegeneracy of the non-variational PDE on an unbounded domain with three singular orbit faces; (ii) continuing solutions across the collapsed orbit stratum $Z = 0$, where the normal diffusion $4 l_k s\,\partial_s^2$ degenerates; and (iii) ruling out area concentration near $Z = 0$ outside compact charts $|x|^2 \le r \frac{|Z|^2}{k-1}$.
+\end{enumerate}
+
+\section{Equivariant Reduction and the \texorpdfstring{$(1,2)$}{(1,2)}-Homogeneous Profile Operator}\label{sec:profile}
+
+\subsection{Weighted \texorpdfstring{$(1,2)$}{(1,2)}-homogeneous profiles and the operator \texorpdfstring{$\Eop_l[H]$}{E\_l[H]}}
+To treat the Gaussian disk ($k = \infty$) and all spherical minimal cones ($k \ge 2$) on a single fixed space, work on $X \times \R$ with coordinates $(x, s)$ ($x \in \R^5$, $s \ge 0$) and inverse-dimension scale
+\begin{equation}\label{eq:scale}
+  l_k := \frac{1}{k - 1} > 0 \quad (k \ge 2), \qquad \lim_{k\to\infty} l_k = 0.
+\end{equation}
+
+\begin{definition}[Admissible and radially transverse profiles]\label{def:admissible}
+A function $H : X \times \R \to \R$ is \emph{admissible} ($\mathrm{Admissible}(H)$) if:
+\begin{enumerate}[label=(\roman*)]
+  \item $H \in C^\infty\bigl((X\times\R)\setminus\{(0,0)\}\bigr)$;
+  \item \emph{$(1,2)$-homogeneity}: $H(a x, a^2 s) = a H(x, s)$ for all $a > 0$ and $(x, s) \in X\times\R$;
+  \item $H(x, s) = H(y, s)$ whenever $\mathrm{sameBlocks}(x, y)$, and $H(\swap(x), s) = -H(x, s)$;
+  \item $|\nabla_x H(x, s)|^2 > 0$ whenever $s \ge 0$, $(x, s) \ne (0,0)$, and $H(x, s) = 0$;
+  \item there exists $x \in X$ with $H(x, 1) = 0$ and $x_4 \ne 0$.
+\end{enumerate}
+Moreover, $H$ is \emph{radially transverse} ($\mathrm{Transverse}(H)$) if for all $x \in X$ with $x_4 \ne 0$ and all $s \ge 0$,
+\begin{equation}\label{eq:transverse}
+  H(x, s) = 0 \implies x_4\,\ip{\horiz(x)}{\nabla_x H(x, s)} < 0,
+  \qquad \horiz(x) := (x_0, x_1, x_2, x_3, 0).
+\end{equation}
+\end{definition}
+
+Associated to any profile $H$ are its slice on $X$ and its $1$-homogeneous cone lift on $W_k$:
+\begin{equation}\label{eq:slice-conefn}
+  \slice(H)(x) := H(x, 1), \qquad
+  \coneFn_k(H)(u) := H\bigl(\partX(u),\, l_k |\partZ(u)|^2\bigr).
+\end{equation}
+By $(1,2)$-homogeneity, $\coneFn_k(H)(a u) = a\coneFn_k(H)(u)$ for all $a > 0$, and since $|\partZ(\chart_k(x))|^2 = k - 1 = l_k^{-1}$, we have the exact identity
+\begin{equation}\label{eq:cone-chart-eq}
+  \coneFn_k(H)\bigl(\chart_k(x)\bigr) = H\bigl(x,\, l_k(k - 1)\bigr) = H(x, 1) = \slice(H)(x).
+\end{equation}
+
+Writing $B(x, z) = H(x, l|z|^2)$ with $l = l_k = (k-1)^{-1}$, $s = l|z|^2$, $g = \nabla_x H(x, s)$, $H_s = \partial_s H(x, s)$, and $H_{ss} = \partial_{ss}^2 H(x, s)$, the $Z$-derivatives satisfy $\nabla_z B = 2 l H_s z$, $|\nabla_z B|^2 = 4 l s H_s^2$, and $\Delta_z B = 2 l k H_s + 4 l s H_{ss}$. Substituting $l k = \frac{k}{k-1} = 1 + l$ cancels the growing dimension $k$, while both $16 l^2 s^2 H_s^2 H_{ss}$ and $8 l^2 s H_s^3$ cancel identically between $|\nabla B|^2\Delta B$ and $\ip{\nabla B}{\nabla^2 B\nabla B}$, yielding the singularity-free second-order profile operator
+\begin{equation}\label{eq:profile-op}
+\begin{aligned}
+  \Eop_l[H](x, s) &:= \Dop_x[H](x, s) + 2(1 + l)\,|g|^2 H_s + 4 l s\,|g|^2 H_{ss} \\
+  &\quad + 4 l s\,H_s^2\,\Delta_x H(x, s) - 8 l s\,H_s\ip{g}{\nabla_x H_s} + 8 l s\,H_s^3,
+\end{aligned}
+\end{equation}
+where $\Dop_x[H] = |g|^2\Delta_x H - \ip{g}{\nabla_x^2 H\,g}$. We write $\mathrm{Solves}(l, H)$ if $\Eop_l[H](x, s) = 0$ for all $(x, s) \ne (0,0)$ with $s \ge 0$ and $H(x, s) = 0$.
+
+\subsection{Gaussian equivalence, smoothness across \texorpdfstring{$Z=0$}{Z=0}, and spherical parametrizations}
+
+\begin{lemma}[Weighted Euler identity and Gaussian shrinker limit]\label{lem:euler}
+Let $H$ be admissible and set $f := \slice(H)$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Differentiating $H(a x, a^2 s) = a H(x, s)$ at $a = 1$ gives, for all $(x, s) \ne (0,0)$,
+  \begin{equation}\label{eq:euler}
+    \ip{x}{\nabla_x H(x, s)} + 2 s\,\partial_s H(x, s) = H(x, s).
+  \end{equation}
+  \item At $l = 0$, $\Eop_0[H](x, s) = \Dop_x[H](x, s) + 2|\nabla_x H(x, s)|^2\partial_s H(x, s)$. In particular, whenever $f(x) = H(x, 1) = 0$, \eqref{eq:euler} gives $2\partial_s H(x, 1) = -\ip{x}{\nabla f(x)}$, so
+  \begin{equation}\label{eq:e0-shrinker}
+    \Eop_0[H](x, 1) = \Dop[f](x) - |\nabla f(x)|^2\ip{x}{\nabla f(x)},
+  \end{equation}
+  and at the rim $s = 0$ ($|x| > 0$), $\Eop_0[H](x, 0) = 0$ locks the curvature of the asymptotic link $L_\infty = \{y \in S^4 : H(y, 0) = 0\}$ to the $O(r^{-1})$ collar drift via $\Dop_x[H(\cdot, 0)](y) = -2|\nabla_x H(y, 0)|^2\,\partial_s H(y, 0)$.
+  \item The smooth map $h(\tau, y) := H(y, \tau)$ verifies $\mathrm{collar}(f)$ globally: for all $r > 0$ and $y \in S^4$, $f(r y) = H(r y, 1) = r H(y, r^{-2}) = r h(r^{-2}, y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proposition}[Lifting profiles to disks and smooth minimal cones]\label{prop:lift}
+Assume $\mathrm{Admissible}(H)$ and $\mathrm{Transverse}(H)$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\mathrm{Solves}(0, H)$ holds, then $\mathrm{disk}(\slice(H))$ holds.
+  \item For every integer $k \ge 2$, if $\mathrm{Solves}(l_k, H)$ holds, then $\mathrm{cone}(k, \coneFn_k(H))$ holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (2), $u \mapsto (\partX u, l_k|\partZ u|^2)$ is a smooth quadratic polynomial on $W_k$ mapping $W_k \setminus \{0\}$ into $(X\times\R)\setminus\{(0,0)\}$ (if $\partZ u = 0$ and $u \ne 0$, then $\partX u \ne 0$). Hence $B_k := \coneFn_k(H)$ is $C^\infty$ on all of $W_k \setminus \{0\}$, including $\partZ(u) = 0$, with $|\nabla B_k(u)|^2 = |\nabla_x H(\partX u, s)|^2 + 4 l_k s H_s^2 \ge |\nabla_x H|^2 > 0$ and $\Dop[B_k](u) = \Eop_{l_k}[H](\partX u, l_k|\partZ u|^2) = 0$ on $B_k^{-1}(0)\setminus\{0\}$.
+
+To construct the topological embeddings in (1) and (2), write $Y := \R^4$. Swap-oddness and~\eqref{eq:transverse} imply $H((0,0,0,0,x_4), s) \ne 0$ for $x_4 \ne 0$ and $x_4 H((0,0,0,0,x_4), s) > 0$. For each $(\omega, r, s) \in S^3\times (0,\infty)\times [0,\infty)$, $\tau \mapsto H(r\cos\tau\,\omega, r\sin\tau, s)$ is strictly increasing on $(-\pi/2, \pi/2)$ by~\eqref{eq:transverse} and changes sign at the poles, hence has a unique smooth root $\tau(\omega, r, s) \in (-\pi/2, \pi/2)$. Combining with the implicit function theorem at $v = 0$ yields a smooth $(1,2)$-homogeneous map $J : Y\times\R \to X$ satisfying $|J(v, s)|^2 = |v|^2$ and $\{x \in X : H(x, s) = 0\} = \{J(v, s) : v \in Y\}$ for all $s \ge 0$. Then $v \mapsto J(v, 1)$ is a norm-preserving proper smooth embedding $\R^4 \hookrightarrow X$ onto $\slice(H)^{-1}(0)$, while $(v, z) \mapsto (J(v, l_k|z|^2), z)$ is a norm-preserving injective smooth immersion $\R^{k+4} \hookrightarrow W_k$ onto $B_k^{-1}(0)$.
+\end{proof}
+
+\subsection{Compact section invariants and rational focal-boundary straightening}\label{subsec:triangle}
+On the compact normalized section $\Ssec := \{(x, s) \in X\times [0,\infty) : |x|^2 + s = 1\}$, every $O(2)\times O(2)$-invariant swap-odd profile depends only on the even block invariants $\delta(x) := (x_0^2+x_1^2) - (x_2^2+x_3^2)$ and $q(x) := x_4^2$, and extends $(1,2)$-homogeneously via
+\begin{equation}\label{eq:section-lift}
+  H(x, s) = \rho\,\widetilde{H}\!\left(\frac{x}{\rho},\, \frac{s}{\rho^2}\right),
+  \qquad \rho(x, s) := \sqrt{\frac{|x|^2 + \sqrt{|x|^4 + 4s}}{2}}.
+\end{equation}
+In polar section coordinates $r = |v| \in [0, 1]$ ($s = 1 - r^2$) and $w = ((v_0^2+v_1^2) - (v_2^2+v_3^2))/|v|^2 = \cos(2\theta) \in [-1, 1]$, the PDE $\Eop_0[H] = 0$ has three degenerate orbit boundaries: the tip $r = 0$, the asymptotic Clifford rim $r = 1$ ($s = 0$), and the two focal circle-collapse faces $w = \pm 1$ where $(1 - w^2)^{-1}\partial_w$ becomes singular. Pulling back through an explicit rational focal-boundary straightening map $\mathcal{T} : [-1, 1]^2 \to \mathcal{R}_{\mathrm{phys}}$ transforms $\Eop_0[H] = 0$ into a smooth polynomial-coefficient operator on $[-1, 1]^2$ acting on even-in-$y_{\mathrm{sq}}$ Chebyshev expansions
+\begin{equation}\label{eq:chebyshev-ansatz}
+  P(x_{\mathrm{sq}}, y_{\mathrm{sq}}) = \sum_{i=0}^{I}\sum_{j=0}^{J} c_{i,j}\,T_i(x_{\mathrm{sq}})\,T_{2j}(y_{\mathrm{sq}}),
+\end{equation}
+which automatically enforce swap-oddness and smoothness across the collapsed circle strata.
+
+\section{Computer-Assisted Existence and Nondegeneracy of the Self-Shrinking Disk}\label{sec:disk}
+
+\subsection{The \texorpdfstring{$114\times 301$}{114x301} dyadic trial polynomial and \texorpdfstring{$2\times 10^{-46}$}{2e-46} residual certificate}
+Fix the explicit dyadic rational Chebyshev polynomial $U_{\mathrm{trial}}$ of degree $113$ in $x_{\mathrm{sq}}$ and even degree $600$ ($301$ even modes) in $y_{\mathrm{sq}}$, comprising $114\times 301 = 34,314$ exact dyadic rationals with denominator $2^{180}$ (\texttt{CliffordTable.lean}). Viewing $U_{\mathrm{trial}}$ as a bivariate Laurent polynomial on the complex Bernstein-ellipse strip of radius $\rho = 11/10$, exact rational interval and Cauchy integral enclosures establish:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Uniform real residual bound (\texttt{o106})}: across $[-1, 1]^2$, the pulled-back nonlinear residual satisfies
+  \begin{equation}\label{eq:trial-res}
+    \sup_{(x_{\mathrm{sq}}, y_{\mathrm{sq}})\in [-1,1]^2} \bigl|\mathcal{F}[U_{\mathrm{trial}}](x_{\mathrm{sq}}, y_{\mathrm{sq}})\bigr| \le 2 \times 10^{-46};
+  \end{equation}
+  \item \emph{Complex analytic strip bounds and $C^8$ jet transport (\texttt{o107--o110}, \texttt{o089})}: uniform complex residual $\le 10^{-8}$, strict height positivity, and strict transverse weight positivity on the $\rho = 11/10$ Bernstein ellipse, yielding certified rational bounds on all partial derivatives of $U_{\mathrm{trial}}$ up to order $8$ on $[-1, 1]^2$.
+\end{enumerate}
+
+\subsection{Three-zone constrained Jacobi coercivity and proof of Gaussian existence}
+We say that an admissible profile $H$ is \emph{linearly nondegenerate} ($\mathrm{Nondegenerate}(H)$) if for every $(1,2)$-homogeneous symmetric swap-odd smooth variation $V : X\times\R \to \R$, vanishing of the moving-zero directional derivative $\frac{d}{d\tau}\big|_{\tau=0}\Eop_0[H + \tau V](q(\tau)) = 0$ along every $C^1$ curve $q(\tau)$ on $(H + \tau V)(q(\tau)) = 0$ ($q(0) \in H^{-1}(0)\setminus\{0\}$, $q_2 \ge 0$) implies $V|_{H^{-1}(0)} \equiv 0$.
+
+\begin{theorem}[Existence and nondegeneracy of the Gaussian disk profile --- \texttt{o001}]\label{thm:gaussian-profile}
+There exists a profile $H : X\times\R \to \R$ satisfying $\mathrm{Admissible}(H)$, $\mathrm{Transverse}(H)$, $\mathrm{Solves}(0, H)$, and $\mathrm{Nondegenerate}(H)$.
+\end{theorem}
+
+\begin{proof}
+The proof combines three verified analytic components around $U_{\mathrm{trial}}$:
+\begin{enumerate}[leftmargin=*]
+  \item \emph{Three-zone cutover partition and finite-rank constrained energy coercivity.}
+  Decompose the radial/section domain via a smooth cutover partition of unity into a \emph{tip core} ($r \ll 1$), a \emph{middle transition window}, and an \emph{asymptotic Clifford rim} ($s \to 0$). Near the rim $s = 0$, the swap-odd restriction of the Jacobi operator of the suspended Clifford link has a strictly positive spectral gap; near the tip $r = 0$, the centrifugal barrier $4j^2/r^2$ ($j \ge 1$) makes higher even angular modes strongly coercive; on the compact middle window, projecting out a finite-dimensional span of window test functions and certifying invertibility of the resulting finite rational Gram matrix (\texttt{o041}, \texttt{o070}) yields global injectivity and two-sided weighted Sobolev coercivity of the linearized Gaussian operator in the $O(2)\times O(2)$-invariant swap-odd sector.
+
+  \item \emph{First-jet barrier and nonlinear displacement bootstrap.}
+  Combining the $2\times 10^{-46}$ seed residual~\eqref{eq:trial-res} with commuted principal-symbol estimates (\texttt{o092}, \texttt{o093}, \texttt{o128--o132}) establishes a strict first-jet energy barrier (\texttt{o167} \texttt{gaussianFirstBarrier}) on a small neighborhood ball around $U_{\mathrm{trial}}$, preventing any homotopy solution from touching the ball boundary and bootstrapping in physical coordinates to uniform $C^\infty$ bounds, strict nonplanarity, and strict radial transversality~\eqref{eq:transverse} (\texttt{o044}, \texttt{o045}).
+
+  \item \emph{Compactness, limit passage, and nondegeneracy.}
+  Passing finite-dimensional approximations to the limit via uniform Ascoli--Arzel\`a compactness (\texttt{o016}), residual limit transfer (\texttt{o017}), and closed-section local graph charts (\texttt{o018}) yields a smooth profile $H$ solving $\Eop_0[H] = 0$. Finally, any symmetric swap-odd kernel variation $V$ satisfying the moving-zero homogeneous Jacobi equation along $H^{-1}(0)$ induces a zero-energy element of the globally coercive constrained weighted space, forcing $V|_{H^{-1}(0)} \equiv 0$ and proving $\mathrm{Nondegenerate}(H)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Airy-renormalized Wiener algebra in the parallel column scheme]\label{rem:airy}
+In the parallel direct Wiener-column route (\texttt{s028}/\texttt{o100}), a naive Gevrey-$1/2$ weight $\exp(\varepsilon\sqrt{m+i+j})$ encounters a boundary-layer cancellation $A_0 + \frac{c}{2}B_0 = 0$ on test functions satisfying $\varphi(0) + \varphi'(0) = 0$ at $(l, s) = (0, 1)$ (formally refuted in \texttt{o165}); replacing it by the submultiplicative Airy-renormalized weight $W_\varepsilon(m,i,j) = \exp\bigl(\varepsilon\sqrt{m+u+j} + \frac{3}{5}((N_\varepsilon + u)^{2/3} - N_\varepsilon^{2/3})\bigr)(13/10)^j$ ($u = \max(i, 2j)$, $N_\varepsilon = \varepsilon^{-3/2}$) restores uniform tail contractivity (\texttt{o265}).
+\end{remark}
+
+\section{Uniform Degenerate-Elliptic Jet Bounds and Continuation Across \texorpdfstring{$Z=0$}{Z=0}}\label{sec:continuation}
+
+\subsection{Transverse tube gauge, square-root scale \texorpdfstring{$e_k=(k-1)^{-1/2}$}{e\_k=(k-1)\^{}\{-1/2\}}, and homotopy residual}
+Work on the compact section $\Ssec = \{(x, s) \in X\times [0,\infty) : |x|^2 + s = 1\}$. Near $H^{-1}(0)\cap\Ssec$, define the transverse tube map $\mathrm{tube}_H : (X\times\R)\times\R \to X\times\R$ by
+\begin{equation}\label{eq:tube}
+  \mathrm{tube}_H(x, s; r) := \left(\frac{x + r v(x,s)}{\sqrt{1 + b(x,s)r^2|v(x,s)|^2}},\, s\right),
+  \quad
+  v(x,s) := \nabla_x H(x,s) - b(x,s)\ip{x}{\nabla_x H(x,s)}x,
+\end{equation}
+where $b(x,s) := (|x|^2 + \chi_{\mathrm{sm}}(2s - 1))^{-1}$ for a smooth transition function $\chi_{\mathrm{sm}}$ vanishing on $(-\infty, 0]$. For $s \le 1/2$, $b(x,s) = |x|^{-2}$ and $\ip{x}{v(x,s)} = 0$, so $\mathrm{tube}_H$ preserves both $|x|^2$ and $s$, mapping $\Ssec$ into $\Ssec$.
+
+Fix $\delta > 0$. A $(1,2)$-homogeneous symmetric swap-odd variation $V$ lies in the normalized gauge ball $\mathrm{InBall}(H, \delta)$ if $V(\mathrm{tube}_H(q, r)) = (1 - \chi_{\mathrm{sm}}(4(r/\delta)^2 - 1))V(q)$ along fibers $q \in \Ssec\cap H^{-1}(0)$, $|r| < \delta$ (vanishing outside that cone), and $\|D^j V(p)\| \le 1$ for all $0 \le j \le 3$ and $p \in \Ssec$ (with $\mathrm{StrictBall}$ denoting strict inequality $< 1$). Set
+\begin{equation}\label{eq:ek}
+  e_k := \sqrt{l_k} = \frac{1}{\sqrt{k - 1}} > 0 \qquad (e_k^2 = l_k),
+\end{equation}
+write perturbed profiles as $U = H + e_k V$, and define for $t \in [0, 1]$ the homotopy residual
+\begin{equation}\label{eq:residual}
+  \Rop_{H,l,t}(U)(p) := \Eop_l[U](p) - t\bigl(\Eop_l[H](p) - \Eop_0[H](p)\bigr).
+\end{equation}
+Write $\mathrm{OnPath}(H, l, t, U)$ when $\Rop_{H,l,t}(U)(p) = 0$ for all $p \ne 0$ with $p_2 \ge 0$ and $U(p) = 0$. At $t = 1$, $V = 0$ solves $\Rop_{H,e_k^2,1}(H) = \Eop_0[H] = 0$; at $t = 0$, $\Rop_{H,e_k^2,0}(U) = \Eop_{l_k}[U] = 0$. A direction $W$ is \emph{detected} at $U$ ($\mathrm{Detected}(H, l, t, U, W)$) if there exists a $C^1$ moving-zero curve $q(\tau)$ on $(U + \tau W)(q(\tau)) = 0$ ($q(\tau)_2 \ge 0$, $q(\tau) \ne 0$) with $\frac{d}{d\tau}\big|_{\tau=0}\Rop_{H, l+\tau^2, t}(U + \tau W)(q(\tau)) \ne 0$. Let $\mathfrak{S}(H, \delta, N)$ denote the family of all $V \in \mathrm{InBall}(H, \delta)$ such that for some $k \ge N$ and $t \in [0, 1]$, either $\mathrm{OnPath}(H, e_k^2, t, H + e_k V)$ holds, or $V \notin \mathrm{StrictBall}$ and $\neg\mathrm{Detected}(H, e_k^2, t, H + e_k U, V)$ at some path solution $H + e_k U$.
+
+\subsection{Uniform interior and degenerate-rim \texorpdfstring{$C^\infty$}{C\^{}infty} jet bounds across \texorpdfstring{$s=0$}{s=0}}
+
+\begin{proposition}[Uniform interior and collar jet estimates --- \texttt{o019}, \texttt{o020}]\label{prop:jet-bounds}
+Assume $\mathrm{Admissible}(H)$, $\mathrm{Transverse}(H)$, and $\mathrm{Solves}(0, H)$. For all sufficiently small $\delta > 0$ and sufficiently large $N \in \N$:
+\begin{enumerate}[label=(\arabic*)]
+  \item For every $a > 0$ and $j \in \N$, $\sup_{V\in\mathfrak{S}(H,\delta,N)} \sup_{p\in\Ssec,\, p_2 \ge a} \|D^j V(p)\| < \infty$.
+  \item Extending across the degenerate rim $s = 0$, for every $j \in \N$,
+  \begin{equation}\label{eq:collar-jet}
+    \sup_{V\in\mathfrak{S}(H,\delta,N)} \sup_{p\in\Ssec} \bigl\|D^j V(p)\bigr\| =: C_{0,j} < \infty.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) follows on $\{p_2 \ge a > 0\}$ by covering $H^{-1}(0)\cap\Ssec\cap\{p_2 \ge a\}$ with smooth spatial graph charts where $|\nabla_x H|^2 \ge c_0 > 0$ gives uniform spatial ellipticity while $4 e_k^2 s\,\partial_s^2 + 2(1 + e_k^2)\partial_s$ has smooth coefficients uniformly bounded as $e_k \to 0$, allowing commuted energy and Bernstein heat-jet estimates (\texttt{o019}).
+
+For Part (2), near any rim zero $o = (x_0, 0) \in \Ssec\cap\{s = 0\}$ ($|x_0| = 1$, $H(o) = 0$), pulling back the moving-zero equation via the constant-$s$ level-set fiber map $b(p, h)$ ($H(b(p, h)) = h$) to $w := e_k V$ produces a quasilinear degenerate-elliptic equation on $\{s \ge 0\}$:
+\begin{equation}\label{eq:rim-law}
+  \sum_{i,j=0}^4 A_{ij}(z)\,\partial_{x_i x_j}^2 w + 8 l s\sum_{i=0}^4 B_i(z)\,\partial_{x_i}\partial_s w + 4 l s\,C(z)\,\partial_s^2 w + B_0(z) = 0,
+\end{equation}
+where at $z_0 = (o, 0, t, 0, 0)$ the spatial matrix $(A_{ij}(z_0))$ is strictly positive definite, $C(z_0) > 0$, and the Fichera--Keldysh drift~\cite{Keldysh1951,Fichera1960,OleinikRadkevich1973} satisfies
+\[
+  \frac{\partial B_0}{\partial(\partial_s w)}(z_0) > 0
+\]
+by virtue of $+2(1 + l)|\nabla_x H(o)|^2 > 0$ in~\eqref{eq:profile-op}. Commuting $\partial_x^\alpha \partial_s^m$ through~\eqref{eq:rim-law} up to order $n \ge 4$ (\texttt{o035} for path solutions $w = e_k V$, and \texttt{o036} for undetected linear directions $W$ once $V$ is bounded in $C^{n+2}$) shifts the drift coefficient from $\mu > 0$ to $\mu + 4 m l C > 0$, strengthening positivity at every normal differentiation order $m$. At any local maximum of a localized squared $n$-jet plus quadratic barrier on $\{s \ge 0\}$, if the maximum occurs on the boundary $s_* = 0$, then $\partial_s(|\text{jet}|^2) \le 0$, $4 l s_*\,\partial_s^2(|\text{jet}|^2) = 0$, and the tangential Hessian is $\le 0$, so positive drift bounds the jet without boundary conditions on $\{s = 0\}$ (\texttt{CollarMax.bernstein}). Combining a finite cover of $H^{-1}(0)\cap\{s = 0\}$ with the interior bounds from Part~(1) yields~\eqref{eq:collar-jet}.
+\end{proof}
+
+\subsection{Round-sphere desingularization and global continuation}
+
+\begin{lemma}[Local path openness via round-sphere lifting --- \texttt{o021}, \texttt{o029--o034}]\label{lem:local-step}
+For $\delta > 0$ small and $k \in \N$ large, if $t \in [0, 1]$ and $V \in \mathrm{InBall}(H, \delta)\cap\mathrm{StrictBall}$ satisfies $\mathrm{OnPath}(H, e_k^2, t, H + e_k V)$ and every $W \in \mathrm{InBall}(H, \delta)\setminus\mathrm{StrictBall}$ satisfies $\mathrm{Detected}(H, e_k^2, t, H + e_k V, W)$, then for all $r \in [0, 1]$ sufficiently close to $t$, there exists $V' \in \mathrm{InBall}(H, \delta)$ satisfying $\mathrm{OnPath}(H, e_k^2, r, H + e_k V')$.
+\end{lemma}
+
+\begin{proof}
+Lift the section tube around $H^{-1}(0)$ (\texttt{o029}) to the round unit sphere $\mathrm{shell}_k := \{(v, z) \in \R^4\oplus\R^k : |v|^2 + |z|^2 = 1\} \cong S^{k+3}$, equipped with the $\binom{k+4}{2}$ infinitesimal rotation fields $\mathrm{rot}_{ij}$ generating $SO(k+4)$. On $S^{k+3}$, the collapsed locus $z = 0$ ($s = 0$) is a smooth submanifold $S^3 \subset S^{k+3}$ with no coordinate singularity, and pulling back $\Rop_{H,e_k^2,t+ab}(H + e_k(V + a W))$ yields a smooth second-order rotation operator $Q_k(r, u)$ that is \emph{uniformly elliptic everywhere on $S^{k+3}$} (\texttt{o031}). By boundary descent (\texttt{o030}) and the detection hypothesis, $\ker(\mathrm{linear}\,Q_k(0,0))$ is trivial on the sphere-norm boundary. Galerkin projection onto finite-dimensional symmetric spherical polynomial spaces (\texttt{o032}), uniform rotation-word Sobolev bounds of order $2k + 20$ (\texttt{o033}), and Rellich compactness with Brouwer degree (\texttt{o034}) produce smooth solutions $u_b$ for $|b| \le a$, which descend via \texttt{o030} to $V' \in \mathrm{InBall}(H, \delta)$ for $|r - t| \le a^2$.
+\end{proof}
+
+\begin{theorem}[Global continuation across $Z=0$ and simultaneous parametrizations --- \texttt{o002}, \texttt{o003}]\label{thm:continue}
+Let $H$ be the profile from Theorem~\ref{thm:gaussian-profile}. There exist $N \ge 2$, profiles $P_k : X\times\R \to \R$, and $(1,2)$-homogeneous norm-preserving parametrizations $J, A_k : \R^4\times\R \to X$ such that for all $k \ge N$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $P_k$ satisfies $\mathrm{Admissible}(P_k)$, $\mathrm{Transverse}(P_k)$, and $\mathrm{Solves}(l_k, P_k)$;
+  \item $P_k(\cdot, 1) \to H(\cdot, 1)$ in $C^\infty_{\mathrm{loc}}(X)$;
+  \item $J$ parametrizes $H$, $A_k$ parametrizes $P_k$, and $d(A_k)_{(\cdot,1)} \to dJ_{(\cdot,1)}$ uniformly on compact subsets of $\R^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:jet-bounds}(2) and Ascoli--Arzel\`a, $\overline{\mathfrak{S}(H, \delta, N_1)}$ is compact in $C^\infty(\Ssec)$. Together with Lemma~\ref{lem:local-step}, if continuation from $t = 1$ ($V = 0 \in \mathrm{StrictBall}$) to $t = 0$ failed along a subsequence $k_m \to \infty$ ($e_{k_m} \to 0$), then each $k_m$ would yield $t_m \in [0, 1]$ and either a boundary solution $V_m \notin \mathrm{StrictBall}$ or an undetected boundary witness $W_m \notin \mathrm{StrictBall}$. Extracting a $C^\infty(\Ssec)$-convergent subsequence and dividing the moving-zero equation by $e_{k_m} \to 0$ (using $e_{k_m}^{-1}(\Eop_{e_{k_m}^2}[H] - \Eop_0[H]) = O(e_{k_m}) \to 0$) produces a nonzero variation in $\mathrm{InBall}(H, \delta)$ solving the homogeneous Gaussian Jacobi equation along $H^{-1}(0)$, contradicting $\mathrm{Nondegenerate}(H)$. Hence for all $k \ge N$, $t = 0$ is reached by $P_k = H + e_k V_k$ with $\|D^j(P_k - H)\|_{C^0(\Ssec)} \le C_{0,j}(k-1)^{-1/2} \to 0$, giving (1) and (2). Flattening $H^{-1}(0)\cap\Ssec$ and $P_k^{-1}(0)\cap\Ssec$ onto $\bar{B}^4_1$ via radial transversality and lifting $(1,2)$-homogeneously (\texttt{o003}) yields $J$ and $A_k$ satisfying (3).
+\end{proof}
+
+\section{Minimal-Cone Moment Bound, SLLN Coupling, and Return of Areas}\label{sec:area}
+
+\subsection{Unified Gaussian expectation formulas for disk and link areas}
+Let $\gamma_m := \bigotimes_{i=1}^m \mathcal{N}(0, 1)$ denote the standard Gaussian probability measure on $\R^m$. Given a $(1,2)$-homogeneous norm-preserving parametrization $J : \R^4\times\R \to X$, $l \ge 0$, $v \in \R^4$, and $s \ge 0$, define five column vectors in $\R^5$ by
+\begin{equation}\label{eq:columns}
+  c_i(J, l, v, s) := dJ_{(v,s)}(e_i, 0) \quad (0 \le i \le 3), \qquad
+  c_\infty(J, l, v, s) := 2\sqrt{l s}\,dJ_{(v,s)}(0, 1),
+\end{equation}
+and define the augmented $(5\times 5)$ Gram Jacobian
+\begin{equation}\label{eq:jac}
+  \Jop_l(J; v, s) := \sqrt{\det G_l(J; v, s)}, \qquad
+  G_l(J; v, s)_{\alpha\beta} := \ip{c_\alpha}{c_\beta}_{\R^5} + \delta_{\alpha,\infty}\delta_{\beta,\infty}
+  \quad (\alpha,\beta \in \{0,1,2,3,\infty\}).
+\end{equation}
+Set $\diskMean(J) := \int_{\R^4} \Jop_0(J; v, 1)\,d\gamma_4(v)$ and $\linkMean_k(J) := \int_{\R^4}\int_{\R^k} \Jop_{l_k}(J; v, l_k|z|^2)\,d\gamma_k(z)\,d\gamma_4(v)$.
+
+\begin{proposition}[Gaussian expectation identities --- \texttt{o004}]\label{prop:area-id}
+If $J$ parametrizes $H$, then
+\begin{equation}\label{eq:area-id}
+  \gaussianArea\bigl(\slice(H)\bigr) = \diskMean(J),
+  \qquad
+  \sphereArea_k\bigl(\coneFn_k(H)\bigr) = \linkMean_k(J) \quad (\forall k \ge 2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At $l = 0, s = 1$, $c_\infty = 0$ and $\Jop_0(J; v, 1) = |\det d_v J_{(v,1)}|$. Since $|J(v,1)|^2 = |v|^2$, the area formula on $v \mapsto J(v, 1)$ divided by $\int_{\R^4} e^{-|w|^2/2}\,d\Haus^4(w)$ gives $\gaussianArea(\slice(H)) = \diskMean(J)$. For $k \ge 2$, polar integration on $\gamma_{k+4}$ cancels the radial Gamma factor against the equator, expressing $\sphereArea_k(\coneFn_k(H))$ as $\int_{\R^{k+4}} |\det d(\Phi_k)_{(v,z)}|\,d\gamma_{k+4}(v,z)$ for the norm-preserving $1$-homogeneous cone map $\Phi_k(v,z) = (J(v, l_k|z|^2), z)$. For $z \ne 0$ ($\gamma_k$-a.e.), completing $b_\infty := z/|z|$ to an orthonormal basis $\{b_\infty, b_1, \dots, b_{k-1}\}$ of $\R^k$ gives $d(\Phi_k)_{(v,z)}(e_i, 0) = (c_i, 0)$, $d(\Phi_k)_{(v,z)}(0, b_\infty) = (c_\infty, b_\infty)$, and $d(\Phi_k)_{(v,z)}(0, b_\beta) = (0, b_\beta)$ ($1 \le \beta \le k-1$), whose Gram matrix is $G_{l_k}(J; v, l_k|z|^2) \oplus I_{k-1}$. Thus $|\det d(\Phi_k)_{(v,z)}| = \Jop_{l_k}(J; v, l_k|z|^2)$, and Fubini's theorem yields~\eqref{eq:area-id}.
+\end{proof}
+
+\subsection{Tangential divergence and the universal \texorpdfstring{$\frac{5}{k+4}$}{5/(k+4)} second-moment bound}
+
+\begin{theorem}[Minimal-cone second-moment inequality --- \texttt{o005}, \texttt{o011--o014}]\label{thm:moment}
+For every $k \ge 2$, if $A_k$ parametrizes $H_k$ and $\mathrm{cone}(k, \coneFn_k(H_k))$ holds, then
+\begin{equation}\label{eq:moment}
+  \moment_k(A_k) := \int_{\R^4}\int_{\R^k} \frac{|v|^2}{|v|^2 + |z|^2}\,\Jop_{l_k}\bigl(A_k;\, v,\, l_k|z|^2\bigr)\,d\gamma_k(z)\,d\gamma_4(v)
+  \le \frac{5}{k + 4}\,\linkMean_k(A_k).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $B := \coneFn_k(H_k)$ on $\R^{k+5}$, $\Pi_X : \R^{k+5} \to \R^{k+5}$ be orthogonal projection onto $\R^5\oplus\{0\}$ ($\tr\Pi_X = 5$), and $N(y) := \nabla B(y)$. On $C_k := B^{-1}(0)\setminus\{0\}$, $1$-homogeneity gives $\ip{y}{N(y)} = 0$, and the ambient $C^1$ vector field (\texttt{o011})
+\begin{equation}\label{eq:Y-field}
+  Y(y) := \Pi_X y - \frac{\ip{y}{\Pi_X y}}{|y|^2}\,y - \frac{\ip{N(y)}{\Pi_X y}}{|N(y)|^2}\,N(y)
+\end{equation}
+satisfies $\ip{y}{Y(y)} = 0$ and $P_y Y(y) = Y(y)$ for the tangent projection $P_y w = w - \frac{\ip{N(y)}{w}}{|N(y)|^2}N(y)$. Minimality $\Dop[B](y) = 0$ implies $\tr(P_y\circ dN_y) = 0$, while $0$-homogeneity of $\ip{y}{\Pi_X y}/|y|^2$ kills its radial derivative along $y$, giving
+\begin{equation}\label{eq:div-Y}
+  \divg_{C_k} Y(y) = \tr(P_y\circ dY_y)
+  = \tr(\Pi_X) - (k + 4)\frac{|\partX(y)|^2}{|y|^2} - \frac{|\partX(N(y))|^2}{|N(y)|^2}
+  \le 5 - (k + 4)\frac{|\partX(y)|^2}{|y|^2}.
+\end{equation}
+Pulling $Y$ back through $F := \Phi_k : \R^{k+4} \to \R^{k+5}$ via the least-squares left inverse $R(u) := (dF_u^* dF_u)^{-1}dF_u^*$ (\texttt{o012}) and Jacobi's determinant derivative formula (\texttt{o013}) yields $Z(u) := |\det dF_u|\,R(u)(Y(F(u)))$ on $\R^{k+4}\setminus\{0\}$ (\texttt{o014}) satisfying $\ip{u}{Z(u)} = 0$ and
+\[
+  \divg_{\R^{k+4}} Z(u) \le |\det dF_u|\left(5 - (k + 4)\frac{|v|^2}{|v|^2 + |z|^2}\right) \qquad \bigl(u = (v,z) \ne 0\bigr).
+\]
+Multiplying by radial annular cutoffs $p(|u|^2)$ (using $\divg(p(|u|^2)Z) = p(|u|^2)\divg Z$), applying the divergence theorem, and letting $p(\tau) \uparrow e^{-\tau/2}$ by monotone convergence proves~\eqref{eq:moment}.
+\end{proof}
+
+\subsection{Strong-Law-of-Large-Numbers coupling, tail absorption, and proof of Theorem~\ref{thm:main}}
+
+\begin{theorem}[Area finiteness and convergence --- \texttt{CliffordMean.mean\_limit}]\label{thm:area-limit}
+Under the conclusions of Theorems~\ref{thm:continue} and~\ref{thm:moment}, $\diskMean(J) < \infty$ and $\lim_{k\to\infty}\linkMean_k(A_k) = \diskMean(J)$.
+\end{theorem}
+
+\begin{proof}
+By $(1,2)$-homogeneity, $\Jop_l(J; a v, a^2 s) = \Jop_l(J; v, s)$, so $\Jop_l(J; v, s) = \Jop_l(J; v/\sqrt{s}, 1)$ for $s > 0$, and projecting to the compact section $\{|v|^2 + s = 1\}$ bounds $\sup_{v, s>0}\Jop_l(J; v, s) =: B_l < \infty$. Hence $\diskMean(J) \le B_0 < \infty$ and $\linkMean_k(A_k) < \infty$.
+
+Realize all $\gamma_k$ on $(\R^\N, \gamma_\infty = \bigotimes_{n=0}^\infty \mathcal{N}(0,1))$ via prefix projections. By Kolmogorov's Strong Law of Large Numbers applied to the i.i.d.\ sequence $\omega_n^2$ ($\mathbb{E}[\omega_0^2] = 1$), $s_k(\omega) := l_k\sum_{i=0}^{k-1}\omega_i^2 = \frac{k}{k-1}\frac{1}{k}\sum_{i=0}^{k-1}\omega_i^2 \to 1$ $\gamma_\infty$-a.s. Hence for every $v \in \R^4$, $\Jop_{l_k}(A_k; v, s_k(\omega)) = \Jop_{l_k}(A_k; v/\sqrt{s_k(\omega)}, 1) \to \Jop_0(J; v, 1)$ $\gamma_\infty$-a.s. For any cap $C \ge B_0$, dominated convergence gives
+\begin{equation}\label{eq:capped-conv}
+  \capped_k(A_k, C) := \int_{\R^4}\int_{\R^k} \min\bigl(C,\, \Jop_{l_k}(A_k; v, l_k|z|^2)\bigr)\,d\gamma_k(z)\,d\gamma_4(v) \xrightarrow{k\to\infty} \diskMean(J),
+\end{equation}
+yielding $\liminf_{k\to\infty}\linkMean_k(A_k) \ge \diskMean(J)$.
+
+Conversely, given $b > \diskMean(J)$, pick $r > 10$ with $\diskMean(J) + \frac{10}{r}b < b$. By compact convergence $d(A_k)_{(\cdot,1)} \to dJ_{(\cdot,1)}$ on $\{|w|^2 \le r\}$, choose $C \ge B_0$ and $K_r \ge N$ so that $\Jop_{l_k}(A_k; v, s) \le C$ whenever $k \ge K_r$, $s > 0$, and $|v|^2 \le r s$. On the exterior $\{|v|^2 > r s = \frac{r}{k-1}|z|^2\}$, for $k \ge \max(K_r, \lceil r\rceil)$ one has $(r + k - 1)|v|^2 > r(|v|^2 + |z|^2)$ and $r + k - 1 < 2(k + 4)$, whence $1 \le \frac{2(k+4)}{r}\frac{|v|^2}{|v|^2 + |z|^2}$. Integrating and applying Theorem~\ref{thm:moment} cancels $k + 4$:
+\begin{equation}\label{eq:tail-absorb}
+  \linkMean_k(A_k) \le \capped_k(A_k, C) + \frac{2(k + 4)}{r}\cdot\frac{5}{k + 4}\linkMean_k(A_k)
+  = \capped_k(A_k, C) + \frac{10}{r}\linkMean_k(A_k).
+\end{equation}
+Since $\linkMean_k(A_k) < \infty$ and $\frac{10}{r} < 1$, \eqref{eq:capped-conv} and~\eqref{eq:tail-absorb} imply $(1 - \frac{10}{r})\linkMean_k(A_k) \le \capped_k(A_k, C) < (1 - \frac{10}{r})b$ for all large $k$, so $\limsup_{k\to\infty}\linkMean_k(A_k) \le \diskMean(J)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Theorem~\ref{thm:gaussian-profile} ($H$), Theorem~\ref{thm:continue} ($k_0 := \max(2, N)$, $P_k$, $J$, $A_k$), Proposition~\ref{prop:lift} and~\eqref{eq:cone-chart-eq} ($f := \slice(H)$, $B_k := \coneFn_k(P_k)$, $g_k := \slice(P_k)$), Proposition~\ref{prop:area-id}, Theorem~\ref{thm:moment}, and Theorem~\ref{thm:area-limit}.
+\end{proof}
+
+\section{Lean 4 Formalization Dictionary and Verification Status}\label{sec:lean}
+
+The proof architecture is formalized in \textbf{Lean~4} (\texttt{leanprover/lean4:v4.36.0}) over \textbf{Mathlib} (\texttt{fc4f59e5}), relying solely on the three standard foundational axioms \texttt{\{propext, Classical.choice, Quot.sound\}}. Table~\ref{tab:lean-map} summarizes the correspondence between sections of this paper and repository-relative Lean modules.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between mathematical sections and Lean~4 modules.}\label{tab:lean-map}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Section \& Component} & \textbf{Library Modules (\texttt{Submission/Lib/})} & \textbf{Obligations (\texttt{Submission/Obl/})} \\
+\midrule
+\S\ref{sec:intro} Problem definitions, norms, \texttt{disk}, \texttt{cone}, \texttt{chart}, areas & \texttt{Challenge.lean}, \texttt{ChallengeDeps.lean} & Frozen target specification (100\% verified) \\
+\S\ref{sec:profile} $(1,2)$-profiles, $\Eop_l[H]$, lifts across $Z=0$, triangle map $\mathcal{T}$ & \texttt{CliffordProfile.lean}, \texttt{CliffordLift.lean}, \texttt{CliffordTriangle.lean}, \texttt{CliffordSupport.lean} & 100\% kernel-verified \\
+\S\ref{sec:disk} $114\times 301$ trial, $2\times 10^{-46}$ bound, 3-zone coercivity, $H$ & \texttt{CliffordFixed.lean}, \texttt{CliffordTable.lean}, \texttt{CliffordEllipse.lean}, \texttt{CliffordEnergy.lean}, \texttt{CliffordDisplacement.lean} & \texttt{o001} (\texttt{gaussianProfile}), \texttt{o167} (\texttt{gaussianFirstBarrier}), \texttt{o106--o110}, \texttt{o016--o018}, \texttt{o040--o045}, \texttt{o068--o073} \\
+\S\ref{sec:continuation} Tube gauge, rim Bernstein jets, round-sphere lift, $P_k, A_k$ & \texttt{CliffordGauge.lean}, \texttt{CliffordRim.lean}, \texttt{CliffordRound.lean}, \texttt{CliffordSobolev.lean} & \texttt{o002} (\texttt{continueProfile}), \texttt{o019}, \texttt{o020}, \texttt{o021}, \texttt{o029--o036}, \texttt{o003} (\texttt{radialParametrizations}) \\
+\S\ref{sec:area} Gaussian expectations, cone field $Y$, $\frac{5}{k+4}$ moment, SLLN & \texttt{CliffordMean.lean}, \texttt{CliffordMean/Gaussian.lean}, \texttt{CliffordMean/Truncate.lean}, \texttt{RadialIntegration.lean} & \texttt{o004} (\texttt{areaFormulas}), \texttt{o005} (\texttt{coneMoment}), \texttt{o011--o014} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent
+\textbf{Verification census.} On the main \texttt{lib} branch, \textbf{306 top-level library modules} and \textbf{185 accepted obligation theorems} (9,543 Lean files total, zero \texttt{sorry}/\texttt{axiom}/\texttt{native\_decide}) have passed both the Lean~4 kernel and the independent checker \texttt{nanoda}. In particular, 100\% of Sections~\ref{sec:profile}, \ref{sec:continuation}, and~\ref{sec:area}, together with \texttt{o001} (\texttt{gaussianProfile}), \texttt{o167}, \texttt{o106--o110}, and \texttt{o016--o018} in Section~\ref{sec:disk}---comprising all five direct children \texttt{o001--o005} of primary root split \texttt{s001}---are kernel-verified on \texttt{lib}. Across the parallel direct multi-scale backup subtrees (\texttt{o015}, \texttt{o038}, \texttt{o100}), \texttt{BOARD.md} tracks 31 remaining finite-dimensional rational/Chebyshev/barrier enclosure leaf certificates (25 under \texttt{o015}/\texttt{o038} and 6 under \texttt{o100}), of which 20 non-provisional leaves already have complete sorry-free Lean proof branches awaiting final gate replay.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alencar1993}
+H.~Alencar, \emph{Minimal hypersurfaces of $\R^{2m}$ invariant by $SO(m)\times SO(m)$}, Trans. Amer. Math. Soc. \textbf{337} (1993), no.~1, 129--141.
+
+\bibitem{Angenent1992}
+S.~Angenent, \emph{Shrinking doughnuts}, in \emph{Nonlinear Diffusion Equations and Their Equilibrium States, 3}, Birkh\"auser, Boston, 1992, pp.~21--38.
+
+\bibitem{Brendle2016}
+S.~Brendle, \emph{Embedded self-similar shrinkers of genus~$0$}, Ann. of Math. (2) \textbf{183} (2016), no.~2, 715--728.
+
+\bibitem{Carlotto2019}
+A.~Carlotto, \emph{Minimal hyperspheres of arbitrarily large Morse index}, Comm. Anal. Geom. \textbf{27} (2019), no.~7, 1487--1510.
+
+\bibitem{CarlottoSchulzWiygul2024}
+A.~Carlotto, M.~B. Schulz, and D.~Wiygul, \emph{Index growth not imputable to topology}, Proc. Amer. Math. Soc. \textbf{152} (2024), 4893--4906.
+
+\bibitem{ChengLaiWei2026}
+X.~Cheng, Z.~Lai, and G.~Wei, \emph{Minimal embedded hyperspheres with $O(p)\times O(q)$ symmetry}, preprint (2026), \texttt{arXiv:2612.13567}.
+
+\bibitem{ColdingMinicozzi2012}
+T.~H. Colding and W.~P. Minicozzi~II, \emph{Generic mean curvature flow~I; generic singularities}, Ann. of Math. (2) \textbf{175} (2012), no.~2, 755--833.
+
+\bibitem{FKM1981}
+D.~Ferus, H.~Karcher, and H.~F. M\"unzner, \emph{Cliffordschen Algebren und neue isoparametrische Hyperfl\"achen}, Math. Z. \textbf{177} (1981), no.~4, 479--502.
+
+\bibitem{Fichera1960}
+G.~Fichera, \emph{On a unified theory of boundary value problems for elliptic-parabolic equations of second order}, in \emph{Boundary Problems in Differential Equations}, Univ. of Wisconsin Press, Madison, 1960, pp.~97--120.
+
+\bibitem{Hsiang1983}
+W.-Y. Hsiang, \emph{Minimal cones and the spherical Bernstein problem, I}, Ann. of Math. (2) \textbf{118} (1983), no.~1, 61--73; \emph{II}, Invent. Math. \textbf{74} (1983), no.~3, 351--369.
+
+\bibitem{HsiangLawson1971}
+W.-Y. Hsiang and H.~B. Lawson, Jr., \emph{Minimal submanifolds of low cohomogeneity}, J. Differential Geom. \textbf{5} (1971), 1--38.
+
+\bibitem{Keldysh1951}
+M.~V. Keldysh, \emph{On certain cases of degeneration of equations of elliptic type on the boundary of a domain}, Dokl. Akad. Nauk SSSR \textbf{77} (1951), 181--183.
+
+\bibitem{Ketover2024}
+D.~Ketover, \emph{Self-shrinkers whose asymptotic cones flatten}, preprint (2024), \texttt{arXiv:2407.01240}.
+
+\bibitem{KleeneMoller2014}
+S.~Kleene and N.~M. M\o ller, \emph{Self-shrinkers with a rotational symmetry}, Trans. Amer. Math. Soc. \textbf{366} (2014), no.~8, 3943--3963.
+
+\bibitem{Mathlib2020}
+The mathlib Community, \emph{The Lean mathematical library}, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381.
+
+\bibitem{Miranda1940}
+P.~Miranda, \emph{Un'osservazione su un teorema di Brouwer}, Boll. Un. Mat. Ital. (2) \textbf{3} (1940), 5--7.
+
+\bibitem{OleinikRadkevich1973}
+O.~A. Oleinik and E.~V. Radkevich, \emph{Second-Order Equations with Nonnegative Characteristic Form}, Amer. Math. Soc., Providence, RI, 1973.
+
+\bibitem{QinWangZhou2026}
+Z.~Qin, T.~Wang, and X.~Zhou, \emph{Chern's Spherical Bernstein problem in odd dimensions}, preprint (2026), \texttt{arXiv:2612.11652}.
+
+\bibitem{Sharp2017}
+B.~Sharp, \emph{Compactness of minimal hypersurfaces with bounded index}, J. Differential Geom. \textbf{106} (2017), no.~2, 317--339.
+
+\bibitem{SunWangZhou2020}
+A.~Sun, Z.~Wang, and X.~Zhou, \emph{Multiplicity one for min-max theory in compact manifolds with boundary and its applications}, preprint (2020), \texttt{arXiv:2011.04136}.
+
+\bibitem{Wang2014}
+L.~Wang, \emph{Uniqueness of self-similar shrinkers with asymptotically conical ends}, J. Amer. Math. Soc. \textbf{27} (2014), no.~3, 613--638.
+
+\bibitem{Wang2022}
+L.~Wang, \emph{Entropy in mean curvature flow}, in \emph{Proceedings of the International Congress of Mathematicians (ICM 2022)}, Vol.~4, EMS Press, Berlin, 2023, pp.~2936--2958.
+
+\bibitem{WangWangZhou2026}
+Z.~Wang, Z.~Wang, and X.~Zhou, \emph{Minimal $S^3$ in $S^4$ under suspended Hopf symmetry}, preprint (2026), \texttt{arXiv:2602.03984}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "id": "clifford_gaussian_return",
+  "module": "CliffordGaussianReturn",
+  "holes": [
+    {
+      "name": "clifford_gaussian_return",
+      "basename": "clifford_gaussian_return",
+      "kind": "theorem",
+      "body": "/-- One nonplanar signed Clifford shrinker disk and its smooth return to round minimal\nhyperspheres for every sufficiently large dimension, with convergence of normalized area. -/\ntheorem clifford_gaussian_return :\n    ∃ (f : X → ℝ) (k₀ : ℕ) (B : (k : ℕ) → W k → ℝ)\n      (g : ℕ → X → ℝ), disk f ∧ 2 ≤ k₀ ∧\n      (∀ k ≥ k₀, cone k (B k) ∧ ContDiff ℝ ∞ (g k) ∧\n        (∀ x, (g k x = 0 ↔ B k (chart k x) = 0) ∧ (g k x < 0 ↔ B k (chart k x) < 0))) ∧\n      (gaussianArea f < ⊤ ∧ Tendsto (fun k => sphereArea k (B k)) atTop (𝓝 (gaussianArea f))) ∧\n      ∀ (C : Set X), IsCompact C → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →\n        ∃ K : ℕ, ∀ k ≥ K, ∀ x ∈ C, ‖iteratedFDeriv ℝ j (g k) x - iteratedFDeriv ℝ j f x‖ < ε := by\n  sorry"
+    }
+  ]
+}

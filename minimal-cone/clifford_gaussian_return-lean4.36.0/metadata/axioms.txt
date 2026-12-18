@@ -1,0 +1,18 @@
+=== dir: minimal-cone/clifford_gaussian_return-lean4.36.0 | theorem: clifford_gaussian_return ===
+clifford_gaussian_return : ∃ f k₀ B g,
+  CliffordGaussianReturn.disk f ∧
+    2 ≤ k₀ ∧
+      (∀ k ≥ k₀,
+          CliffordGaussianReturn.cone k (B k) ∧
+            ContDiff ℝ (↑⊤) (g k) ∧
+              ∀ (x : CliffordGaussianReturn.X),
+                (g k x = 0 ↔ B k (CliffordGaussianReturn.chart k x) = 0) ∧
+                  (g k x < 0 ↔ B k (CliffordGaussianReturn.chart k x) < 0)) ∧
+        (CliffordGaussianReturn.gaussianArea f < ⊤ ∧
+            Filter.Tendsto (fun k => CliffordGaussianReturn.sphereArea k (B k)) Filter.atTop
+              (nhds (CliffordGaussianReturn.gaussianArea f))) ∧
+          ∀ (C : Set CliffordGaussianReturn.X),
+            IsCompact C →
+              ∀ (j : ℕ) (ε : ℝ),
+                0 < ε → ∃ K, ∀ k ≥ K, ∀ x ∈ C, ‖iteratedFDeriv ℝ j (g k) x - iteratedFDeriv ℝ j f x‖ < ε
+'clifford_gaussian_return' depends on axioms: [propext, Classical.choice, Quot.sound]

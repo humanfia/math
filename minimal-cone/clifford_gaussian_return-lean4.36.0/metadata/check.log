@@ -1,0 +1,16 @@
+[final-check] lt-clifford_gaussian_return-k1 node root, commit b3ee30da9fa6f5b1e3454238c2b3e85022132294, checker profile trusted-v20-nofloor
+[check] problem=clifford_gaussian_return node=root candidate=minimal-cone/clifford_gaussian_return-lean4.36.0
+[check] toolchain=leanprover/lean4:v4.36.0 mathlib=fc4f59e50826f6c2c276fa77ddba0318a9198a77
+[check] MANIFEST.sha256: OK (50e77c6a0be00f5010626e9b34393f6498d89d65be4c8887f9d9c72446d787c0)
+[check] protected.sha256: OK (12 protected files verified)
+[check] fingerprint.py forbidden: OK (1033 Submission files; 0 sorry, 0 custom axioms, 0 native_decide, 0 unsafe, 0 extern)
+[build] lake build Challenge Solution: exit=0 (2708.88s)
+[lean] exact_type_match_challenge_vs_solution: true
+[lean] #print axioms clifford_gaussian_return: [propext, Classical.choice, Quot.sound] (96.10s)
+[lean] leanchecker Solution: exit=0 (355.17s; 12166 modules, 93450 reachable constants, 0 errors)
+[export] lean4export Solution: exit=0 (181.16s; 1191481179 bytes, 21545211 lines)
+[nanoda] nanoda-t (nanoda_bin 0.4.17, 16 threads, permitted_axioms=[propext, Quot.sound, Classical.choice], unpermitted_axiom_hard_error=true): exit=0 (242.61s)
+[nanoda] Checked 94651 declarations with no errors
+[check] Lean 4 default kernel: ACCEPTED
+[check] nanoda external kernel: ACCEPTED
+Your solution is okay!

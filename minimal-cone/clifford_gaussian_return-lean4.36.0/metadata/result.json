@@ -1,0 +1,85 @@
+{
+  "name": "lt-clifford_gaussian_return-k1",
+  "problem": "clifford_gaussian_return",
+  "theorem": "clifford_gaussian_return",
+  "result": "proved",
+  "verdict": "ACCEPTED",
+  "root_commit": "b3ee30da9fa6f5b1e3454238c2b3e85022132294",
+  "root_glue_commit": "99693df47dc1cdf6c4f3122816c26c03b330ecb6",
+  "root_split_id": "s001",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e50826f6c2c276fa77ddba0318a9198a77",
+  "workspace": "minimal-cone/clifford_gaussian_return-lean4.36.0",
+  "trusted_checker": "trusted-v20-nofloor",
+  "pruned_closure": {
+    "deliverable_lean_files": 1034,
+    "deliverable_lean_lines": 190201,
+    "total_package_lean_files": 1037,
+    "total_package_lean_lines": 190707,
+    "lib_lean_files": 303,
+    "lib_lean_lines": 59666,
+    "obl_lean_files": 728,
+    "obl_lean_lines": 130508,
+    "unimported_backup_stubs": 0,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "native_decide_count": 0,
+    "unsafe_count": 0,
+    "extern_count": 0
+  },
+  "primary_pillars": {
+    "root": "accepted",
+    "o001": "accepted",
+    "o002": "accepted",
+    "o003": "accepted",
+    "o004": "accepted",
+    "o005": "accepted"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dual_kernel_verification": {
+    "status": "done",
+    "verdict": "ACCEPTED",
+    "static_guards": {
+      "manifest_sha256": "OK",
+      "protected_sha256": "OK",
+      "fingerprint_forbidden": "OK"
+    },
+    "lean4_kernel": {
+      "lake_build_exit": 0,
+      "lake_build_seconds": 2708.88,
+      "exact_type_match_challenge_vs_solution": true,
+      "loaded_modules": 12166,
+      "reachable_constants": 93450,
+      "axiom_probe_exit": 0,
+      "axiom_probe_seconds": 96.1,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 355.17,
+      "verdict": "ACCEPTED"
+    },
+    "nanoda_kernel": {
+      "exporter": "lean4export v3.1.0 (sha256 c265fa43d739374740730c90b7996ef7418e4fec1296c818c8d671e184b39766)",
+      "checker": "nanoda-t / nanoda_bin 0.4.17 (sha256 ae36bb873e49f7685c7bf4bc32fb39c25469bf964c010f3171c463c1def0a981)",
+      "export_exit": 0,
+      "export_seconds": 181.16,
+      "export_bytes": 1191481179,
+      "export_lines": 21545211,
+      "nanoda_threads": 16,
+      "unpermitted_axiom_hard_error": true,
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "nanoda_exit": 0,
+      "nanoda_seconds": 242.61,
+      "checked_declarations": 94651,
+      "nanoda_stdout": "Checked 94651 declarations with no errors",
+      "verdict": "ACCEPTED"
+    },
+    "parallel_replay_wall_seconds": 458.0
+  }
+}

@@ -13,6 +13,12 @@ Every project is a directory `<source>/<project>-lean<version>`, the version bei
 | [Erdős Problem #197](erdos/erdos_197-lean4.36.0/README.md) | `erdos/erdos_197-lean4.36.0/` | Disproof: `ℕ` cannot be partitioned into two sets each admitting a permutation without monotone 3-term arithmetic progressions (`erdos_197` in `Challenge.lean` / `Solution.lean`). | Lean `v4.36.0` + Mathlib (`fc4f59e5`) | 323 `.lean` files, 0 `sorry`, 0 `native_decide`, standard axioms only (`propext`, `Quot.sound`, `Classical.choice`), verified by both Lean 4 kernel and `nanoda`. |
 | [Erdős Problem #352](erdos/erdos_352-lean4.35.0-rc3/README.md) | `erdos/erdos_352-lean4.35.0-rc3/` | Proof: there is an absolute constant $C > 0$ such that every measurable planar set $A \subseteq \mathbb{R}^2$ avoiding triangles of area $a > 0$ satisfies $|A| \le Ca$; in particular every measurable planar set of large enough measure contains a unit-area triangle. | Lean `v4.35.0-rc3` + Mathlib `v4.35.0-rc3` | 109 `.lean` files, 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). |
 
+### Minimal Cones & Self-Shrinkers (`minimal-cone/`)
+
+| Problem | Directory | Result | Toolchain | Verification |
+|---|---|---|---|---|
+| [Clifford Gaussian Self-Shrinking Disk & Spherical Minimal Hypersphere Return](minimal-cone/clifford_gaussian_return-lean4.36.0/README.md) | `minimal-cone/clifford_gaussian_return-lean4.36.0/` | Proof: a nonplanar $O(2)\times O(2)$-invariant self-shrinking disk in $\mathbb{R}^5$ is the smooth local limit, in rescaled coordinates, of non-equatorial minimal hyperspheres $S^{k+3} \subset S^{k+4}$ for all sufficiently large $k$, with convergence of normalized areas. | Lean `v4.36.0` + Mathlib (`fc4f59e5`) | 1,037 `.lean` files, 0 `sorry` in the proof, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), verified by both Lean 4 kernel and `nanoda` ([archived report](minimal-cone/clifford_gaussian_return-lean4.36.0/metadata/REPORT.md)). |
+
 ### OpenAI Math Problems (`openai/`)
 
 Eight Lean 4 formal proofs from our `hmzprover/lean-check-24` verified proof collection (all Lean `v4.35.0-rc3`). Each directory name ends in its Lean version:
