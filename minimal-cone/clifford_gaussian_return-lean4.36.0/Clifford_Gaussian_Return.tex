@@ -1,12 +1,18 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array}
 \usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1.5em
 
 \numberwithin{equation}{section}
 
@@ -456,7 +462,7 @@ The proof architecture is formalized in \textbf{Lean~4} (\texttt{leanprover/lean
 \caption{Correspondence between mathematical sections and Lean~4 modules.}\label{tab:lean-map}
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
 \toprule
 \textbf{Section \& Component} & \textbf{Library Modules (\texttt{Submission/Lib/})} & \textbf{Obligations (\texttt{Submission/Obl/})} \\
 \midrule

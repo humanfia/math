@@ -27,9 +27,8 @@ In Euclidean space $X = \mathbb{R}^5 = \mathbb{R}^2_u \oplus \mathbb{R}^2_v \opl
 
 The mathematical expositions and supporting documents are in this project directory:
 
-- **[`MATHEMATICAL_PROOF.md`](./MATHEMATICAL_PROOF.md)** — **English Mathematical Paper**: Complete self-contained mathematical proof of Theorem 1.1 (`clifford_gaussian_return`), aligned section-by-section with the Lean 4 formalization.
-- **[`MATHEMATICAL_PROOF_ZH.md`](./MATHEMATICAL_PROOF_ZH.md)** — **中文完整数学论文与核验证报告**: 面向微分几何与几何分析研究者的完整中文数学证明与模块对照。
-- **[`Clifford_Gaussian_Return.tex`](./Clifford_Gaussian_Return.tex)** — **AMS `amsart` LaTeX Manuscript**: Standalone journal-style LaTeX article (*A Nonplanar $O(2)\times O(2)$-Equivariant Self-Shrinking Disk in $\mathbb{R}^5$ and Its All-Dimension Return to Minimal Hyperspheres in $S^{k+4}$*).
+- **[`Clifford_Gaussian_Return.pdf`](./Clifford_Gaussian_Return.pdf)** ([`Clifford_Gaussian_Return.tex`](./Clifford_Gaussian_Return.tex)) — **English Mathematical Paper (`amsart`)**: Standalone journal-style mathematical proof of Theorem 1.1 (`clifford_gaussian_return`), aligned section-by-section with the Lean 4 formalization (*A Nonplanar $O(2)\times O(2)$-Equivariant Self-Shrinking Disk in $\mathbb{R}^5$ and Its All-Dimension Return to Minimal Hyperspheres in $S^{k+4}$*).
+- **[`Clifford_Gaussian_Return_ZH.pdf`](./Clifford_Gaussian_Return_ZH.pdf)** ([`Clifford_Gaussian_Return_ZH.tex`](./Clifford_Gaussian_Return_ZH.tex)) — **中文完整数学论文与核验证报告 (`xeCJK`)**: 面向微分几何与几何分析研究者的完整自包含中文数学证明与模块对照报告（*$\mathbb{R}^5$ 中非平面 $O(2)\times O(2)$-等变自收缩圆盘及其向全体高维极小超球面 $S^{k+3}\subset S^{k+4}$ 的高斯回归*）。
 - **[`PROOF_COMPLETENESS_AUDIT.md`](./PROOF_COMPLETENESS_AUDIT.md)** & **[`REMAINING_OBLIGATIONS.md`](./REMAINING_OBLIGATIONS.md)** — Detailed statement-fidelity audit, top-to-bottom deductive chain trace (`s001`: `o001`–`o005`), and full decomposition-tree census across primary and backup routes.
 - **[`PROBLEM.md`](./PROBLEM.md)**, **[`BOARD.md`](./BOARD.md)**, **[`LIBRARY.md`](./LIBRARY.md)** — Original problem specification, obligation board, and proved theorem catalog.
 
