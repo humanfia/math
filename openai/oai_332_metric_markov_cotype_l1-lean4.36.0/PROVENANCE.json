@@ -1,0 +1,12 @@
+{
+  "origin": "port to Lean v4.36.0 of github:humanfia/math@a78fe1ed7bd5/openai/oai_332_metric_markov_cotype_l1-lean4.35.0-rc3",
+  "lean_version": "4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "other_versions_of_same_problem": [
+    "oai_332_metric_markov_cotype_l1-lean4.35.0-rc3"
+  ],
+  "removed_unused_dev_requires": [
+    "lean-pool"
+  ]
+}
