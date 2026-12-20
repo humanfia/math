@@ -1,0 +1,10 @@
+{
+  "origin": "port to Lean v4.36.0 of github:humanfia/math@a78fe1ed7bd5/imo/lot-imo2022_p5-lean4.35.0",
+  "lean_version": "4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_toolchain": "leanprover/lean4:v4.35.0",
+  "other_versions_of_same_problem": [
+    "lot-imo2022_p5-lean4.35.0"
+  ],
+  "modified_lean_files": 1
+}
