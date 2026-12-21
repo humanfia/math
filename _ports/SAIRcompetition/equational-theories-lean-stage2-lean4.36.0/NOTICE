@@ -1,0 +1,5 @@
+Lean 4.36.0 source port of SAIRcompetition/equational-theories-lean-stage2 at 817a4653bf762584931d49c6714c9fcfab7df66a.
+Source: https://github.com/SAIRcompetition/equational-theories-lean-stage2
+License: Apache-2.0 (see LICENSE).
+The toolchain and Lake dependency configuration were migrated by hmz-migrate.
+The archive contains the Lean project and its license, not the surrounding repository.

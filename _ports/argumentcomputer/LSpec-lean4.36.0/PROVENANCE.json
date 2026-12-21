@@ -1,0 +1,32 @@
+{
+  "upstream": "argumentcomputer/LSpec",
+  "revision": "b12338b60c87cc2d2dfeeeaa16d859100ec038c8",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "already_clean",
+  "stock_modules": 18,
+  "nanoda_modules": 18,
+  "workspace_sha256": "88c7a94962306e143c8a2eb1349a39a04fb5151d58b0547d76f1c8663748625e",
+  "manual_lean_edits": 0,
+  "lean_sha256": {
+    "Examples/Examples.lean": "2db3e205a163a051b6b1b39754bec44839721367be5cdec2aebff0da7ee5e768",
+    "LSpec/Assert.lean": "198fe951a69aac3c887c07a45de456be2f7e66bae67b2ec44b1902a3335729d1",
+    "LSpec/Cli.lean": "890a0875e5f401c71d37abb55de66cd86230e8905a4eea857035ff2e42e4e877",
+    "LSpec/Core.lean": "db29951b3703822a2ab068ade96a4eadef45c218f8acdd84d4f05943a142d9c0",
+    "LSpec/Processors.lean": "b08d6a5a6cc54af4bc69157ae28a8b6a3f177842be193fbe27ee4c578ec61324",
+    "LSpec/Property/Check.lean": "0655299c653fb626f9f9cfadf9c15451c310c588e4585e03a6568514ebacc946",
+    "LSpec/Property/Gen.lean": "d282f070428070fe43b3422cbdad86275eac630f151f91917ec7e9753c0c6f18",
+    "LSpec/Property/Sampleable.lean": "e94c0f6e244f79ea7ef158a13d4183fccc2b54325aa25eccd1df13859a1341c4",
+    "LSpec/Runner.lean": "d4a26c57d0b948eabdcd06f67c57539c371b341e89d9fea688fb921d1992040c",
+    "LSpec/Spec.lean": "166d81ee55ffe40abfac43416ef866ea3b9c030445113dc30ddd2f7e970fab0b",
+    "LSpec.lean": "bc04d98dc98f8a5c23afc15861c987f3d5f5f0ddb88be618c81d1080c03fbf0b",
+    "LSpecProofs/Axioms.lean": "3a1c767e3767b2cd3cf1156a843c418aac49a7ccd636b151e7d765649edeefa1",
+    "LSpecProofs/Concurrency.lean": "5198673f0e96fcd26b1ba6153b080ffe1bbe8e655947985beb9abe4abbefb2ac",
+    "LSpecProofs/Filter.lean": "9c629d450c958e62f9b805503347aa6e05470b1726d5f98e8159445a51122424",
+    "LSpecProofs/Report.lean": "7ef8684614be930962f79cf1c5764de0b2e59d63b7bc32c27c35359b8ae0b36f",
+    "LSpecProofs.lean": "6d14a2101597b02471ffc72ae95912ccdebe55a80352bbb6bdee332c5e2d7cf8",
+    "LSpecTests/ImportCheck.lean": "f1924c2e3083ccc98c5ff02d9af9e17808ac781936f78befa1b26d18b9d6a638",
+    "LSpecTests/Main.lean": "71b989da935aef2c963df74b089f64fbd83b2c586cbf78917559728539cfcbe4"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "upstream": "SAIRcompetition/equational-theories-lean-stage2",
+  "revision": "817a4653bf762584931d49c6714c9fcfab7df66a",
+  "license": "Apache-2.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "already_clean",
+  "stock_modules": 4,
+  "nanoda_modules": 4,
+  "workspace_sha256": "0d07aa37ad95000da62a2feef02d29e1f82152a1dcf8174e5178164ba0a3175e",
+  "manual_lean_edits": 0,
+  "lean_sha256": {
+    "judge/JudgeDecide/DecideBang.lean": "4b83154198d442d41366abfa8d09fea44016aaf6f8eb6a5dae55aadcbed5915f",
+    "judge/JudgeFinOp/MemoFinOp.lean": "7ae1c13a209893a6f3cc4c52cd784cdc4cf70660fb5cfe3db7b9ff58a3006f18",
+    "judge/JudgeMagma/Magma.lean": "b1da78a3c1d6dc69558d9e049371272de948f72b8e5faf6b1e3bd24f647b1166",
+    "judge/JudgeSupport/Inspect.lean": "02317cd7beb7a3c2a62c093ef97829b9a78e4e902aa181cd446665db0c42d174",
+    "lakefile.lean": "07803cc717c74659a1dee4eddaa357b125e521a3569c1c49f35fad056d8c2342"
+  }
+}

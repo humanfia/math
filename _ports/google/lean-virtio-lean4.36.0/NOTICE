@@ -1,0 +1,5 @@
+Lean 4.36.0 source port of google/lean-virtio at b1c31c6381adeed995cfbfa0c27ab0b8f00b06fc.
+Source: https://github.com/google/lean-virtio
+License: Apache-2.0 (see LICENSE).
+The toolchain and Lake dependency configuration were migrated by hmz-migrate.
+The archive contains the Lean project and its license, not the surrounding repository.

@@ -1,0 +1,81 @@
+name = "lean_virtio"
+version = "0.1.0"
+description = "Formal specification, proofs, and executable test oracle for OASIS VIRTIO 1.4"
+keywords = ["formal-verification", "formal-specification", "virtio", "virtualization", "systems"]
+homepage = "https://google.github.io/lean-virtio/"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
+defaultTargets = ["LeanVirtio", "Oracle", "lean_virtio_oracle", "trace_export"]
+leanOptions = { autoImplicit = false, warningAsError = true }
+lean_exe = [{ name = "lean_virtio_oracle", root = "LeanVirtio.Oracle.Main" }, { name = "trace_export", root = "LeanVirtio.Tools.TraceExport.Main", supportInterpreter = true }]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "LeanVirtioTraceAttr"
+roots = ["LeanVirtio.Trace.Attr"]
+precompileModules = true
+
+[[lean_lib]]
+name = "LeanVirtioSpecCore"
+roots = ["LeanVirtio.Spec.Basic", "LeanVirtio.Spec.Features"]
+
+[[lean_lib]]
+name = "LeanVirtioRC11"
+roots = ["LeanVirtio.RC11.Basic", "LeanVirtio.RC11.Relations", "LeanVirtio.RC11.Consistency", "LeanVirtio.RC11.Litmus", "LeanVirtio.RC11.Robustness"]
+
+[[lean_lib]]
+name = "LeanVirtioSpecVirtqueue"
+roots = ["LeanVirtio.Spec.Virtqueue"]
+
+[[lean_lib]]
+name = "LeanVirtioSpecTransport"
+roots = ["LeanVirtio.Spec.Transport"]
+globs = ["LeanVirtio.Spec.Lifecycle.+", "LeanVirtio.Spec.Transport.*"]
+
+[[lean_lib]]
+name = "LeanVirtioSpecDevice"
+roots = ["LeanVirtio.Spec.Device"]
+
+[[lean_lib]]
+name = "LeanVirtioSpec"
+roots = ["LeanVirtio.Spec"]
+
+[[lean_lib]]
+name = "LeanVirtioProofsVirtqueue"
+roots = ["LeanVirtio.Proofs.Basic", "LeanVirtio.Proofs.Virtqueue"]
+
+[[lean_lib]]
+name = "LeanVirtioProofsTransport"
+roots = ["LeanVirtio.Proofs.Transport"]
+globs = ["LeanVirtio.Proofs.Lifecycle", "LeanVirtio.Proofs.Transport.*"]
+
+[[lean_lib]]
+name = "LeanVirtioProofsDevice"
+roots = ["LeanVirtio.Proofs.Device"]
+
+[[lean_lib]]
+name = "LeanVirtioProofs"
+roots = ["LeanVirtio.Proofs"]
+
+[[lean_lib]]
+name = "LeanVirtioAmbiguities"
+roots = ["LeanVirtio.Ambiguities"]
+
+[[lean_lib]]
+name = "LeanVirtio"
+roots = ["LeanVirtio"]
+globs = ["LeanVirtio", "LeanVirtio.Trace.Attr", "LeanVirtio.RC11.+", "LeanVirtio.Spec.*", "LeanVirtio.Proofs.*", "LeanVirtio.Ambiguities.*"]
+
+[[lean_lib]]
+name = "Oracle"
+roots = ["LeanVirtio.Oracle.Virtqueue.Schema", "LeanVirtio.Oracle.Virtqueue.FastEval", "LeanVirtio.Oracle.Virtqueue.Clauses", "LeanVirtio.Oracle.Virtqueue.FastContracts", "LeanVirtio.Oracle.Virtqueue.Filter", "LeanVirtio.Oracle.Virtqueue.Eval", "LeanVirtio.Oracle.Virtqueue.Session", "LeanVirtio.Oracle.Transport.Schema", "LeanVirtio.Oracle.Transport.Eval", "LeanVirtio.Oracle.Device.Schema", "LeanVirtio.Oracle.Device.Eval", "LeanVirtio.Oracle.Device.Session"]
+
+[[lean_lib]]
+name = "ToolingTraceExport"
+roots = ["LeanVirtio.Tools.TraceExport.Core", "LeanVirtio.Tools.TraceExport.Enrich"]

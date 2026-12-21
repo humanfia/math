@@ -1,0 +1,5 @@
+Lean 4.36.0 source port of argumentcomputer/LSpec at b12338b60c87cc2d2dfeeeaa16d859100ec038c8.
+Source: https://github.com/argumentcomputer/LSpec
+License: MIT (see LICENSE).
+The toolchain and Lake dependency configuration were migrated by hmz-migrate.
+The archive contains the Lean project and its license, not the surrounding repository.
