@@ -1,0 +1,9 @@
+Lean 4.36.0 source port of frenzymath/jixia at 3a950848e9b89b7be25803f936c6e68edf778851.
+Source: https://github.com/frenzymath/jixia
+License: Apache-2.0 (see LICENSE).
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Ported from Lean v4.29.0 to Lean v4.36.0 by hmz-migrate (0 manual .lean edits; llm_calls=33).
+- Engine-updated Lean source files for Lean v4.36.0 metaprogramming API compatibility: Analyzer/Process.lean, Analyzer/Process/Declaration.lean, Analyzer/Process/Elaboration.lean.
+- Updated lean-toolchain, lakefile.toml, and lake-manifest.json (Cli @ 7802da01beb5, metalib @ 3163e9292f06).
+- Upstream standalone sample input fixture Example.lean (not a Lake target in lakefile.toml) and repository metadata are omitted; the archive contains all 13 Lake modules of Analyzer and the jixia CLI executable.

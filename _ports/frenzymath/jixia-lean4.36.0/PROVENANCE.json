@@ -1,0 +1,55 @@
+{
+  "upstream": "frenzymath/jixia",
+  "revision": "3a950848e9b89b7be25803f936c6e68edf778851",
+  "license": "Apache-2.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.29.0",
+  "engine": "hmz-migrate",
+  "llm_calls": 33,
+  "gate": "clean",
+  "stock_modules": 13,
+  "nanoda_modules": 13,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "Analyzer/Process.lean",
+    "Analyzer/Process/Declaration.lean",
+    "Analyzer/Process/Elaboration.lean"
+  ],
+  "omitted_non_target_files": [
+    "Example.lean"
+  ],
+  "upstream_frontend_hooks_note": "Main.lean and Analyzer/Process/Symbol.lean retain upstream-verbatim `unsafe enableInitializersExecution` (Lean compiler frontend hook for `jixia -i`). Analyzer/Process/Declaration.lean, Analyzer/Process/Symbol.lean, and Analyzer/Types.lean reference `axiom` solely as Lean syntax-kind/inductive constructor names verbatim from upstream. Zero `sorry`, `admit`, `native_decide`, `implemented_by`, `extern`, or custom `axiom` declarations exist across all 13 modules.",
+  "workspace_sha256": "0ccf0aefe0ca187727dca20ad8d93fa3dac961950268922e43166233de25d954",
+  "lean_sha256": {
+    "Analyzer/Goal.lean": "432df993adf153ff70013e0faa93efb20b8100cd654c7a9a1bc1e032ddbb379c",
+    "Analyzer/Output.lean": "be8c22f642b6143d78e1e305b6dc438cfc9020a27b36413acc6005cdeb341e47",
+    "Analyzer/Plugin.lean": "f05c6afbececef802bb591f3a4afbd1f5ecc0e63e18d96a303f95a840d69efe2",
+    "Analyzer/Process/Common.lean": "e40223405ff78de7f10c5f4a1a5851e4041f1c875df3d5cdbe91699cb11f46b2",
+    "Analyzer/Process/Declaration.lean": "a2236ff13a9d8a00fbcb66dc4cfdd286fef521bc056b7c3e55f25107cc67c8a2",
+    "Analyzer/Process/Elaboration.lean": "7ca306d556b757bf9daddc0f3ed86c60ec28a69bc72c4190e66900cf66ed9f40",
+    "Analyzer/Process/Line.lean": "95ff00b338545fb55fd14166c6e2e9f73d0988da8e44ec71bd4d6fad737d7ef8",
+    "Analyzer/Process/Module.lean": "c8f5c636454828a76f327c98c0479df1cf2c370e64c018150ad9f356152f5aef",
+    "Analyzer/Process/Symbol.lean": "09ce4ae48fbd946975040dbb922352b359ec24695c3eece63e971f481f11ffbc",
+    "Analyzer/Process/Tactic/Simp.lean": "b304fb2da4167b3ac76b0a50bcbfe654987813b2e71430fc6c6f8f062e88f828",
+    "Analyzer/Process.lean": "e85c5c1df894c02dae74376ec38f53de3ebe78920adc9a163e6e2bef32e939bb",
+    "Analyzer/Types.lean": "010aed8de9786bb7406bf28ae4c7f23e2c96c06a613da30ebfce945a6270a11c",
+    "Main.lean": "828575383f6dfb4873a5b2188afc59b02d3d6b52af9db8ca8f482e48af349901"
+  },
+  "verification": {
+    "stock_lean_skipKernelTC_false_modules": 13,
+    "lake_exe_jixia_built": true,
+    "leanchecker_from_export": "pass",
+    "audited_theorems": 92,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_unsafe_frontend_hooks": [
+      "runCommand.unsafe_1",
+      "Analyzer.Process.Symbol.getResult.unsafe_1"
+    ],
+    "export_sha256": "28f68126ead625884de7a3d05ff5699f9b46571aa9b04233a34d86bb252d9f07",
+    "nanoda_checked_declarations": 4212
+  }
+}
