@@ -1,0 +1,32 @@
+{
+  "upstream": "NousResearch/math-and-science/primal_dual_clifford_t/pdc-dual-beyond-iso",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "gf2p4_beyond_isotropy_lower_bound",
+    "gf2p5_beyond_isotropy_lower_bound"
+  ],
+  "non_hole_modules": 6,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "f365d8d8672395d03fb93344079421948caf1bf94545cc576b6739abfe057f40",
+  "source_signature_sha256": "964489efa6ac9a907a9f2ed596d9dd705edfee49a6e943935453dbc8a7d3fc7f",
+  "lean_sha256": {
+    "Challenge.lean": "e1fda1ac4c135846b0ea2d99455e1ed8210499adbf60fc1063fa619314494488",
+    "src/Lemmas/BeyondIsotropy.lean": "fd77ff5cc602791acde279c3c38b9ab9247e8d5e42a0a5d7edb333a54aeb6b65",
+    "src/Lemmas/Defs.lean": "5cab85b8dabc9195ddc3bd2a5d601ea68d885c041fd1ebb6cc2a9aa470499746",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/Witnesses.lean": "1223d009c9b39e4ee2b1c1c7743a8c417d158a62e2e1a25a7ea817006a7e1522",
+    "src/Main.lean": "b3f2f419c1979e35892a96c018eb86fb5143f5de4029b34f84cd0bd0483c9018",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "25690bf4f327302f3a66b981c4a9c82cd1618ca90112ec2a83e2545ecd95bbfd",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration types in comparator.json theorem_names order, with trailing newline per declaration"
+}

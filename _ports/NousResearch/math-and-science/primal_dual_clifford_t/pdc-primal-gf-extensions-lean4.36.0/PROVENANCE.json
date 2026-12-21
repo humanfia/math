@@ -1,0 +1,33 @@
+{
+  "upstream": "NousResearch/math-and-science/primal_dual_clifford_t/pdc-primal-gf-extensions",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcPrimalGFExt.gf2p9_primal_upper_bound",
+    "PdcPrimalGFExt.gf2p10_primal_upper_bound"
+  ],
+  "non_hole_modules": 7,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "9bd7e871b1251bfa0b78e1c79d365f4f8b486952ac56d722f46088485c579cec",
+  "source_signature_sha256": "898f30d34cc49234ce8c90f4b33adbc27c708c3719efd72394d1b12dc3419ec8",
+  "lean_sha256": {
+    "Challenge.lean": "ef37ef5e790461ae5deb167ace49d442fb557d6a980565d0bbd43e393b911410",
+    "src/Lemmas/Defs.lean": "d6cb9ba7373eeb2843f02a78607a793e4156fc0429eaef3bf931d357a9efd1a8",
+    "src/Lemmas/FastCheck.lean": "12e1510dbb0f27ce7b6894c2e3b467743cfdbc3a852e5cd9d06114ff25905e26",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/WitnessGF10.lean": "6ab7ae5c160376aeceb1eac1ff781867dc9756c2d65f1f705df161de8496a259",
+    "src/Lemmas/WitnessGF9.lean": "91ec4f36175dc4842acfc98708e1c5f9de4f9f95f5c9cc3682c014e1bd736121",
+    "src/Main.lean": "5e1c644d169eb089e8bac124dea49597f0339510233beb18ef85d70f09c08657",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "f2380099682d24e7b41cf3674db3911008bbbf73c3b4a090a71190c75a646ad1",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration types in comparator.json theorem_names order, with trailing newline per declaration"
+}

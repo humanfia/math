@@ -1,0 +1,40 @@
+{
+  "upstream": "NousResearch/math-and-science/exceptional_instanton_symbols/f4-spin9-instanton-obstruction",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "F4Spin9InstantonObstruction.main_theorem"
+  ],
+  "non_hole_modules": 13,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "src/Lemmas/NsPencil.lean"
+  ],
+  "workspace_sha256": "9c0e68331e01ab52c0807bfc3a9ad9bc15aec7efaf9850dbed2f17a08291b7ca",
+  "source_signature_sha256": "860ef7e7baa01506b6051ec92bdda685e3c8003b97a85b58ce213b49e65ff155",
+  "lean_sha256": {
+    "Challenge.lean": "4c8b98a3a646d70cce44a8438788a8649ac5ede710620c6828e48581404aa59b",
+    "src/Lemmas/CliffSkew.lean": "c8a9cfb3926a175dfa9186447ba5608950db4789c9b27bce4489813bddcb1a11",
+    "src/Lemmas/NoSimple.lean": "2d1a9a411c3049b098ec444b5a7e5b3a85e017723075ee8f616c15cf4238cf64",
+    "src/Lemmas/NsBlocks.lean": "8fb6b02d676b260500b0b1f72d2ee22b70fe1ea485ece6f3b770df194e6cbdb3",
+    "src/Lemmas/NsPencil.lean": "275fc41855a7af026ce1c23008e0072fe7f684aa20fa81ec82cbdb60378e73fc",
+    "src/Lemmas/RankD1.lean": "d0477881d42dd7f2d3243b437f0bdb1afec10dc0a7d6ddaada9dc38b8f3de75c",
+    "src/Lemmas/SpinBase.lean": "9b98a929d9544b9ad8adf7cc285ec515dc706e701508b9e812f044f2b2a78197",
+    "src/Lemmas/SpinDim.lean": "98e4205d66507e2cf5572772a27d304b91d1fffdc898180bcc654ab7992df7b7",
+    "src/Lemmas/SpinModel.lean": "7e8ef23495ba0c38ecf9591f5d19b27a413a0c43d9ba3064817a2cab9ba50c04",
+    "src/Lemmas/WedgeBridge.lean": "ca964a13c11d22d3470b82bdbd5159b7fc9661568995d2fd6247140406747ef9",
+    "src/Lemmas/WedgeIndex.lean": "d66666cdb6aec7da3ab9223d677431a9480a2ed278e23f55aeedc1d07531996b",
+    "src/Lemmas/WedgeTop.lean": "1de4de047c857d591be01b0dfdc21f0c99edccc73f1e0f465571b6b7928dba0d",
+    "src/Main.lean": "87283bfc431dcc4e8a8bad0e308f999270cf3369853be54a7d69c893426b37b8",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "b4954e4d178d25433c89cbe7f3fcfda535b1cad2293a692dfbdd664ade895de3",
+  "type_encoding": "Lean 4.36.0 alpha-canonical DAG encoding of elaborated declaration type"
+}

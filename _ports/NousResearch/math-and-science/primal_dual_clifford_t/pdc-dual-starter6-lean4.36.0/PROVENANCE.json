@@ -1,0 +1,38 @@
+{
+  "upstream": "NousResearch/math-and-science/primal_dual_clifford_t/pdc-dual-starter6",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "mod5_4_lower_bound",
+    "tof_4_lower_bound",
+    "gf2p4_lower_bound",
+    "gf2p5_lower_bound",
+    "ham15_low_lower_bound",
+    "qcla_adder_10_lower_bound"
+  ],
+  "non_hole_modules": 8,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "fef7c2700ef09234c0492379e1e0cb4c925ccee25dcc2f8f404baece22c44984",
+  "source_signature_sha256": "6026b48b4da925576ed7dfaf85dc26127def825002f8cb53d02dee54fd55d494",
+  "lean_sha256": {
+    "Challenge.lean": "ace398924104dc58f70a62adf4c05250a9a93f1d5d2e04a3c0d2988ab5e6a55c",
+    "src/Lemmas/Defs.lean": "4ea6b4f54a6cb20a142d4429d0171683eab5da1f5863b6561d489561fc665fa2",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/IsotropyFloor.lean": "d96856832bb9691910c97e9e47d8fa126c337f59c0e50f29266b75989e548e99",
+    "src/Lemmas/WitnessesHam.lean": "4b2b13e4e22714b05d8d19fef673e3f2acba94f2941771bfc3203266abd0b6e7",
+    "src/Lemmas/WitnessesQcla.lean": "0a0b84252c579cb18804e181bef13dcd6b4ee86bb37186acd353c23ffc56c877",
+    "src/Lemmas/WitnessesSmall.lean": "c31450dd0db50e761422db7c8006c97c698b15d06e41299022f3f5c396129e66",
+    "src/Main.lean": "edc28e6e45a1c65302160e656451ad56f43a1f1b8f4facdf24cc8db92e1f7882",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "529100c55d363bb5248be79497adfa7dcb4d2ea59733586d7294d174b941813c",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration types in comparator.json theorem_names order, with trailing newline per declaration"
+}

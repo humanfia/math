@@ -1,0 +1,5 @@
+Lean 4.36.0 benchmark port of NousResearch/math-and-science/exceptional_instanton_symbols/f4-spin9-instanton-obstruction at 0cd09ee741e400dbb8fa2f08b53485259d3eca32.
+Source: https://github.com/NousResearch/math-and-science
+License: MIT (see LICENSE).
+Challenge.lean is the unchanged upstream problem statement with one intentional hole.
+The proof is in src/Main.lean. The solution and its dependencies contain no holes.

@@ -1,0 +1,45 @@
+{
+  "upstream": "NousResearch/math-and-science/exceptional_instanton_symbols/g2-so4-instanton-obstruction",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "G2So4InstantonObstruction.main_theorem"
+  ],
+  "non_hole_modules": 18,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "src/Lemmas/Data.lean"
+  ],
+  "workspace_sha256": "7ca8545f30da5469da5b2a73845d61a4d71e1d401cf0e25dfd40150f9166effc",
+  "source_signature_sha256": "cd70ef9611c69beecdb0bebee67cda05207bb4f41241046461158b05355eab95",
+  "lean_sha256": {
+    "Challenge.lean": "d14ad066ed724ed59ac429a2555f7c7ac20f249a5f27ccce2ef769be9fb6e3cd",
+    "src/Lemmas/Brackets.lean": "225d28fc1bb061fdffa677e3285f19aef66c2209abd3b1d2f5c689d4885a6188",
+    "src/Lemmas/Data.lean": "843d78f61b83f7f1d46e247411c44baa7ad52e1f318def5becd44661054ed0ba",
+    "src/Lemmas/FirstRanks.lean": "82a8350eabb08718c8ab2f5f6829e588cf98f66cdf219d6a4c0cce7de77be6da",
+    "src/Lemmas/FormDimensions.lean": "680121e0bd3df6a2729feae05f96ec1d6a62754d66e5743a659de85c5f7a78e3",
+    "src/Lemmas/Model.lean": "e55ecbe620038821c27fbd78f1d6811696ffb731185e7508e797fd201dae114a",
+    "src/Lemmas/SymbolComplex.lean": "dd013bac68475c5d254d6d0a70040f7b6e63d34b810d1bc8691bb10116239dc0",
+    "src/Lemmas/WedgeCountBase.lean": "0004351e09459bb2e500baea70a5778d8293fe1fa5e38f3abbe54a58377071b9",
+    "src/Lemmas/WedgeCountFour.lean": "6a79863c25c2daeaf6bda4c7cfc8164b7be6820c6b396016e1edf838fd1e1156",
+    "src/Lemmas/WedgeCountZero.lean": "7f68cc23619e8094888815ee6336cba0a8db3d9bc6881e15d991e548d032521f",
+    "src/Lemmas/WedgeCounts.lean": "b34f1ca30524e4fceef41c20e98e7ad124a47cd75f46eba480f5bf3c843ba6b4",
+    "src/Lemmas/WedgeElim.lean": "f34756581a993006318874cd2536da0d3cd08366e67ff410e079029f4cbae29d",
+    "src/Lemmas/WedgeEntries.lean": "7f943527053e2bea047b8ab91b889c6a4a59fc46a02f97917dc6ba4444cdf78b",
+    "src/Lemmas/WedgeMatrix.lean": "7a7f38b0c1f776e9eefa783c8942455b81d656d0826c5a212bb055aeb547e2f4",
+    "src/Lemmas/WedgeRanks.lean": "95fed47e44857abaab7e1545c6d80d376da1384cfdeb61fcddfd4e0b278a2425",
+    "src/Lemmas/WedgeRawRank.lean": "09c99284f354e459bc43cfc61dc1260b7d9cf561e991b47a8867ee9c0a2b25ed",
+    "src/Lemmas/WedgeSpan.lean": "9ccf900f2a64215e619099a541dad95a25fffabfe08b4d816c527e9c26662ee0",
+    "src/Main.lean": "987dd12c59532298b7d98186ddd7b96046d6f4de735550c792d7e39e85ddc9dc",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "9895e2d948d1fe7045725613a40ef0dc7f8ba0d903c0f00da8f1e0364d71ae0a",
+  "type_encoding": "Lean 4.36.0 alpha-canonical DAG encoding of elaborated declaration type"
+}

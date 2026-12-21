@@ -1,0 +1,37 @@
+{
+  "upstream": "NousResearch/math-and-science/nikolaevskiy_steady_roll_instability",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "NikolaevskiyInstability.schur_complement_eigenvector",
+    "NikolaevskiyInstability.real_ivt_instability",
+    "NikolaevskiyInstability.cubic_routh_hurwitz_quantitative",
+    "NikolaevskiyInstability.minimum_modulus_zero_existence",
+    "NikolaevskiyInstability.nikolaevskiy_tail_spectral_gap",
+    "NikolaevskiyInstability.nikolaevskiy_asymptotic_invariants"
+  ],
+  "non_hole_modules": 7,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "44b8d0e287c07487b86a6f85eaa975a82e817a3050588dd5eb3deb2818224bcf",
+  "source_signature_sha256": "66c6bca62061b5716e98478b8c3f392f325a6214f84bb3b08037333433090692",
+  "lean_sha256": {
+    "Challenge.lean": "9a274f9e3a99865b1a08c1d4647a451491d238ddf9d8ceb755c66a831772861f",
+    "src/Lemmas/Asymptotics.lean": "c99b985edc698df46983ad6e5518c139d4e763e2f294c5f94aa78894f9ada865",
+    "src/Lemmas/CubicRH.lean": "f52ca74d8a31d3aaff8c99a6ddb629f9992887893d26403f044bf7515c962fc3",
+    "src/Lemmas/Defs.lean": "c8a39bec99dbf83c3163eb4a39ed225b3b0d4de4ee87c9b9f85a7693fa351d6b",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/SchurIVT.lean": "f4eb326363bdd47ed64cf05193c5723ecdd45375b33bc88f297569996db240a8",
+    "src/Main.lean": "100b3f2dabd871df7f15ed4bff17f8d170cb6bc5c097622810f1395d240ed851",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "636aadf5b1d8fa265a10f1256965900f719525ab754f8b506a2af4db56aca191",
+  "type_encoding": "Lean 4.36.0 alpha-canonical DAG encoding of elaborated declaration types in comparator.json theorem_names order"
+}

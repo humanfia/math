@@ -1,0 +1,33 @@
+{
+  "upstream": "NousResearch/math-and-science/primal_dual_clifford_t/pdc-dual-world-records",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcDualRecords.hamming_15_high_block8_lower_bound",
+    "PdcDualRecords.qcla_mod_7_block2_lower_bound"
+  ],
+  "non_hole_modules": 7,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "cb629ba7ec888e8ba6ed0dfe25ea7e2d00f1147392cefaa8e8781ace033bd9a7",
+  "source_signature_sha256": "71145c54b05a7a698d228120813e664c3ddb0dcf11d4077292c7a7cce81ed531",
+  "lean_sha256": {
+    "Challenge.lean": "f566b8829ca7b27952fece126248101c76f6a19b32627f05b347724b5c16fd5b",
+    "src/Lemmas/Defs.lean": "5fdaaab59739c71999e49d32b77373f3db2f714ae78292b6efda2eef344e3329",
+    "src/Lemmas/GeneralIsotropy.lean": "44d911ed360a138a8cd9134a7ba310d3b5012ac1114fc3d97af23138e219e8ca",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/WitnessH8.lean": "aed0dad2b45902da5969b0ecd96cd9ed2d96bdf7046a3443724b180a74ad11c8",
+    "src/Lemmas/WitnessQ2.lean": "e7834ffba3bffb4568549af3583d559acdc0c059212bdd2d8bfb813da3a691ab",
+    "src/Main.lean": "0eb73b68b0d44ab1187dcb96721a97eda724104d594b86d3dcea4936aefd576e",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "205739deb4bed41aa659f706af43a403a9c9335d384874f4d5de49595c47753c",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration types in comparator.json theorem_names order, with trailing newline per declaration"
+}

@@ -1,0 +1,28 @@
+{
+  "upstream": "openai/LongGapsBetweenPrimes",
+  "revision": "03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b",
+  "license": "Apache-2.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "LongGapsBetweenPrimes",
+  "theorem_names": [
+    "LongGapsBetweenPrimes.long_prime_gaps"
+  ],
+  "non_hole_modules": 1,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "LongGapsBetweenPrimes.lean"
+  ],
+  "workspace_sha256": "a3b6bbf31140866a54c2c3c31eaa1183d315e644c48f34649207c954b122f0fc",
+  "source_signature_sha256": "2e59abd6edf7fb8baad1d00418901bfe09bdddf3d2f06b9ea18941fa4cf5821c",
+  "lean_sha256": {
+    "Challenge.lean": "858493c4af7b0d384abc3d043d7574033dc3f63da61db853ad33c156d24d8552",
+    "LongGapsBetweenPrimes.lean": "907b96692f27b71b22ae81804aada486a14e58ac852c1d496e40176be33d8df7"
+  },
+  "type_sha": "7a40cfd657cddb75a16d9af41472a7ee848083cf1e51f638efbf777ab2ee8162",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration type, with newline"
+}

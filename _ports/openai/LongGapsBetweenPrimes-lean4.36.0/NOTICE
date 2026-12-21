@@ -1,0 +1,6 @@
+Lean 4.36.0 benchmark port of openai/LongGapsBetweenPrimes at 03a1190d0bc5502d9f54eeb60ad3e45e22b0df0b.
+Source: https://github.com/openai/LongGapsBetweenPrimes
+License: Apache-2.0 (see LICENSE).
+Ported to Lean 4.36.0 and Mathlib v4.36.0 by hmz-migrate (0 manual .lean edits; engine-updated Lean sources: LongGapsBetweenPrimes.lean; updated lean-toolchain, lakefile.toml, and lake-manifest.json).
+Challenge.lean is the unchanged upstream problem statement with one intentional hole.
+The proof is in LongGapsBetweenPrimes.lean. The solution and its dependencies contain no holes.

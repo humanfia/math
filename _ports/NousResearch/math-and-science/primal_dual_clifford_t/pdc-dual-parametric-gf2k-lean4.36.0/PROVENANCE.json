@@ -1,0 +1,37 @@
+{
+  "upstream": "NousResearch/math-and-science/primal_dual_clifford_t/pdc-dual-parametric-gf2k",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "engine": "hmz-migrate",
+  "gate": "benchmark_complete",
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "PdcParametricGF.gf2k_universal_seven_k_lower_bound",
+    "PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16",
+    "PdcParametricGF.gf2p2_beyond_iso",
+    "PdcParametricGF.gf2p3_beyond_iso",
+    "PdcParametricGF.gf2p4_beyond_iso",
+    "PdcParametricGF.gf2p5_beyond_iso",
+    "PdcParametricGF.gf2p6_beyond_iso"
+  ],
+  "non_hole_modules": 6,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "6e58634478f06a404070ec667c2fd450bea3d96e5387f8124732a37587928360",
+  "source_signature_sha256": "906461ce847f2d2feab55b38a1a94ac67fd6655c56c018058cd1ead65d900e84",
+  "lean_sha256": {
+    "Challenge.lean": "31f3c6661646ced37f3150ffdaeb8d170d67e5cf95a4333763509b1a7df90295",
+    "src/Lemmas/ConcreteGF.lean": "b73521a82a6aaf774ccac3ebbfc8bb894f2af56080f87318eb302a2a94a1111e",
+    "src/Lemmas/Defs.lean": "47be5d29cf5231384407395e9e7ad34888b73c20aff420b6ac2ba155708690d2",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/ParametricCore.lean": "7da332aee6c32218a83956fd09a7bd4fa9522a9f04d6e2024270e5b637c8b834",
+    "src/Main.lean": "414bd4e4daa239fb81bd861d02b2a3a92889c605647b57753deb02fa027d804b",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  },
+  "type_sha": "4f9987ce00bbf5d0fd4afd4c0feefa66bc475382df0cea492365bdf566cfe51b",
+  "type_encoding": "Lean 4.36.0 repr of elaborated declaration types in comparator.json theorem_names order, with trailing newline per declaration"
+}
