@@ -1,0 +1,24 @@
+name = "IMO2026Humanize"
+defaultTargets = ["MathFlowBench", "Solutions", "IMO2026"]
+leanOptions = { autoImplicit = false, pp = { unicode = { fun = true } } }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "MathFlowBench"
+roots = ["MathFlowBench", "MathFlowBench.CacheWarm"]
+globs = ["MathFlowBench", "MathFlowBench.CacheWarm"]
+
+[[lean_lib]]
+name = "Solutions"
+roots = ["Solutions.IMO2026Q1", "Solutions.IMO2026Q2", "Solutions.IMO2026Q3", "Solutions.IMO2026Q4", "Solutions.IMO2026Q5", "Solutions.IMO2026Q6"]
+globs = ["Solutions.IMO2026Q1", "Solutions.IMO2026Q2", "Solutions.IMO2026Q3", "Solutions.IMO2026Q4", "Solutions.IMO2026Q5", "Solutions.IMO2026Q6"]
+
+[[lean_lib]]
+name = "IMO2026"
+roots = ["IMO2026.Q1.problem", "IMO2026.Q2.problem", "IMO2026.Q3.problem", "IMO2026.Q4.problem", "IMO2026.Q5.problem", "IMO2026.Q6.problem"]
+globs = ["IMO2026.Q1.problem", "IMO2026.Q2.problem", "IMO2026.Q3.problem", "IMO2026.Q4.problem", "IMO2026.Q5.problem", "IMO2026.Q6.problem"]

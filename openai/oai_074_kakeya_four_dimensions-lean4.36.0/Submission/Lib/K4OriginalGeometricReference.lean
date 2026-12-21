@@ -1,0 +1,19 @@
+/-
+Adapted from: here:o204
+Original o204 sources and file-level provenance are recorded below.
+-/
+/- Original provenance: here:o204, session x0706.
+Original-reference geometric support, bounded potential groups and exact determinant axes. -/
+import Submission.Lib.K4OriginalGeometricReference.GraphCells
+import Submission.Lib.K4OriginalGeometricReference.AnisotropicSupport
+import Submission.Lib.K4OriginalGeometricReference.JointSupport
+import Submission.Lib.K4OriginalGeometricReference.RawJointSupport
+import Submission.Lib.K4OriginalGeometricReference.PotentialInterceptLists
+import Submission.Lib.K4OriginalGeometricReference.PotentialGroups
+import Submission.Lib.K4OriginalGeometricReference.HeavyGeometricGroups
+import Submission.Lib.K4OriginalGeometricReference.OrthogonalSupportFrames
+import Submission.Lib.K4OriginalGeometricReference.TrajectoryGroups
+import Submission.Lib.K4OriginalGeometricReference.SupportBoxGeometry
+import Submission.Lib.K4OriginalGeometricReference.BasePotentialPullback
+import Submission.Lib.K4OriginalGeometricReference.CoreBasePolynomials
+import Submission.Lib.K4OriginalGeometricReference.FramePhysicalPotential

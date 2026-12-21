@@ -1,0 +1,18 @@
+name = "WangZahlLot"
+defaultTargets = ["WangZahlLot"]
+allowNonModules = true
+leanOptions = { autoImplicit = false }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "lean-pool"
+path = "../lean-pool"
+
+[[lean_lib]]
+name = "WangZahlLot"
+globs = ["WangZahlLot.+"]

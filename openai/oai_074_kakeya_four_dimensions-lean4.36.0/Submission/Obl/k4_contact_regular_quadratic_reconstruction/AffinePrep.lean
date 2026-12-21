@@ -1,0 +1,17 @@
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Chart
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.CoreApply
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.FineCells
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Cells
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Witness
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.LineBox
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Source
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.LineFacts
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.ChartBounds
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Sample
+import Submission.Obl.k4_contact_regular_quadratic_reconstruction.AffinePrep.Main
+
+/-!
+# The second affine preparation of o261
+
+Aggregator for the files under `AffinePrep/`.
+-/
