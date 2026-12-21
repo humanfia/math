@@ -1,0 +1,1015 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\MC}{\mathbf H}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\spt}{spt}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\dist}{dist}
+\title{Contractibility of the space of embedded two-spheres in~$\R^3$ via mean curvature flow}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Theorem and conventions}\label{sec:conventions}
+
+\begin{theoremA}
+The space of smooth embedded two-spheres in $\R^3$, with the smooth topology, is contractible.
+\end{theoremA}
+
+Write $S^k$ for the unit sphere, $B^k$ for the closed unit ball in $\R^k$ and
+$B_r(x)$ for the open ball of radius $r$ about $x$. We count spheres by image.
+Thus the space in Theorem~A is
+$\X=\Emb(S^2,\R^3)/\Diff(S^2)$ with the quotient $C^\infty$ topology.
+Equivalently one uses normal graphs: for nearby embeddings the normal projection
+is a diffeomorphism, and composing with its inverse gives a local section independent
+of parametrization.
+
+In a \emph{continuous family} of smooth objects all fiber derivatives are continuous
+in local bundle charts, up to the boundary. For embedded submanifolds we use local
+graph charts. Differentiation is in the fibers. Critical points are defined using
+the full tangent space, also at the boundary. At a critical point $D^2f$ denotes
+the intrinsic Hessian. We order eigenvalues $\lambda_1\le\lambda_2\le\cdots$.
+Constants denoted by $C$ may change and depend only on the fixed data and the
+compact sets under consideration.
+
+We use the level set flow, the maximal closed weak set flow with the given initial
+surface, with avoidance against compact smooth mean curvature flows
+\cite[\S2.1]{2}. Its \emph{track} is the closed subset of spacetime swept out by
+the slices. A regular point has a neighborhood of smooth motion. For a measure
+flow $(\mu_t)$ we take the spacetime support to be the relative closure of
+$\bigcup_t(\spt\mu_t)\times\{t\}$, not the union alone.
+
+We use integral Brakke flows with empty boundary in the sense of
+\cite[Definitions~4.1 and~5.1]{9}. In particular the measures depend measurably
+on time. Almost every slice is integral with first variation given by its normal
+mean curvature vector $\MC$, and $1+|\MC|^2$ is locally integrable in spacetime
+against $d\mu_t\,dt$. On a compact time interval $[t_1,t_2]$, for
+$0\le\varphi\in C_c^2(\R^3\times[t_1,t_2])$, we have
+\begin{equation}\label{eq:brakke}
+ \mathcal D(\varphi):=
+ -\left[\int\varphi\,d\mu_t\right]_{t_1}^{t_2}
+ +\int_{t_1}^{t_2}\!\int
+ (\partial_t\varphi+\nabla\varphi\cdot\MC-\varphi|\MC|^2)\,d\mu_t\,dt\ge0.
+\end{equation}
+A flow is \emph{cyclic} if the associated mod two chains are cycles at almost
+every time, and \emph{unit-regular} if each interior point of Gaussian density
+one has a spacetime neighborhood of smooth multiplicity-one motion.
+
+\section{Resolution of the spacetime tracks}\label{sec:resolution}
+
+We smooth time near the singular set without separating coalescing necks.
+
+\begin{proposition}\label{prop:resolution}
+Let $P$ be compact metrizable, $p\mapsto S_p$ a continuous map into $\X$ and
+$X_p$ the track of the level set flow of $S_p$ up to a common time $T$ strictly
+after all extinction times. Put $Z=\{(p,q):q\text{ is singular in }X_p\}$.
+Then $X_p$ are compact embedded $C^{1,1}$ three-manifolds with boundary
+$S_p\times\{0\}$. In local graph charts they have locally uniform $C^{1,1}$
+bounds and depend continuously on $p$ in $C^{1,\alpha}$ for every $0<\alpha<1$.
+
+For every open neighborhood $U$ of $Z$ in $P\times\R^3\times[0,T]$ and all
+sufficiently small $h>0$ there are smooth embedded replacements $X_{p,h}$
+with the same boundary, agreeing with $X_p$ outside $U_p$. They depend
+continuously on $(p,h)$ in the smooth topology for $h>0$ and converge uniformly
+in $C^{1,\alpha}$ to $X_p$ as $h\to0$. Every critical point of time lies in
+$U_p$ and has at least two strictly negative Hessian directions. In spatial
+coordinates on a fixed smaller neighborhood of $Z$, the new time $v$ satisfies
+\begin{equation}\label{eq:index}
+ |Dv|\le a_0h\quad\Longrightarrow\quad \lambda_2(D^2v)\le-b_0
+\end{equation}
+for some $a_0,b_0>0$ independent of $p,h$.
+\end{proposition}
+
+\begin{proof}
+\emph{The original flows.}
+By Bamler--Kleiner \cite[Theorem~1.2 and Corollary~1.3]{2} the level set
+flow is nonfattening, \emph{almost regular} in the sense of
+\cite[Definition~2.6]{2} and unique in that class.
+Its tangents are multiplicity-one planes, shrinking spheres or shrinking
+cylinders. Almost every whole slice is smooth of genus zero
+\cite[Lemma~7.8(e) and proof of Corollary~1.3]{2}.
+The associated unit-regular Brakke flow $\mu^p_t$ is area on the regular
+part at every time \cite[Definition~2.6 and Lemma~2.7]{2}. In particular it
+is cyclic. Its spacetime support is the track. Indeed the regular part is
+dense: otherwise near a track point $(x,t)$ with $t>0$ almost every earlier
+local slice would be empty. At such a time $t-\Delta t$ start a sphere of
+radius $\sqrt{5\Delta t}$ centered at distance $\sqrt{\Delta t}$ from $x$.
+For small $\Delta t$ this contradicts avoidance at $(x,t)$.
+
+Enclose the initial family in $B_{R_0}(0)$. Avoidance
+gives $|x|^2+4t\le R_0^2$ on the tracks, by shrinking an enclosing sphere
+through any point violating this bound, shifting its center slightly if $x=0$.
+For $p_j\to p$, apply \cite[Theorem~1.7(b)]{2} on a common half-open interval
+extending past $T$, using boundedness, smooth initial convergence and the
+genus bound. Every subsequence has an almost regular subsequential limit with
+initial sphere $S_p$, hence the same limit by uniqueness.
+
+In particular $\mu^{p_j}_t\rightharpoonup\mu^p_t$ at each interior time.
+Indeed, total mass is uniformly bounded by \eqref{eq:brakke} with a cutoff
+equal to one on the enclosing ball. For a smooth compactly supported function
+$\psi$, the increase of $\mu_t(\psi^2)$ is at most $C\|D\psi\|_\infty^2$
+times the elapsed time. Squeeze between regular times of the limit on either
+side, using smooth slice convergence there and continuity of the limiting
+integrals \cite[Lemma~2.7]{2}. Polarization and approximation suffice.
+
+\smallskip
+\emph{Gaussian integrals and supports.}
+For $Q=(z,s)$ and $\tau=s-t>0$ put
+\begin{equation}\label{eq:gaussian}
+ \rho_Q(x,t)=\frac{e^{-|x-z|^2/(4\tau)}}{4\pi\tau},\qquad
+ F(Q,t)=\int\rho_Q\,d\mu_t,\qquad \Theta(Q)=\lim_{t\uparrow s}F(Q,t).
+\end{equation}
+For the original flows Huisken monotonicity follows from \eqref{eq:brakke}
+by first variation with $\rho_Q(x-z)/(2\tau)$, cutting off outside the
+common support. The decrease of $F$ dominates the spacetime integral of
+$\rho_Q|\MC+(x-z)^\perp/(2\tau)|^2$. Initially the area in every ball of
+radius $r$ is at most $Cr^2$ by compactness in smooth graph charts. Summing
+on annuli bounds all initial Gaussian integrals, hence all later ones.
+Taking a pole $r^2$ later recovers the quadratic area bound at every time.
+Both bounds are scale invariant and give uniformly small Gaussian tails at
+each fixed scale.
+
+Thus on compact time intervals, also after parabolic rescaling, we have
+subsequential weak convergence at every fixed time to an integral cyclic
+Brakke flow by \cite[Theorems~10.1, 10.2 and~13.1(2)]{9}. Use empty boundary
+and exhaust the limiting open time interval. For any such convergence the
+area bound and monotonicity pass to the limit. At fixed earlier time $t$,
+$F_j(Q,t)\to F(Q,t)$ uniformly on compact sets of poles with $s>t$, by
+truncation and a finite net of kernels. Hence for $Q_j\to Q$,
+\begin{equation}\label{eq:density}
+ \limsup_j\Theta_j(Q_j)\le F(Q,t),\qquad
+ \limsup_j\Theta_j(Q_j)\le\Theta(Q).
+\end{equation}
+Here we let $t\uparrow s$ after taking the upper limit in $j$.
+By approximation by regular points the original interior supports have
+density at least one. In every neighborhood of a limit support point a
+spatial test has positive integral at some fixed time, giving approximating
+support points. So this lower bound passes to the limit by \eqref{eq:density}.
+Conversely \eqref{eq:density} excludes limits of support points in a gap,
+where the Gaussian tails give density zero. These conclusions iterate.
+
+\smallskip
+\emph{Regular convergence.}
+The singular densities of the original flows belong to
+$\{4/e,\Lambda\}$, where $\Lambda=\sqrt{2\pi/e}>4/e$, by integration on
+the tangent sphere of radius two or cylinder of radius $\sqrt2$ at time
+$-1$. Unit regularity excludes the plane. Fix $0<\alpha<1$ and
+$0<\delta<\min\{4/e-1,\eps_W\}$, where $\eps_W$ is the constant of
+\cite[Theorem~3.1]{8} for surfaces in $\R^3$ and exponent $\alpha$.
+The original flows and their rescalings are smooth with one sheet in a
+two-sided neighborhood of every interior support point of density below
+$1+\delta$. We show that this property passes to limits, with smooth
+single-sheet convergence there.
+
+Use the argument of \cite[proof of Theorem~7.3]{8} with the preceding
+fixed-time convergence in place of the weak-flow hypothesis. At such a
+limit point choose $t$ earlier with $F(Q,t)<1+\delta$. On a small open
+parabolic ball $V$ about it, for every pole $Q'=(z',s')\in V$ and all large
+$j$ we have $F_j(Q',t)<1+\delta$ and $d_V(Q')^2<s'-t$, where $d_V$ is
+parabolic distance to the complement. By monotonicity the approximants
+in $V$ are already smooth, proper and without boundary. Restriction only
+removes area, so for $0<r<d_V(Q')$ their ratios are at most
+$F_j(Q',s'-r^2)\le F_j(Q',t)$. Thus $d_V K_{2,\alpha}\le C$ for White's
+graphical norm \cite[\S2.5 and Theorem~3.1]{8}. Here $K_{2,\alpha}$ is the
+infimum of dilations for which, after centering and rotation, the part in
+the unit parabolic ball lies in one graph of parabolic $C^{2,\alpha}$ norm
+at most one.
+
+Where $d_V\ge d_0>0$ choose such a dilation $0<\kappa<(C+1)/d_0$.
+In original units the slope is at most one and the absolute time derivative
+at most $\kappa$. Take $4c_0<\min\{d_0,d_0/(C+1)\}$. On the centered base
+$|x'|<c_0$, $|t'|<c_0^2$ the height is at most $c_0+\kappa c_0^2$ in absolute
+value. This smaller graph lies in $V$ and the containment ball. Openness
+and relative closedness give the full graph. Apply \cite[Theorem~2.6 and the remark
+after Theorem~3.1]{8}, taking a subsequential set limit in $\overline V$ if
+necessary. In $V$ the support identifies every smooth subsequential limit
+and fixed-time graph areas give multiplicity one. This proves the property
+with the same $\delta$, also for further rescalings and limits.
+
+Singular times are uniformly positive. Otherwise for singular poles
+$(x_j,t_j)$ with $t_j\to0$ the initial integrals are at least $4/e$. They
+tend to zero if the initial distances divided by $\sqrt{t_j}$ diverge.
+Otherwise dilation by $t_j^{-1/2}$ at nearest points gives a single plane
+and bounded pole displacements along a subsequence, hence a limiting
+integral at most one. Smooth dependence up to zero on a common shorter
+interval follows from the uniformly parabolic normal graph equation over
+each limiting initial sphere. Thus $Z$ is compact and avoids both end times.
+
+\smallskip
+\emph{Blow-ups with varying initial spheres.}
+Let $p_j\to p_*$, $q_j=(x_j,t_j)\in X_{p_j}$, $q_j\to q_*=(x_*,t_*)$,
+$(p_*,q_*)\in Z$, and $h_j\downarrow0$. Dilate about $q_j$ by $h_j^{-1}$
+in space and $h_j^{-2}$ in time. A subsequential limit $\nu$ exists on
+$\R$, with the origin in its support. As in \cite[proof of Proposition~8.2(iv)]{6},
+compare an arbitrary Gaussian integral of the limit at time $s$, center $y$
+and variance parameter $\tau_1>0$ with an earlier one. The original pole is
+\begin{equation}\label{eq:pole}
+ (x_j+h_j y,\ t_j+h_j^2(s+\tau_1)).
+\end{equation}
+For the pole \eqref{eq:pole}, bound the integral at $t_j+h_j^2s$ by that
+at fixed $0<\sigma<t_*$ for large $j$. First let $j\to\infty$, using the tails on the rescaled side
+and fixed-time convergence on the other. Then let $\sigma\uparrow t_*$.
+Thus the entropy, the supremum of all these integrals, is at most
+the reference density $\Theta(q_*)\le\Lambda$. This bound persists under further blow-ups.
+
+We need the upper derivative convention of \cite[\S2.1, (33)]{6}.
+We follow the tangent argument of \cite[proof of Theorem~3.2]{6}, starting
+only with \eqref{eq:brakke}. For a pole translated to zero write
+$\rho=\rho_0$, $\tau=-t$ and $A_0=\MC+x^\perp/(2\tau)$. On any compact
+interval of negative times take $\eta_R=\zeta_R^2$, with $0\le\zeta_R\le1$
+equal to one on $B_R(0)$, supported in $B_{2R}(0)$ and $|D\zeta_R|\le C/R$.
+By first variation with $\eta_R\rho x/(2\tau)$ the inner integral in
+\eqref{eq:brakke} for $\varphi=\rho\eta_R$ becomes
+\begin{equation}\label{eq:cutoff}
+ \int\rho\left(-\eta_R|A_0|^2+
+ \nabla\eta_R\cdot\left(A_0-\frac{x}{2\tau}\right)\right)\,d\nu_t .
+\end{equation}
+In \eqref{eq:cutoff} absorb $\eta_R|A_0|^2/2$ at a cost of $2|D\zeta_R|^2$; the errors vanish
+by quadratic growth. Equal endpoint integrals therefore imply $A_0=0$
+almost everywhere and $\mathcal D(\rho\eta_R)\to0$. Every fixed compact
+test is dominated in absolute value by $C\rho\eta_R$ for large $R$, so
+$\mathcal D$ vanishes on it by positivity and linearity. If equality holds
+throughout negative time, take
+$\varphi=\tau^{-1}\psi(x/\sqrt\tau)$ for $\psi\in C_c^\infty(\R^3)$.
+Since $\partial_t\varphi=\varphi/\tau+x\cdot\nabla\varphi/(2\tau)$,
+first variation with $\varphi x/(2\tau)$ gives constancy of
+$\nu_t(\varphi)$, hence homothety at every negative time.
+
+Take a tangent $\mathcal T$ at any support point of $\nu$. Its Gaussian
+integral at the origin is constant at negative times, equal to the density.
+At a support point $(z,t_0)$ of $\mathcal T$ with $t_0<0$ take a further
+tangent. At scale $r$ the slice at rescaled time $s$ is obtained from the
+one at zero by
+\begin{equation}\label{eq:similarity}
+ y\longmapsto\gamma y+(\gamma-1)z/r,\qquad
+ \gamma=\sqrt{(t_0+r^2s)/t_0},
+\end{equation}
+with area factor $\gamma^2$. The similarity \eqref{eq:similarity} tends to the identity, so the further
+tangent is static. It is nonzero and conical by Gaussian equality. At two
+distinct negative times of integrality and equality, $A_0=0$ for the same
+varifold implies stationarity. It is cyclic and has entropy at most
+$\Lambda<2$, hence is a multiplicity-one plane by \cite[Lemma~3.1]{6}.
+Unit regularity gives smoothness with one sheet on $\mathcal T$ at negative times.
+
+On the properly embedded shrinker at time $-1$ any two transverse loops
+on a component have zero intersection number modulo two. Indeed lift a
+compact patch containing them by normal projection, first to a fixed
+rescaling of $\nu$ close to $\mathcal T$, then to rescalings of the
+original flows. Both convergences are smooth with one sheet on slightly
+larger regular patches. The second lift can therefore be made on a nearby
+regular whole slice of genus zero. By Brendle \cite[Theorem~2]{5} each
+component is a plane, sphere or cylinder. Each contributes at least one
+at the common pole, so there is only one. For spheres and cylinders local
+mass tends to zero at extinction; monotonicity at later poles and the tail
+bound imply zero measures at and after extinction.
+
+If any density of $\nu$ is $\Lambda$, Gaussian equality makes $\nu$ itself
+the shrinking cylinder up to extinction. Otherwise each singularity
+$Q=(z,s)$ has density $4/e$. In some $B_r(z)\times[s,s+r^2)$ the support
+contains only $Q$. Otherwise dilate about $Q$ by the reciprocal parabolic
+distances of distinct support points approaching it from times $\ge s$.
+This gives a point at unit distance and nonnegative time on a spherical
+tangent, which is impossible. The slice measure there at $s$ is zero by the area
+bound. For a nonnegative spatial $C_c^1$ test in this ball the left
+difference quotients are nonpositive and the right ones vanish. The same
+holds at cylinder extinction. At each fixed time partition a general such
+test among these neighborhoods, smooth patches and gaps. Differentiating
+area on the smooth patches and summing gives
+\begin{equation}\label{eq:upper}
+ \limsup_{s'\to s}\frac{\nu_{s'}(\psi)-\nu_s(\psi)}{s'-s}
+ \le\int(\nabla\psi\cdot\MC-\psi|\MC|^2)\,d\nu_s .
+\end{equation}
+The right side is defined locally and the partition gradients cancel. A
+zero slice forces all later measures to vanish. At a finite extinction
+time no regular sheet can persist, so the slice has zero measure by the
+same local description and \eqref{eq:upper} holds from the left.
+
+Thus up to extinction, possibly at infinity, $\nu$ is an ancient low entropy
+flow in the sense of \cite[Definition~1.1]{6}. By \cite[Theorem~1.2]{6} it
+is a static plane, a shrinking round sphere or cylinder, a translating bowl
+or an ancient oval. All nonplanar models have nonzero normal speed on their
+regular parts. The bowl is an entire rotational graph translating along its
+axis \cite[Theorem~6.14 and proof of Theorem~7.1, including Lemma~7.2]{6}.
+The compact noncollapsed oval of \cite[Theorem~7.3]{6} is uniformly
+two-convex since the curvature sum is $H$. It is rotationally symmetric
+about a fixed axis, strictly convex and shrinks to a point by
+\cite[Definitions~1.2--1.3 and Theorems~1.4--1.5]{1} and
+\cite[Theorem~1.1, $n=2$, $j=1$]{7}.
+
+\smallskip
+\emph{Arrival charts.}
+With $F$ as in \eqref{eq:gaussian}, define for any pole $q=(x,t)$ and
+any $r>0$ such that $[t-2r^2,t-r^2]$ lies in the flow interval
+\begin{equation}\label{eq:average}
+ G(q,r)=\int_1^2 F(q,t-\omega r^2)\,d\omega .
+\end{equation}
+For the original flows we take $0<2r^2<t$. The average is nondecreasing
+in $r$ and tends to one as $r\downarrow0$ at regular centers with earlier slices. Changing to
+absolute time gives continuity by dominated convergence. At fixed small $r$, for
+regular centers approaching $(p_*,q_*)$ as above, the same change and
+fixed-time convergence give the limiting average at $q_*$, at least $4/e$.
+Fix $1<c<4/e$. We can therefore take $r_j\to0$ with $G(q_j,r_j)=c$.
+At these scales \eqref{eq:average} gives $G((0,0),1)=c$ for the limit
+flow. It is neither planar nor singular at the origin.
+Smooth convergence to motion of nonzero speed gives local inversion of
+spatial projection at the centers. The inverse times converge smoothly in
+rescaled coordinates. Scaling back multiplies their gradients by $r_j$ and
+their Hessians by one. By the sequence criterion, near $Z$ all regular
+points admit such inverses with uniformly bounded first and second
+derivatives, and the gradients tend to zero on approach to $Z$.
+
+At a fixed singular pair take a tangent. In centered coordinates its closed
+support is the time graph $-|x|^2/4$ or $-|x^\perp|^2/2$, with projection
+perpendicular to the cylinder axis in the latter case. The horizontal faces
+of $\overline B_1(0)\times[-2,2]$ miss the graph. Over a point of norm
+$1/2$, perpendicular to the axis for a cylinder, the vertical segment meets
+it once, transversely. Smooth convergence there and absence of support on
+the compact remainder give a single regular graph over a small ball about
+this point throughout the box. Both this and the empty faces hold first at
+a sufficiently small fixed tangent scale, then for nearby parameters. Keep
+the box in the region of local inversion at regular points.
+
+In one fiber let $B$ be the open spatial base and $E$ the projection of the
+singularities in the closed box. This compact set has Hausdorff dimension
+at most one by \cite[Theorem~1.9(a)]{2} and Lipschitz projection for the
+parabolic metric. Over $B\setminus E$ projection is a proper local
+diffeomorphism, with locally constant sheet count, possibly zero. Any two
+points there can be joined by two segments of arbitrarily small length
+excess: choose a vertex near their midpoint outside the cones on $E$ from
+both endpoints. The cones are null, being countable unions of Lipschitz
+images of $E$ times bounded intervals. Thus the sheet count is one.
+
+The height $u_p$ and its gradient are Lipschitz on $B\setminus E$ by
+integration along these paths and extend to $B$. Subtracting the initial
+gradient before integration gives a
+quadratic Taylor remainder, also at the limiting endpoints. The extended
+$C^{1,1}$ graph lies in the track by closedness and exhausts it over $B$:
+regular points are approximated from off $E$ by inversion and are dense.
+The gradient vanishes precisely at singular points. We call these spatial
+graph charts $t=u_p(x)$ \emph{arrival charts}. Convergence of supports,
+the empty faces and uniqueness of height give joint continuity.
+The common Lipschitz bound on gradients gives $C^{1,\alpha}$ continuity on
+smaller balls by interpolation. Together with the regular charts this
+proves the assertions about $X_p$.
+
+\smallskip
+\emph{Spatial convolution.}
+Use the construction of \cite[proof of Theorem~2.1, (3.1)--(3.2)]{4}
+before the Morse perturbation. Take finitely many arrival charts with
+smaller subcharts covering $Z$, compactly contained in $U$ away from the
+end times. At common track points the spatial height germs agree. On the
+closed overlaps of the smaller subcharts they agree on balls of a common
+positive radius by local uniqueness and compactness. Take a smooth radial
+kernel $\chi$ of integral one supported in $\overline B_1(0)$, positive
+with strictly negative radial derivative for $0<r<1$. Put
+$\chi_h(x)=h^{-3}\chi(x/h)$ and $v=\chi_h*u_p$ on the subcharts.
+
+If no uniform constants work in \eqref{eq:index}, take $a_0=b_0=1/j$
+and counterexamples at scales $h_j<1/j$. Pass to a convergent subsequence of
+pairs $(p_j,x_j)$ in one closed subchart. Then
+$|Dv(x_j)|/h_j\to0$ and $\liminf_j\lambda_2(D^2v(x_j))\ge0$.
+The limiting pair is singular and $|Du_{p_j}(x_j)|\le Ch_j$ by the uniform
+Lipschitz bound. As in \cite[proof of Claim~3.1, (3.3)--(3.5)]{4}, set
+\begin{equation}\label{eq:heights}
+ \hat u_j(y)=h_j^{-2}\big(u_{p_j}(x_j+h_j y)-u_{p_j}(x_j)\big).
+\end{equation}
+The heights in \eqref{eq:heights} are bounded in $C^{1,1}$ on each fixed ball. A subsequence
+converges locally in $C^1$ to $\hat u$ on $\R^3$. Its graph lies in the
+limiting support for dilations centered at $(x_j,u_{p_j}(x_j))$, excluding
+a static plane by spatial projection. In the rescaled convolution the
+gradient at zero is $Dv(x_j)/h_j$, not necessarily zero, and the Hessian
+is unchanged. Hence
+\begin{equation}\label{eq:sign}
+ D(\chi*\hat u)(0)=0,\qquad \lambda_2(D^2(\chi*\hat u)(0))\ge0 .
+\end{equation}
+
+Each nonflat model passes through each spatial point at most once, so
+$\hat u$ is its arrival time. In transverse and axial coordinates $(y,z)$
+it decreases strictly with $|y|$ at fixed $z$. For the quadrics this is
+immediate. For the oval the support function in each normal direction has
+derivative $-H<0$. The bodies are strictly nested, including the final
+point, and their transverse sections are disks with off-axis boundary points
+on the rims. For the bowl write $z=b_*(r)+c_*t$, $r=|y|$, $c_*>0$. Then
+$b_*''/(1+(b_*')^2)+b_*'/r=c_*$ gives $b_*''(0)=c_*/2$ and precludes a
+first positive zero of $b_*'$. The arrival time is $(z-b_*(r))/c_*$.
+
+At transverse coordinate $(d,0)$, $d>0$, pair $w=(w_1,w_2,w_3)$ with
+$(-w_1,w_2,w_3)$ for $w_1>0$ in the kernel derivative.
+Since $|d-w_1|<|d+w_1|$, the larger arrival time
+multiplies $\partial_1\chi(w)<0$ inside the ball. Thus the radial derivative
+of the convolution is negative.
+At any axial point $q$ and for each unit transverse vector $e$,
+\begin{equation}\label{eq:transverse}
+ \partial_e^2(\chi*\hat u)(q)=
+ \int \partial_e\chi(w)\,\partial_e\hat u(q-w)\,dw<0 .
+\end{equation}
+The integrand in \eqref{eq:transverse} is nonpositive and strictly negative on an open set
+by strict radial decrease and continuous differentiability. This contradicts
+\eqref{eq:sign}.
+
+Interpolate time with its convolution as in \cite[\S3, (3.2)]{4}, leaving
+space fixed. Use a cutoff equal to one near $Z$, supported in the smaller
+charts, formed from parameter cutoffs and smooth ambient bumps. The change
+tends smoothly to zero on the compact regular transition, so creates no
+critical points there. A collision for $h\to0$ would give two points of
+one fiber with equal spatial coordinate approaching the same track point
+in the closed cutoff support, contrary to a common arrival chart. Thus the
+image is embedded. The support stays inside $U$ and a fixed neighborhood
+of $Z$ stays in the region of pure convolution. The $C^{1,1}$ bound and
+zero first moment give height error $O(h^2)$, gradient error $O(h)$ and
+uniformly Lipschitz gradients. Interpolation gives the asserted convergence. Differentiating
+the kernel gives continuous dependence in every order for $h>0$.
+\end{proof}
+
+\section{Locally conformally flat metrics on levels}\label{sec:levels}
+
+The next proposition supplies metrics on the boundaries of two
+four-dimensional sublevel sets.
+
+\begin{proposition}\label{prop:levels}
+Let $a<b$. Let a compact metrizable space parametrize a continuous family of
+smooth four-manifolds with smooth functions $f$. Suppose the total band
+$a\le f\le b$ is compact and lies in the fiber interiors, the level $a$ is
+empty and $b$ is regular. If $D^2f$ is positive definite on a three-plane
+at each critical point in the band, the levels $f=b$ admit a continuous
+family of smooth locally conformally flat metrics. Given a smooth fiberwise
+involution preserving $f$, the metrics may be taken invariant.
+\end{proposition}
+
+\begin{proof}
+\emph{Coordinates near the critical set.}
+All neighborhoods are in the total space. We use cutoffs formed from
+products of parameter cutoffs and smooth coordinate bumps, combining
+finitely many by taking one minus the product of their complements.
+Include the translates under the involution when present. Local inverses
+and flows along compact regular segments depend continuously with all
+fiber derivatives by the implicit function and ordinary differential
+equation theorems with parameters.
+
+Let $K$ be the compact total critical set in the band. We construct a smooth
+auxiliary metric $g$ with two types of charts near $K$. In an \emph{axis chart},
+with one axial coordinate $z$ and three transverse coordinates $y$,
+\begin{equation}\label{eq:axis}
+ f=g_1(z)+|y|^2,\qquad g=dz^2+|dy|^2 .
+\end{equation}
+Changes of these coordinates are translations and reversals in $z$ and
+orthogonal maps in $y$, locally constant in the fiber. In a \emph{minimum chart},
+centered at a nondegenerate minimum $q$ of value $c_q$,
+\begin{equation}\label{eq:minimum}
+ f=c_q+|x|^2,\qquad g=|dx|^2 .
+\end{equation}
+We use invariant auxiliary data so the involution preserves these
+structures and acts by isometries in the charts.
+
+Compute Hessian eigenvalues with an invariant background metric $g_0$.
+Choose $d_*>0$ with $\lambda_2>10d_*$ on $K$. Near
+$K\cap\{\lambda_1\le5d_*\}$ the first eigenline $L$ is simple. The equation
+$df|_{L^\perp}=0$ defines a family of curves $Y$: at a critical point its
+linearization has kernel $L$ and is invertible transversely. The exponential
+map on $L^\perp|_Y$ gives tubular coordinates after shrinking. Indeed distinct
+inverse images approaching the zero section would have a common limit there,
+contrary to local inversion. In the transverse coordinate $w_0$,
+$f=f|_Y+\langle A(w_0)w_0,w_0\rangle$ by Taylor's formula, with $A$ smooth and
+positive definite. Set $y=A(w_0)^{1/2}w_0$. Arclength for a metric on $Y$ and
+parallel orthonormal frames for an orthogonal connection on the transverse
+bundle give \eqref{eq:axis}, with $g_1=f|_Y$ in arclength.
+
+Near $K\cap\{d_*\le\lambda_1\le4d_*\}$ prescribe the metric on $Y$ by
+$g_1=c_q+z^2$ with $z=0$ at the minimum. The signed square root gives a
+smooth coordinate and $dz^2$ is independent of sign. The minimum branches
+are uniformly isolated on this compact set, so the prescriptions agree
+after shrinking. Extend the metric on $Y$ by a partition of unity.
+
+Near $K\cap\{\lambda_1\ge2d_*\}$ use the positive definite Taylor
+construction in four variables. Identify the target of each coordinate germ
+by its derivative with $T_q$ equipped with $D^2 f(q)/2$, so its differential
+is the identity. For $2d_*\le\lambda_1\le4d_*$ the product chart gives
+another such germ independent of frames. The transition $J$ from ordinary to
+product coordinates preserves radius and $DJ(0)=I$. Interpolate by
+$s_1^{-1}J(s_1x)$, extended smoothly by $x$ at $s_1=0$. Choose $s_1$ continuously
+at the minima, constant on each coordinate ball, one for
+$\lambda_1\le3d_*$ and zero for $\lambda_1\ge4d_*$. Keep the axis charts
+near $K\cap\{\lambda_1\le5d_*/2\}$ and the minimum charts near
+$K\cap\{\lambda_1\ge2d_*\}$. The metrics agree near the intersection of
+these compact sets, hence on all overlaps after shrinking. Extend $g$
+outside the smaller neighborhoods.
+
+\smallskip
+\emph{Rotations and conformal coordinates.}
+On the levels in \eqref{eq:axis} use the local $O(3)$-actions
+on $y$ (compare \cite[\S5.2]{3}). A set is \emph{saturated} if it contains
+the full orbit of each of its points. The orbits are independent of the
+parallel frame. A \emph{pole} is a point with $y=0$. On the regular part of
+a level every smooth metric invariant under these rotations is locally
+conformally flat. Indeed off
+the poles it has the form $a_2(s_2)^2ds_2^2+b_2(s_2)^2g_{S^2}$ for a meridian
+parameter $s_2$ and positive functions $a_2,b_2$. The differential
+$a_2\,ds_2/b_2$ gives the cylinder up to conformal change. At a regular pole
+use $y$ as level coordinates. With $r=|y|$ the metric is
+$a_3(r^2)|dy|^2+b_3(r^2)(y\cdot dy)^2$ by smooth evenness on lines and
+equality of the coefficients in unit directions at zero. The conformal
+radius $R_1$ satisfies
+\begin{equation}\label{eq:radius}
+ \frac{d}{dr}\log(R_1/r)=\frac{\sqrt{1+r^2 b_3/a_3}-1}{r},
+ \qquad R_1/r\to1 .
+\end{equation}
+By \eqref{eq:radius}, $R_1/r$ is smooth in $r^2$. Thus convex combinations with invariant weights
+preserve local conformal flatness for metrics invariant under the same
+rotations. The restriction of $g$ is invariant in \eqref{eq:axis} and
+round on the regular levels of \eqref{eq:minimum}.
+
+For a locally conformally flat metric $m$ on a three-disk about zero take
+the normalized germ
+\begin{equation}\label{eq:germ}
+ m=e^{2u}\Phi^*|dy|^2,\qquad \Phi(0)=0,\quad D\Phi(0)=m(0)^{1/2},
+ \quad u(0)=0,\quad du(0)=0 .
+\end{equation}
+Here $\Phi$ is the inverse of the \emph{conformal exponential map}
+\cite[\S6.5, Definition~6.21]{3}, in the orthonormal identification given
+by $m(0)^{1/2}$. Postcompose a conformal chart with a similarity and then with
+\begin{equation}\label{eq:mobius}
+ y\longmapsto\frac{y-|y|^2w_*}{1-2w_*\cdot y+|w_*|^2|y|^2},\qquad w_*\in\R^3,
+\end{equation}
+to obtain \eqref{eq:germ}, since the logarithm of the length factor in
+\eqref{eq:mobius} has differential $2w_*$ at zero. For uniqueness and continuous
+dependence use \cite[Lemmas~6.20, 6.23 and proof of Proposition~6.22]{3}
+with conformal exponent $-u$ and coordinate segments instead of geodesics. For
+$P_m=\Ric_m-\tfrac14\Scal_m\,m$ integrate
+\begin{equation}\label{eq:schouten}
+ \nabla_m^2u=-P_m-du\otimes du+\tfrac12|du|_m^2m
+\end{equation}
+as an equation for $u,du$ along the segments, then integrate the parallel
+coframe of $e^{-2u}m$ and its primitive with the prescribed initial data.
+The system starting with \eqref{eq:schouten} has bounded solutions on a common smaller ball for a
+compact family. At each successive point local conformal charts can match
+the current value, compatible differential and logarithmic differential by
+\eqref{eq:mobius} and similarities. Uniqueness identifies the germs on
+overlaps. A finite chain up to each endpoint works also on neighboring
+segments, so the integrated map is a conformal chart on the ball. The
+normalization commutes with orthogonal coordinate changes.
+
+For $0\le\theta\le1$ take a radial cutoff $\eta$ equal to $\theta$ near
+zero, supported in a small ball. In \eqref{eq:germ} substitute
+\begin{equation}\label{eq:adjust}
+ \Phi\longmapsto(1-\eta)\Phi+\eta\,\mathrm{id},\qquad
+ u\longmapsto(1-\eta)u .
+\end{equation}
+The new derivative differs from $(1-\eta)D\Phi(0)+\eta I$ by at most
+$\sup|D\Phi-D\Phi(0)|+C\sup r|\eta'|$ on the ball. First shrink the ball,
+then use a long logarithmic transition, uniformly on compact families.
+The derivative is invertible, so the new metric is locally conformally
+flat. It is Euclidean near zero for $\theta=1$ and remains rotational at
+every strength if the original metric is rotational on the whole disk.
+
+\smallskip
+\emph{Short trajectories.}
+In the tube $\mathcal E$ of axis charts choose a relatively compact open
+tube $\mathcal A$ of full transverse disks about
+$K\cap\{\lambda_1\le5d_*/2\}$, with $\overline{\mathcal A}\subset\mathcal E$.
+For $V_f=\nabla_g f/|df|_g^2$ off $K$, with height as parameter,
+\begin{equation}\label{eq:trajectory}
+ (\dot z,\dot y)=\frac{(g_1'(z),2y)}{g_1'(z)^2+4|y|^2}
+ \quad\text{in }\mathcal A .
+\end{equation}
+The radius is nondecreasing. Rotating the final vector rotates the whole
+segment in successive parallel frames without changing its projected path
+on $Y$ or its radii. No triviality of the holonomy is needed.
+
+Each point of this part of $K$ has a product box centered on the axis such
+that every sufficiently short regular segment in the band meeting the box
+stays in $\mathcal A$. Otherwise take segments of height length tending to
+zero, meeting shrinking boxes and reaching the complement. A Hausdorff limit
+in the compact band is connected and lies in a single fiber. If it contains
+a regular point, local bounded speed makes it a singleton. A nonsingleton
+critical limit contains no isolated point, hence consists of degenerate
+points with $\lambda_1=0$, all in $\mathcal A$. Both cases are impossible.
+At the center of a minimum chart the limit must be a singleton, so a
+smaller box keeps short segments in its larger minimum chart.
+
+Cover $K$ by finitely many such boxes, saturated in the axis charts, and take
+a common height bound $\ell>0$. Reduce $\ell$ so every point failing to
+have a regular backward trajectory through a prescribed interval in the band
+of length at most $\ell$ lies in these boxes. This follows by uniform local
+existence on the compact complement. Subdivide $[a,b]$ into finitely many
+intervals of length at most $\ell$.
+
+\smallskip
+\emph{The lower level.}
+Write $L_t$ for the total level at a subdivision height $t$ and
+$K_t=K\cap L_t$. Inductively give $L_t\setminus K_t$ a continuous family
+of smooth locally conformally flat metrics $m$ equal to the restriction of
+$g$ near $K_t$. The data at $a$ are empty. We may change $m$ without
+changing earlier levels. Put
+\begin{equation}\label{eq:poles}
+ Z_t=\{q\in\mathcal E\cap L_t:r(q)=0\},\qquad
+ \mathcal P_t=Z_t\cap\overline{\mathcal A} .
+\end{equation}
+In particular $\mathcal P_t$ is compact, including poles on the tube boundary. We
+make $m$ rotational on the regular part of a relatively open saturated
+neighborhood $N$ of $\mathcal P_t$ in $L_t$.
+
+Choose involution-invariant open neighborhoods $U_0,U_1,U_2,U_3$ of $K_t$
+in $L_t$, each closure inside the next and $\overline U_3$ inside the
+region of equality at regular points. On $Z_t$ take $\theta$ to be the
+product of two continuous invariant cutoffs. The first vanishes near
+$\overline U_0$ and equals one off $U_1$; the second equals one near $\mathcal P_t$
+and has compact support in $\mathcal E$. Enlarge the support of $\theta$
+slightly with compact closure in the regular pole locus.
+
+There $g_1'(z)\ne0$, so $g_1(z)=t-|y|^2$ defines level disks in coordinates
+$y$ on local parameter branches. Take a common radius on the compact
+enlargement. Distinct centers in one fiber give disjoint disks after
+shrinking: otherwise two centers would converge to the same regular pole,
+contrary to local uniqueness of its branch. Frame changes on a disk are
+constant orthogonal maps. Shrink so disks meeting $\overline U_2$ have
+centers in $U_3$, disks centered in $U_3$ lie where $m=g$, and disks with
+centers in the support miss a neighborhood of $K_t$. All three assertions
+follow by taking limits of centers. Apply \eqref{eq:adjust} with strength
+$\theta$ at the center, constant on each disk. The enlargement and the
+identity at strength zero give continuity across the support boundary.
+
+Every changed disk meeting $U_2$ was rotational on its whole domain and
+remains so. About each point of $\mathcal P_t\cap\overline U_1$ take a smaller box of
+full transverse disks with level section inside $U_2$. This includes
+accumulating branches even at critical poles. At the other points of $\mathcal P_t$
+the strength is identically one on nearby branches, and the inner Euclidean
+disks form relatively open saturated neighborhoods. Their union with the
+preceding level sections and the involution images gives $N$.
+
+\smallskip
+\emph{Passage to the next level.}
+For the next height $t'$ transport the metric along regular trajectories
+(compare \cite[\S7.4, proof of Proposition~7.6, and \S8]{3}). Here the
+domain is the open set $G'\subset L_{t'}$ where the backward
+trajectory is regular on $[t,t']$. Its endpoint map
+$B':G'\to L_t\setminus K_t$ is a local diffeomorphism in each fiber.
+Set $m'=(B')^*m$ and $D'=L_{t'}\setminus G'$. This compact set contains
+$K_{t'}$. Along segments from points of $G'$ approaching $D'$ the minimum
+of $|df|_g$ tends to zero. Otherwise cut $V_f$ off below half a common
+positive lower bound and outside a compact neighborhood of the band,
+leaving it unchanged on the segments. Continuous dependence would give a
+limiting regular segment.
+
+Let $U'$ be the section at $t'$ of a box in an axis chart. Segments from $G'\cap U'$
+stay in $\mathcal A$. In \eqref{eq:trajectory} a finite chain of parallel
+frames along a segment works also for nearby segments. The frame changes
+are constant on smaller fiber overlaps, so a rotation at the upper end
+induces a fixed conjugate rotation at the lower end on a whole fiber germ.
+Thus $G'\cap U'$ and its subset where $B'(x)\notin N$ are saturated.
+For $x_j\in G'\cap U'$ approaching $D'\cap U'$,
+\begin{equation}\label{eq:lower}
+ 2r(B'(x_j))\le\min_{[t,t']}|df|_g\longrightarrow0
+\end{equation}
+by \eqref{eq:trajectory} and $|df|_g\ge2r$. By \eqref{eq:lower} all endpoint limits lie in $\mathcal P_t$ of
+\eqref{eq:poles}, hence the endpoints eventually lie in $N$. It follows that
+\begin{equation}\label{eq:saturation}
+ W_{U'}=U'\setminus\overline{\{x\in G'\cap U':B'(x)\notin N\}}^{\,U'}
+\end{equation}
+is a neighborhood of $D'\cap U'$. It is saturated since each fixed rotation
+acts by a homeomorphism on the whole box, preserving the relative closure.
+The identity on germs gives rotational invariance of $m'$ on $W_{U'}\cap G'$.
+
+In a box about a minimum the segments stay in the larger chart \eqref{eq:minimum}.
+Their lower radii tend to zero on approach to $D'$ by the same minimum
+argument. Thus the lower endpoints approach $K_t$, near which $m=g$ on
+the regular level. Since $B'$ is the homothety of ratio
+$\sqrt{(t-c_q)/(t'-c_q)}$ on these fibers, $m'$ is conformal to $g$ on
+$G'$ in a relative neighborhood of $D'$ in the box.
+
+Take a cutoff $\beta$ equal to one near $D'$ by combining finitely many
+bumps as above, including their involution images. In axis charts use bumps
+in the parameter, $z$ and $r^2$, with closed support in \eqref{eq:saturation}.
+This is possible by compactness of each full orbit, also at radius zero.
+In minimum charts take closed supports in the neighborhoods of conformality
+on $G'$. Use $g$ near $D'$ on the regular level and on $G'$ use
+\begin{equation}\label{eq:glue}
+ (1-\beta)m'+\beta g|_{L_{t'}} .
+\end{equation}
+On the support of a bump from a minimum chart, \eqref{eq:glue} is locally conformal to $g$.
+Elsewhere in the transition all bumps from axis charts and both metrics have the
+same local rotations. The new metric is therefore locally conformally flat,
+agrees with $g$ near $K_{t'}$ and has the required continuity and symmetry.
+Induction ends at the regular level $b$.
+\end{proof}
+
+\section{Contraction of the initial family}\label{sec:contraction}
+
+We use the whole track to parametrize the bounded side of its initial sphere.
+
+\begin{proposition}\label{prop:contraction}
+Let $S^k$, $k\ge0$, parametrize a continuous family of compact smooth
+embedded three-manifolds $W\subset\R^3\times[0,T]$, absent near $T$, each
+with boundary a single sphere at time zero and transverse to that level.
+Suppose the Hessian of time is negative definite on a two-plane at every
+critical point. Then the map of initial spheres $S^k\to\X$ is null homotopic.
+\end{proposition}
+
+\begin{proof}
+\emph{Simple connectivity.}
+There is no interior minimum of time. Thus $W$ is connected and meets time
+zero only at its boundary. On one track use the auxiliary metric construction
+\eqref{eq:axis}--\eqref{eq:minimum} for $-t$ with two transverse coordinates
+instead of three. Follow the ordinary gradient of $-t$, which points strictly
+out at the boundary. A nonexiting orbit has a compact connected limit set
+of critical points: the squared speed has finite integral, whereas each
+passage near a regular limit point costs a fixed positive amount.
+
+If the limit set contains a nondegenerate minimum of $-t$, it is that
+singleton and the orbit is stationary. Otherwise the limit set lies on the
+axis in the tube, since a nonsingleton connected critical set has no isolated
+points. On the tail in this tube $|y|$ tends to zero and $\dot y=2y$ in
+parallel frames. Thus the tail is axial. Nonexiting points
+lie in countably many smooth curves and points, by taking backward images
+of the axis at positive integer times on the open flow domains and including
+the isolated minima. By general position a loop can be moved into the
+interior off all these sets. Indeed small flows of finitely many compactly
+supported fields spanning along the loop give a submersive evaluation;
+for each curve the exceptional parameters form a null set by Sard's theorem.
+Flow the perturbed loop to the boundary using the continuous first hitting
+time. It contracts there, so $W$ is simply connected.
+
+\smallskip
+\emph{The double.}
+Choose $\eta_0>0$ small in a common collar obtained by flowing the normalized
+time gradient from the boundary. Compactness excludes other points at these
+small times. On $\operatorname{int}W\times\R$, with line coordinate $s_0$, take
+\begin{equation}\label{eq:double}
+ f=-t+s_0^2,\qquad a=-T-1,\qquad b=-\eta_0 .
+\end{equation}
+The band $t\ge\eta_0+s_0^2$ is compact in the interiors since $|s_0|\le\sqrt T$.
+The bottom is empty. The top is regular by the collar at $s_0=0$ and by the
+$s_0$ derivative elsewhere. At critical points $s_0=0$ and
+$D^2f=-D^2t\oplus 2\,ds_0^2$ has three positive directions.
+Proposition~\ref{prop:levels} gives a locally conformally flat metric on the
+top of \eqref{eq:double}, invariant under $s_0\mapsto-s_0$.
+
+This level doubles $\{t\ge\eta_0\}$ in $W$. Its half $s_0\ge0$ is
+diffeomorphic in families to $W$. In the collar replace $t=\eta_0+s_0^2$
+by a strictly increasing smooth function of $s_0\ge0$ with value zero and
+positive derivative at zero, agreeing with $\eta_0+s_0^2$ away from zero.
+The unmodified projection would be singular at the seam. The double is
+simply connected by van Kampen.
+
+\smallskip
+\emph{The bounded side.}
+Work in $S^3\times[0,T]$, compactifying space by one point. Simple
+connectivity gives a unit normal to $W$. Its spatial component is nonzero
+at the boundary. Multiply its time component by a cutoff vanishing near
+zero and equal to one outside a strip where the spatial component is
+nonzero. Addition of multiples of this transverse field gives a two-sided
+collar preserving time near zero.
+
+Both $W$ and its initial sphere in $S^3$ separate their respective ambient
+manifolds. Indeed on a collar $-c_1\le u_0\le c_1$ use the circle map
+$\exp(i\pi(1+u_0/c_1))$, extended by one. A return path between the ends
+of a transverse segment avoiding the hypersurface would give a loop of
+winding number one in a simply connected space. Every complementary
+component meets a collar side by first contact, so there are exactly two.
+The line at infinity reaches the connected terminal slice. The closed side
+$\Omega$ of $W$ containing the closed bounded initial region $\Omega_0$ therefore
+misses that slice and stays spatially bounded. Both closed spatial sides
+of the initial sphere are simply connected by van Kampen: their fundamental
+groups have trivial free product since the collared seam is a two-sphere.
+
+Nearby tracks are small graphs $u_0=\sigma_0(q)$ in a reference collar.
+For a cutoff $\xi$ supported inside the collar and equal to one near zero,
+\begin{equation}\label{eq:collar}
+ (q,u_0)\longmapsto(q,u_0+\xi(u_0)\sigma_0(q))
+\end{equation}
+extends by the identity to an ambient diffeomorphism preserving the initial
+slice and fixing the line at infinity. By \eqref{eq:collar} the labeled regions vary
+continuously, including their corners. The inward transverse fields can
+be chosen continuously with a common collar width. Let $r_*$ be the inward
+collar coordinate at $W$, extended smoothly to a positive constant away
+from this face. On $\operatorname{int}\Omega$ use
+\begin{equation}\label{eq:corner}
+ f_\eps=-t+\eps/r_*,\qquad a=-T-1,\qquad b=0 .
+\end{equation}
+
+Off the track face $df_\eps\to-dt$ locally uniformly as $\eps\downarrow0$.
+Critical points cannot approach the corner since $dt,dr_*$ are independent
+there. In fixed collar coordinates $(x,r_*)$ their equations are
+\begin{equation}\label{eq:critical}
+ t_x=0,\qquad -t_{r_*}=\eps/r_*^2 .
+\end{equation}
+At a limit point \eqref{eq:critical} gives $t_{r_*}<0$ since ambient time is a submersion. Thus
+$\eps/r_*\to0$ and the limiting critical value is negative. The normal entry
+$-t_{r_*r_*}+2\eps/r_*^3$ tends to positive infinity, the mixed entries stay
+bounded and the tangential block has two positive directions bounded away
+from zero. Completing the square gives three positive directions. By
+compactness this holds for all sufficiently small $\eps>0$ in the whole
+family, and zero is regular. The band in \eqref{eq:corner} is given by
+$tr_*\ge\eps$, compact in the interiors with empty bottom. Thus
+Proposition~\ref{prop:levels} gives locally conformally flat metrics on
+$tr_*=\eps$ for one common small $\eps$.
+
+Use $(t,r_*)$ as inward coordinates at the corner, integrating fields dual
+to the two differentials from the corner in a fixed order. Extend both
+face collars retaining this product on a smaller corner. In $tr_*=\eps$
+the seam $t=r_*=\sqrt\eps$ has collar
+\begin{equation}\label{eq:seam}
+ (q,u_1)\longmapsto(q,\sqrt\eps\,e^{u_1},\sqrt\eps\,e^{-u_1}),
+ \qquad |u_1|<1 .
+\end{equation}
+By compactness \eqref{eq:seam} is defined along the entire seam for small $\eps$.
+The part $t\ge\sqrt\eps$ is a graph over $W$ truncated at $t=\sqrt\eps$:
+near the corner it is $r_*=\eps/t$, and elsewhere the implicit function
+theorem gives the unique small root along the collar since $t$ is bounded
+below there. Interchanging $r_*,t$ gives the other graph over the truncated
+$\Omega_0$. No points can stay outside both collars as $\eps\to0$.
+Increasing reparametrizations of the truncated collars identify the pieces
+smoothly in families with $W$ and $\Omega_0$. The rounded level is simply
+connected by van Kampen.
+
+\smallskip
+\emph{Round metrics.}
+On either closed simply connected level develop a conformal chart into
+$S^3$. The transitions are restrictions of M\"obius maps: match the value,
+first derivative and logarithmic length differential by similarities and
+\eqref{eq:mobius}, then use uniqueness in \eqref{eq:germ}. Subdividing a
+homotopy square into rectangles mapped into charts gives path independence.
+The developing map is a covering by compactness, hence a diffeomorphism.
+Locally in parameter space take one initial normalized chart and finitely
+many chains of charts covering a reference fiber. Interior overlap points
+persist as local sections, where the transition jets vary continuously.
+The same chains still cover nearby fibers by compactness. Thus we have
+continuous local families of global identifications, differing by M\"obius
+maps.
+
+In one such identification the round pullbacks have the form
+\begin{equation}\label{eq:affine}
+ (a_1+b_1\cdot x)^{-2}g_{S^3},\qquad x\in S^3\subset\R^4,\quad a_1>|b_1|
+\end{equation}
+as in \cite[proof of Lemma~9.2(a)]{3}. Indeed after a target isometry the
+transition fixes infinity and is a similarity in stereographic coordinates.
+Substitution in $2|dy|/(1+|y|^2)$ gives \eqref{eq:affine}.
+Conversely every such factor gives a round metric up to scale: rotate
+$b_1$ to the last axis and use a stereographic dilation, since
+$a_1\pm|b_1|>0$. Average the reciprocal length factors of \eqref{eq:affine}
+with a partition of unity on the base, including the reflected pullbacks
+with equal weights on the double. A change of reference length multiplies
+all reciprocal factors by the same function, so the construction is
+intrinsic. The average is still positive affine. Normalize volume to that
+of the unit sphere. Local round identifications now exist continuously by
+geodesic frames and differ by orthogonal maps. The isometric involution on
+the double has fixed two-sphere, hence is a hyperplane reflection. Its
+specified half is a hemisphere, identified with $B^3$ up to $O(3)$ by
+the exponential map at its center with radial scale $\pi/2$.
+
+\smallskip
+\emph{The complementary ball.}
+The half of \eqref{eq:double} and the track piece of \eqref{eq:corner}
+are both identified with $W$. Thus we have embeddings $\iota:B^3\to S^3$
+up to independent orthogonal changes of source and target. Shrink by
+concentric scaling in the source to $\iota(\delta_1 x)$ for a common small
+$\delta_1>0$. In target normal coordinates let
+$J_0=\exp_{\iota(0)}^{-1}\circ\iota$ near zero and $A_1=DJ_0(0)$.
+Interpolate $J_0(\delta_1 x)$ linearly to $\delta_1 A_1 x$. Indeed
+$DJ_0(\delta_1 x)-A_1$ is uniformly smaller in norm than half the common
+positive lower bound for the least singular value of $A_1$. Integration
+along chords gives embeddings throughout, inside the injectivity ball.
+By polar decomposition deform the positive factor to the identity at
+this small scale, then expand to radius $\pi/2$.
+
+These operations commute with both frame changes. Since the source changes
+are independent of isotopy time, the velocity on the moving boundary is
+well defined. Extend it by parallel transport along normal geodesics with a cutoff in a
+uniform tube and integrate on the ambient spheres. The ambient isotopy
+carries the marked side to the marked side by continuity. Its inverse
+therefore takes the opposite hemisphere to the closed complementary
+region. The collar identifications give parametrizations
+$\Psi:B^3\to\Omega_0\subset\R^3$ modulo orthogonal precomposition.
+For $1\ge r_0>0$ take
+\begin{equation}\label{eq:shrink}
+ \Psi(0)+\frac{\Psi(r_0 S^2)-\Psi(0)}{r_0} .
+\end{equation}
+These images are independent of the frame. By Taylor's formula
+\eqref{eq:shrink} extends in the smooth topology to the ellipsoid
+$\Psi(0)+(A_2 A_2^*)^{1/2}S^2$, where $A_2=D\Psi(0)$.
+Interpolate this positive matrix to the identity and the center to zero.
+\end{proof}
+
+\section{Contractibility}\label{sec:contractibility}
+
+The following lemma passes from contractions of individual families to a
+contraction of the identity.
+
+\begin{lemma}\label{lem:nerve}
+If every continuous map $S^k\to\X$ is null homotopic for each finite
+$k\ge0$, then $\X$ is contractible.
+\end{lemma}
+
+\begin{proof}
+The space $\X$ is second countable: the smooth map space embeds by
+coordinate derivatives on compact rectangles into a countable product of
+separable spaces of continuous functions, and the quotient map on embeddings
+is open. Use signed distance, positive on the unbounded side. For $j\ge0$
+let $d_j$ be Hausdorff distance between the compact sets of positions and
+ambient $j$-jets of signed distance along the two surfaces. Then
+$\sum_{j\ge0}2^{-j-1}\min\{1,d_j\}$ metrizes $\X$. Indeed smooth graph
+convergence gives convergence of jets by normal coordinates; a small graph
+translation cut off in the tube preserves the exterior. Conversely orders
+zero and one give transverse projection in a fixed tube, hence a covering
+of the reference sphere and thus a diffeomorphism. Higher jet convergence
+gives smooth convergence of the graphs by implicit differentiation of the
+signed distance equation, since the reference normal derivative stays
+bounded away from zero.
+
+Choose a continuous positive tubular radius on $\X$. A slightly reduced
+radius works for nearby surfaces by stability of compact tubular embeddings.
+A locally finite partition of unity combines the local choices since the
+largest active radius works. Let $\mathcal F$ be the affine space of smooth
+functions on $\R^3$ equal to one off a compact set, with locally uniform
+convergence of all derivatives and uniform convergence globally through
+order one. On differences use $\|\psi\|_1=\sup|\psi|+\sup|D\psi|$.
+
+Define $\iota_0:\X\to\mathcal F$ by dividing signed distance by the
+chosen radius and composing with a smooth nondecreasing function equal to
+the sign outside $[-1/2,1/2]$, with unique zero at zero and positive
+derivative there. This map is continuous by tubular coordinates since
+nearby bounded sides lie in a common ball. The set $\mathcal O$ of functions
+whose entire zero set is a regular embedded sphere is open even in
+$\|\cdot\|_1$: on a thin closed tube the normal derivative has fixed
+nonzero sign and off it the absolute value is bounded away from zero. The zero-set
+map $\pi_0:\mathcal O\to\X$ is continuous in the stated topology of
+$\mathcal F$ by implicit differentiation, and $\pi_0\iota_0=\mathrm{id}$.
+
+Put $d'(S)=\dist_1(\iota_0(S),\mathcal F\setminus\mathcal O)>0$.
+Take a locally finite open cover with subordinate partition of unity such
+that on each member
+$\|\iota_0(S)-\iota_0(S')\|_1<d'(S)/2$ for every pair $S,S'$ in it.
+Choose $S_i$ in each member. On each simplex of the nerve $\mathcal N$ set
+\begin{equation}\label{eq:nerve}
+ (\theta_i)\longmapsto\pi_0\Big(\sum_i \theta_i\iota_0(S_i)\Big).
+\end{equation}
+For a common point $S$ the convex hull lies in the ball of radius $d'(S)/2$
+about $\iota_0(S)$. Thus \eqref{eq:nerve} evaluated at the partition
+coordinates is homotopic to the identity by linear interpolation in that
+ball followed by $\pi_0$. Map the apex of the cone on $\mathcal N$ to the
+unit sphere. Extend over the cone edges by the hypothesis for $S^0$, then
+over each coned simplex by applying the hypothesis to its already mapped
+boundary. Evaluation at the partition coordinates and the cone parameter
+is continuous since locally only finitely many simplices occur. This
+contracts the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Given a continuous family in $\X$ indexed by $S^k$, $k\ge0$, take $T$ past
+the shrinking time of a common enclosing sphere. The compact singular set
+in Proposition~\ref{prop:resolution} has an open neighborhood with closure
+disjoint from the end levels. Fix one sufficiently small positive smoothing
+scale for the family. The smooth tracks retain the transverse initial collar
+and the empty terminal strip. At every critical point time has two strictly
+negative Hessian directions. Proposition~\ref{prop:contraction} contracts
+the initial family in $\X$. Lemma~\ref{lem:nerve} concludes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{1} S.~Angenent, P.~Daskalopoulos and N.~\v Se\v sum,
+\emph{Uniqueness of two-convex closed ancient solutions to the mean curvature flow},
+arXiv:1804.07230v1 (2018).
+
+\bibitem{2} R.~H.~Bamler and B.~Kleiner, \emph{On the Multiplicity One Conjecture
+for Mean Curvature Flows of surfaces}, arXiv:2312.02106v3 (2024).
+
+\bibitem{3} R.~H.~Bamler and B.~Kleiner,
+\emph{Ricci flow and contractibility of spaces of metrics}, arXiv:1909.08710v1 (2019).
+
+\bibitem{4} R.~H.~Bamler, F.~Schulze and L.~Wang,
+\emph{Morse resolution of mean curvature flows with cylindrical singularities},
+arXiv:2609.18687v1 (2026).
+
+\bibitem{5} S.~Brendle, \emph{Embedded self-similar shrinkers of genus $0$},
+arXiv:1411.4640v3 (2015).
+
+\bibitem{6} K.~Choi, R.~Haslhofer and O.~Hershkovits,
+\emph{Ancient low entropy flows, mean convex neighborhoods, and uniqueness},
+arXiv:1810.08467v3 (2021).
+
+\bibitem{7} R.~Haslhofer and O.~Hershkovits,
+\emph{Ancient solutions of the mean curvature flow}, arXiv:1308.4095v1 (2013).
+
+\bibitem{8} B.~White, \emph{A local regularity theorem for mean curvature flow},
+Ann. of Math. (2) \textbf{161} (2005), 1487--1519.
+
+\bibitem{9} B.~White, \emph{Mean curvature flow with boundary},
+arXiv:1901.03008v4 (2021).
+
+\end{thebibliography}
+\end{document}

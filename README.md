@@ -561,6 +561,12 @@ IMO 2021–2026 proofs found by our LOT prover, one Lean-Eval-style workspace pe
 | [`imo/lot-imo2026_p6-lean4.33.0/`](imo/lot-imo2026_p6-lean4.33.0/) | `v4.33.0` |
 | [`imo/lot-imo2026_p6-lean4.35.0/`](imo/lot-imo2026_p6-lean4.35.0/) | `v4.35.0` |
 
+### Preprints (`preprints/`)
+
+Mathematical preprints (also hosted in their own repositories).
+
+- [`preprints/proof-of-smale-conjecture-by-mcf/`](preprints/proof-of-smale-conjecture-by-mcf/) (also at [qinz1yang/EmbeddedSpheres](https://github.com/qinz1yang/EmbeddedSpheres)): *Contractibility of the space of embedded two-spheres in $\mathbb{R}^3$ via mean curvature flow* (preprint, version of 18 December 2026; [`embedded-spheres.pdf`](preprints/proof-of-smale-conjecture-by-mcf/embedded-spheres.pdf), [`embedded-spheres.tex`](preprints/proof-of-smale-conjecture-by-mcf/embedded-spheres.tex)).
+
 ### Ports of others' formalizations (`_ports/`)
 
 Not original work of ours: each project under `_ports/<source>/<project>/` is someone else's proof that we carried to another Lean / Mathlib version or into a benchmark workspace, with Lean-level changes only. Each carries its **own** license: `LICENSE` is the upstream license (or says there is none), and `NOTICE` names the upstream source and lists our changes. Nothing outside `_ports/` is covered by these licenses, and they do not cover the rest of this repository.
