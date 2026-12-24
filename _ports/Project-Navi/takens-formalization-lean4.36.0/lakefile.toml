@@ -1,0 +1,15 @@
+name = "TakensFormal"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["TakensFormal"]
+lintDriver = "batteries/runLinter"
+leanOptions = { autoImplicit = false, maxHeartbeats = 200000, pp = { unicode = { fun = true } }, relaxedAutoImplicit = false, weak = { linter = { mathlibStandardSet = true, style = { cdot = true, dollarSyntax = true, lambdaSyntax = true, longLine = true, missingEnd = true } } } }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "TakensFormal"
