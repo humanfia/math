@@ -1,0 +1,15 @@
+name = "lean4export"
+defaultTargets = ["Export", "Test"]
+testDriver = "Test"
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Export"
+
+[[lean_lib]]
+name = "Test"

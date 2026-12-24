@@ -9,6 +9,14 @@ name = "mathlib"
 rev = "v4.36.0"
 scope = "leanprover-community"
 
+[[require]]
+name = "lean4export"
+path = "_hmz_vendor/lean4export"
+
+[[require]]
+name = "Comparator"
+path = "_hmz_vendor/Comparator"
+
 [[lean_lib]]
 name = "LongGapsBetweenPrimes"
 
