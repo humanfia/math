@@ -1,0 +1,10 @@
+Lean 4.36.0 source port of openai/cdc-lean at 577e9d9ea326d520f80672ee69b830bf1d513df5.
+Source: https://github.com/openai/cdc-lean
+License: none (upstream carries no license file; see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of openai/cdc-lean.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.31.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: CDCLean/CubicBridge.lean, CDCLean/Expansion.lean, CDCLean/FlowCount.lean, CDCLean/JaegerKilpatrick.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

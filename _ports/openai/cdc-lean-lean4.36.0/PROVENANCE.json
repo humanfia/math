@@ -1,0 +1,41 @@
+{
+  "upstream": "openai/cdc-lean",
+  "upstream_repo": "openai/cdc-lean",
+  "upstream_url": "https://github.com/openai/cdc-lean",
+  "revision": "577e9d9ea326d520f80672ee69b830bf1d513df5",
+  "license": "none",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.31.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "contribution": "Automated Lean 4.36.0 + Mathlib migration verified by Stock Lean 4 and NanoDa (0 manual .lean edits)",
+  "gate": "clean",
+  "stock_modules": 16,
+  "nanoda_modules": 16,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "CDCLean/CubicBridge.lean",
+    "CDCLean/Expansion.lean",
+    "CDCLean/FlowCount.lean",
+    "CDCLean/JaegerKilpatrick.lean"
+  ],
+  "workspace_sha256": "1ad6a1bcebfff3081789efaefff53e95bfc73e2d7bcef6079433dcbefa3d46aa",
+  "lean_sha256": {
+    "CDCLean.lean": "1fd5855e9c249a9961dc02efe8f440b28762317595b2c81e4615f2b2ef1f74b8",
+    "CDCLean/Audit.lean": "328f8de425181ceaf27d0bb6e9f30c533c1065aa43a85a76079cc8297eb4fe52",
+    "CDCLean/Basic.lean": "913be99d7ea7da4bd1915d1d36bdcfba91c32de9b41750df6d2452682858dbe2",
+    "CDCLean/CubicBridge.lean": "8b5f19e61d57c846df312682aecb371626b5933afc1384548ad38c7bb17cc82f",
+    "CDCLean/CubicLabeling.lean": "fc629e106c1e4a886c9fe36e41874deeef656838caa460183249ff50f22fd38f",
+    "CDCLean/CubicTheorem.lean": "6ed721220ffee01110388731e3ccfe43dd38367419ba45e6db3758306767aad4",
+    "CDCLean/CycleDecomposition.lean": "685f3acb9da12070c68cc871b210c2517b69e4ca719542fb3eb4e3649d06d179",
+    "CDCLean/EvenCover.lean": "8edf6b9a14e1d7b66fcd7ebb7343e0276e154f256907950c3dc5be6d083616b3",
+    "CDCLean/Expansion.lean": "cccb8d39476cdb7ef12451b2089ff9b350bae9294782527db2221b4f83ab3fc6",
+    "CDCLean/FlowCount.lean": "7627f0e83e523130e76aca7e884700829fcef2e83a1ad9d4e29f9d8b90f0766a",
+    "CDCLean/GeneralGraph.lean": "c503f78c0b92c9e9767dbd60d4119e54938c5db3392abb311efc6bf12f742b42",
+    "CDCLean/JaegerKilpatrick.lean": "2def967d4fb2eb2725356a4e29395ca24fbbb08d1521ab57b8608339e6e51787",
+    "CDCLean/Main.lean": "868348894074fa6d695a4483f600a8b779b478edf49d72b3d75a76f06f319482",
+    "CDCLean/NashWilliams.lean": "75a8d0df9806cadc27cb652a74bb9e285852b762ac83f54374ed76fad42f2eec",
+    "CDCLean/PathCut.lean": "dae2877d0f0038f0f039227bf367225428bd3891fd78c139df4d4b0c7fab46ed",
+    "CDCLean/SixFlow.lean": "71adf2bb6149a304b126e5cf3506aae8e5ef8ff6bda1fb2cd1f44822fa9b5562"
+  }
+}

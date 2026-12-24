@@ -1,0 +1,18 @@
+lean_exe = []
+name = "minif2f"
+leanOptions = { autoImplicit = false, pp = { proofs = { withType = false }, unicode = { fun = true } }, relaxedAutoImplicit = false, warn = { sorry = false } }
+defaultTargets = ["MiniF2F"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "formal_conjectures"
+path = "_hmz_vendor/formal_conjectures"
+
+[[lean_lib]]
+name = "MiniF2F"
+globs = ["MiniF2F.+"]

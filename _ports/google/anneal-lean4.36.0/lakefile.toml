@@ -1,0 +1,11 @@
+name = "hmz_ws"
+defaultTargets = ["Trusted"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Trusted"

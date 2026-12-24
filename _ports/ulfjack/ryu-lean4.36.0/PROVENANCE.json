@@ -1,0 +1,26 @@
+{
+  "upstream": "ulfjack/ryu",
+  "upstream_repo": "ulfjack/ryu",
+  "upstream_url": "https://github.com/ulfjack/ryu",
+  "revision": "4c0618b0e44f7ef027ebae05d2cc7812048f7c8f",
+  "license": "Apache-2.0 OR BSL-1.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.27.0-rc1",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "contribution": "Automated Lean 4.36.0 + Mathlib migration verified by Stock Lean 4 and NanoDa (0 manual .lean edits)",
+  "gate": "clean",
+  "stock_modules": 4,
+  "nanoda_modules": 4,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "lean/Ryu/Test-Mathlib.lean"
+  ],
+  "workspace_sha256": "29635c01149d82a75daa07dc31454c2b856fd87728f12eafaec0bf15f80372a1",
+  "lean_sha256": {
+    "lean/Ryu/Basic.lean": "01c28d55acd48ac27a25bd21565e501d615cc77776d56db5ef29da6dce4c0d32",
+    "lean/Ryu/IEEE754/Float.lean": "d02aa0e2fa7c74a4f2dd4e28e2d8d3cc3e10f8d01a3e48b563016a2c5a519038",
+    "lean/Ryu/Test-Float16.lean": "4de50158c665790ebfcce70e83ef46c7745df6a24b0d5126c4e5d7d1400b03f8",
+    "lean/Ryu/Test-Mathlib.lean": "f65c417394e5fdd9588aad089cab94fa09961362a15583f43ecd25e80cddf0ac"
+  }
+}

@@ -1,0 +1,12 @@
+Lean 4.36.0 source port of RemyDegenne/testing-lower-bounds at 6c303c98977be5a81e5a659823d83038d48a9a04.
+Source: https://github.com/RemyDegenne/testing-lower-bounds
+License: Apache-2.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of RemyDegenne/testing-lower-bounds.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.35.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: TestingLowerBounds/Divergences/Renyi/Renyi.lean, TestingLowerBounds/Divergences/StatInfo/StatInfo.lean, TestingLowerBounds/Divergences/StatInfo/StatInfoFun.lean, TestingLowerBounds/FDiv/DivFunction/CurvatureMeasure.lean, TestingLowerBounds/FDiv/DivFunction/OfReal.lean, TestingLowerBounds/ForMathlib/LeftRightDeriv.lean, TestingLowerBounds/Testing/ChangeMeasure.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

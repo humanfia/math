@@ -1,0 +1,13 @@
+Lean 4.36.0 source port of QECLean/QECLean at 564bf7e82822d45e53a7b612715851c761840bc9.
+Source: https://github.com/QECLean/QECLean
+License: Apache-2.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of QECLean/QECLean.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.36.0-rc2 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Zero upstream .lean source files required modification; all upstream .lean sources are preserved verbatim.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- Vendored Lean v4.36.0-compatible path dependencies under _hmz_vendor/: LeanArchitect (hanwenzhu/LeanArchitect @ c948bae17673, Apache-2.0) (each retaining its upstream LICENSE).
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

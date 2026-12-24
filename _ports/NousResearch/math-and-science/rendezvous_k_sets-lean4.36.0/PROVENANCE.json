@@ -1,0 +1,56 @@
+{
+  "upstream": "NousResearch/math-and-science/rendezvous_k_sets",
+  "upstream_repo": "NousResearch/math-and-science",
+  "upstream_url": "https://github.com/NousResearch/math-and-science",
+  "revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "subpath": "rendezvous_k_sets/lean",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "contribution": "Automated Lean 4.36.0 + Mathlib migration verified by Stock Lean 4 and NanoDa (0 manual .lean edits)",
+  "gate": "benchmark_complete",
+  "stock_modules": 24,
+  "nanoda_modules": 23,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [
+    "src/Lemmas/SmallSink.lean",
+    "src/Lemmas/StrongGeneral.lean"
+  ],
+  "non_hole_modules": 23,
+  "benchmark_hole_modules": [
+    "Challenge"
+  ],
+  "solution_module": "Main",
+  "theorem_names": [
+    "RendezvousKSets.main_theorem"
+  ],
+  "workspace_sha256": "049951b912328081f7c693e983f4d18d49fa3652ce4edf83704378f9905e26e8",
+  "lean_sha256": {
+    "Challenge.lean": "d30403002d89363a114a87304d5c80d2227fe589b03f5bbcab44e7bc2bb6a5b9",
+    "src/Lemmas/AutomataBasics.lean": "1ce554038022fdea0713329edaf147122dfc7157adb5643b57095e3cc34088a9",
+    "src/Lemmas/AutomataCore.lean": "0f61531b5a893de856d6eb1be3ec9d83ce463c82223a43bad75cf79d1404c000",
+    "src/Lemmas/FranklPin.lean": "bd557e29287bd7961904652e0c2e3b31821302b49fcfb1aca747f838b08b2697",
+    "src/Lemmas/GeneralRdv.lean": "37f98f883133157bbcccce662b32bcab6a75ac7a24ffa9902f9c2a21ab3521d1",
+    "src/Lemmas/GrowthCost.lean": "274c71093cc9088c11aa70f846d8db4662f2d1a28791d3afb98a0c8146bd0500",
+    "src/Lemmas/Init.lean": "feb81db4e7fe88dd77ce7c50887e24dd03401271c4169a1b33b47286f67be83d",
+    "src/Lemmas/PartOne.lean": "8e4c1ff65ae955d0f55c3eae6261812977d360828f88a11866c06fd5b4255c58",
+    "src/Lemmas/PartThree.lean": "91c64bf33655acb911234ea18b76e8b7e566c6e571c20bbf8b8ca18116f86cb5",
+    "src/Lemmas/PartTwo.lean": "54e0bedc49c648d4236d729e41c3d646bc07bab456370869c573353b440bbc38",
+    "src/Lemmas/PivotDensity.lean": "f8e204c1c56b117eedbec62d19d47d4bc4c24e8f0e229289e1a00fd7ed52b8ab",
+    "src/Lemmas/Rdv5Jump.lean": "7a01dba1765e8ef5717b7613f189eb42fb7c8282b8fcf4b4a9dcdbd4a5e73778",
+    "src/Lemmas/SinkRestriction.lean": "93e077ceddd6423f9d59307a424f368dbf05aef4fa5b0cb14870ed8dadfaa298",
+    "src/Lemmas/SinkSCC.lean": "e602c3cb1ab098abf0053371f6d40badf7bc6394edb8277d63a0f39a07dc6836",
+    "src/Lemmas/SkewPairs.lean": "a015d976fce8f30a121ec35351236c119360d41173f6836b372e92f6f06eb2c7",
+    "src/Lemmas/SmallSink.lean": "0cd385f3e0894f4ef787f56ad5bbd935d74451aac5ee06af1b3be596c4fcffd5",
+    "src/Lemmas/StrongGeneral.lean": "27a622fc0ff8d8b399e3d482b5cd79965b77dcbea240f7bf7bfc58112b339cd3",
+    "src/Lemmas/TripleBalanced.lean": "545b325ac1d138d4fb15abd9477ddc886187b9e1629a373dec9d275571baa61a",
+    "src/Lemmas/TripleClosed.lean": "d13ad65aa535f50e8717a021abe1d4aca657924e89fe37245afeb56f1164796c",
+    "src/Lemmas/TripleGraph.lean": "d1ad21e1226268deb325d976125149da07eb728e8511134e39c1813550ff690b",
+    "src/Lemmas/TripleLow.lean": "bb334c148f69ba440ae246a8250e1cc7dc5b1d1d6705ee7536f3855aa81680ca",
+    "src/Lemmas/TripleRdv.lean": "5b90a55f615cd1b7725103bca0002c4b63c94dcf26dfdd0630b9c1336cf75144",
+    "src/Main.lean": "85683c3bfaccf8175d3511c4342bedbe77e78b43cc9f0134a647dbdee4a4f534",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+  }
+}

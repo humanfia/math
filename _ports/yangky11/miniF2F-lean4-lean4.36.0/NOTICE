@@ -1,0 +1,11 @@
+Lean 4.36.0 benchmark port of yangky11/miniF2F-lean4 at 5746b7d6c47855ce1294bed87329618ff7f1bc31.
+Source: https://github.com/yangky11/miniF2F-lean4
+License: MIT (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of yangky11/miniF2F-lean4.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.24.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: MiniF2F/Test/algebra_sum1onsqrt2to1onsqrt10000lt198.lean, MiniF2F/Test/imosl_2007_algebra_p6.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- Non-hole infrastructure/example modules pass Stock Lean 4 + NanoDa; MiniF2F benchmark problem modules preserve upstream `sorry` problem stubs.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

@@ -1,0 +1,13 @@
+Lean 4.36.0 source port of leanprover/Pantograph at 6479c9bb8ce67e94b24ffba57f59633b3da9b344.
+Source: https://github.com/leanprover/Pantograph
+License: Apache-2.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of leanprover/Pantograph.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.35.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: Pantograph/Frontend/InfoTree.lean, PantographTest/Serial.lean, Repl.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- Vendored Lean v4.36.0-compatible path dependencies under _hmz_vendor/: LSpec (argumentcomputer/LSpec @ 3e23a4ad2e91, MIT) (each retaining its upstream LICENSE).
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

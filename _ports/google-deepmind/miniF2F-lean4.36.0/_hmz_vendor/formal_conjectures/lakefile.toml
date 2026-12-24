@@ -1,0 +1,18 @@
+name = "formal_conjectures"
+keywords = ["math"]
+defaultTargets = ["FormalConjecturesForMathlib", "FormalConjectures"]
+leanOptions = { autoImplicit = false, pp = { unicode = { fun = true } }, relaxedAutoImplicit = false }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+
+[[lean_lib]]
+name = "FormalConjectures"
+globs = ["FormalConjectures.+"]
+leanOptions = { warn = { sorry = false } }

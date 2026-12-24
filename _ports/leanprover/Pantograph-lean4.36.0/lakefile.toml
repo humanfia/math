@@ -1,0 +1,23 @@
+lean_exe = [{ name = "repl", root = "Main" }, { name = "tomograph", root = "Tomograph" }, { name = "test", root = "PantographTest.Main" }]
+name = "pantograph"
+defaultTargets = ["repl"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "LSpec"
+path = "_hmz_vendor/LSpec"
+
+[[lean_lib]]
+name = "Pantograph"
+roots = ["Pantograph"]
+
+[[lean_lib]]
+name = "Repl"
+
+[[lean_lib]]
+name = "PantographTest"

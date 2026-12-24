@@ -1,0 +1,12 @@
+Lean 4.36.0 source port of google/anneal at 694bbfacf0d2e21181de4801a125525951070bff (subpath `trusted/lean`).
+Source: https://github.com/google/anneal
+License: BSD-2-Clause OR Apache-2.0 OR MIT (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of google/anneal.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.35.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Zero upstream .lean source files required modification; all upstream .lean sources are preserved verbatim.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

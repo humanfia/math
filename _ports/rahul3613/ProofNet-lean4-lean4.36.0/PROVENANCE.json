@@ -1,0 +1,33 @@
+{
+  "upstream": "rahul3613/ProofNet-lean4",
+  "upstream_repo": "rahul3613/ProofNet-lean4",
+  "upstream_url": "https://github.com/rahul3613/ProofNet-lean4",
+  "revision": "6deae98b38954dadf732746d023e8be65c56f246",
+  "license": "MIT",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.20.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "contribution": "Automated Lean 4.36.0 + Mathlib migration verified by Stock Lean 4 and NanoDa (0 manual .lean edits)",
+  "gate": "clean",
+  "stock_modules": 1,
+  "nanoda_modules": 1,
+  "manual_lean_edits": 0,
+  "engine_changed_sources": [],
+  "workspace_sha256": "c1e143086a8870df0913e8a8bd969e0f329680852323848724e0fd9c4ae2355d",
+  "lean_sha256": {
+    "ProofNetLean4.lean": "b186dbcbc8cd3f04b6f9d39f4f130996ee75093b3d0923a9ceda2e2b70220afb",
+    "formal/Artin.lean": "332c1e42944d75807d549092721f8747fb3b73cf9330faa8649b6b146792bf09",
+    "formal/Axler.lean": "474dc49e5680982207862805534ceb317040a26a3fc240609da8e063c61d79f1",
+    "formal/Cambridge-Tripos.lean": "d5755f8c43a9f9b634fb78c69f138d06302a46b424d93d91d6dd6660fa568da3",
+    "formal/Dummit-Foote.lean": "0a666bf0b0beddd3eb4533ea26077009227f740a42cca3ea63101a8ef85888d5",
+    "formal/Herstein.lean": "f25f878508298e428c311aada1916eac45d55c12bc15f5bfc0c309af8a761cf1",
+    "formal/Ireland-Rosen.lean": "13fe01813b332b34f821b32dbc8569b49b26331a51f4261a7f728b5ba2cecfdd",
+    "formal/Munkres.lean": "0558cbbe601abbced85131e57f9ad2cadec908ca164c8ff8b574dbab736d72f7",
+    "formal/Pugh.lean": "c5a0d2ad126961296046327c0dd8de7ebbf750c2101bc8736b5ab10bc1d931c2",
+    "formal/Putnam.lean": "1435bfea5e27ed983b3f77066d55f63fba2c9c9c563d525300b95de72a2896cc",
+    "formal/Rudin.lean": "d26cba352d369f8783f4ae2fdbed0cea958b7050d077bb2b9f62dc1d994bf984",
+    "formal/Shakarchi.lean": "1cddadddef9fa0ddfe7232db29bf362d81e5aa3643254c67bf22a5dca39b1b10",
+    "lakefile.lean": "59d1f048f4fb342e1ccc7c7c56358286a2f2d1749f4503fc2874d077bb6d7671"
+  }
+}

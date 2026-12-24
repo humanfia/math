@@ -1,0 +1,12 @@
+Lean 4.36.0 source port of ulfjack/ryu at 4c0618b0e44f7ef027ebae05d2cc7812048f7c8f.
+Source: https://github.com/ulfjack/ryu
+License: Apache-2.0 OR BSL-1.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of ulfjack/ryu.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.27.0-rc1 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: lean/Ryu/Test-Mathlib.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

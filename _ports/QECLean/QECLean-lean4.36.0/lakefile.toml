@@ -1,0 +1,31 @@
+name = "QEC"
+version = "0.2.0"
+keywords = ["math"]
+defaultTargets = ["QEC"]
+leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3, pp = { unicode = { fun = true } }, relaxedAutoImplicit = false, weak = { linter = { mathlibStandardSet = true } } }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "LeanArchitect"
+path = "_hmz_vendor/LeanArchitect"
+
+[[lean_lib]]
+name = "QEC"
+
+[[lean_lib]]
+name = "QECLight"
+
+[[lean_lib]]
+name = "QECBlueprint"
+
+[[lean_lib]]
+name = "Foundations"
+srcDir = "QEC"
+
+[[lean_lib]]
+name = "QECWidgets"

@@ -1,0 +1,11 @@
+Lean 4.36.0 benchmark port of trishullab/clever at 8348039a7ff7730a126d761e71d0439735eeb3e2 (subpath `src/lean4`).
+Source: https://github.com/trishullab/clever
+License: MIT (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of trishullab/clever.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.27.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: 125 files (listed in PROVENANCE.json under engine_changed_sources).
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- All non-hole support/sample modules (`Imports/AllImports.lean` and solved `sample_examples/*`) pass Stock Lean 4 + NanoDa; `human_eval/*` files preserve upstream CLEVER benchmark `sorry` specification/proof stubs.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

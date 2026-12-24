@@ -1,0 +1,14 @@
+Lean 4.36.0 benchmark port of google-deepmind/miniF2F at f0a20e14c1eeccd859d51bb4c2b3ee487889c303.
+Source: https://github.com/google-deepmind/miniF2F
+License: Apache-2.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of google-deepmind/miniF2F.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.27.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: MiniF2F/Test.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- Vendored Lean v4.36.0-compatible path dependencies under _hmz_vendor/: formal_conjectures (google-deepmind/formal-conjectures @ f564f8d7a6d2, Apache-2.0) (each retaining its upstream LICENSE).
+- All non-hole benchmark solution/infrastructure modules pass Stock Lean 4 + NanoDa; MiniF2F/Test.lean and MiniF2F/Valid.lean preserve upstream benchmark `sorry` problem stubs.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.

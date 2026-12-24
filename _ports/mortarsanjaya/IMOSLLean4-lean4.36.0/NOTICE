@@ -1,0 +1,12 @@
+Lean 4.36.0 source port of mortarsanjaya/IMOSLLean4 at 883b0326e585ac9a2148e5d67a4c335bb4f798be.
+Source: https://github.com/mortarsanjaya/IMOSLLean4
+License: Apache-2.0 (see LICENSE).
+
+Attribution & Scope of Our Contribution:
+- All mathematical content, definitions, and original Lean formalizations are the work of the upstream authors of mortarsanjaya/IMOSLLean4.
+- Our contribution is solely the automated toolchain and Mathlib migration from Lean v4.35.0 to Lean v4.36.0 (Mathlib fc4f59e5) performed by hmz-migrate (0 manual .lean edits), verified by Stock Lean 4 and NanoDa.
+
+Apache-2.0 Section 4(d) Notice of Modifications:
+- Engine-updated Lean source files for Lean v4.36.0 / Mathlib compatibility: IMOSLLean4/Generalization/IMO2024N6/IMO2024N6.lean, IMOSLLean4/Main/IMO2006/A2.lean, IMOSLLean4/Main/IMO2006/N3.lean, IMOSLLean4/Main/IMO2006/N7.lean, IMOSLLean4/Main/IMO2007/N7.lean, IMOSLLean4/Main/IMO2009/N4.lean, IMOSLLean4/Main/IMO2010/A4/A4.lean, IMOSLLean4/Main/IMO2010/N2.lean, IMOSLLean4/Main/IMO2012/A1.lean, IMOSLLean4/Main/IMO2014/N3/N3.lean, IMOSLLean4/Main/IMO2019/N3/N3.lean, IMOSLLean4/Main/IMO2023/N3/N3.lean, IMOSLLean4/Main/IMO2024/A1.lean, IMOSLLean4/Main/IMO2024/C5.lean.
+- Updated lean-toolchain, Lake package configuration, and lake-manifest.json for Lean v4.36.0.
+- The archive contains the clean Lean project, build configuration, and license notices, omitting surrounding non-Lean repository assets.
