@@ -1,0 +1,28 @@
+name = "doc-gen4"
+defaultTargets = ["DocGen4"]
+input_file = [{ name = "HmzInclude0", path = "static/color-scheme.js" }, { name = "HmzInclude1", path = "static/declaration-data.js" }, { name = "HmzInclude2", path = "static/expand-nav.js" }, { name = "HmzInclude3", path = "static/favicon.svg" }, { name = "HmzInclude4", path = "static/find/find.js" }, { name = "HmzInclude5", path = "static/how-about.js" }, { name = "HmzInclude6", path = "static/importedBy.js" }, { name = "HmzInclude7", path = "static/instances.js" }, { name = "HmzInclude8", path = "static/jump-src.js" }, { name = "HmzInclude9", path = "static/mathjax-config.js" }, { name = "HmzInclude10", path = "static/nav.js" }, { name = "HmzInclude11", path = "static/search.js" }, { name = "HmzInclude12", path = "static/style.css" }]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "MD4Lean"
+path = "../MD4Lean"
+
+[[require]]
+name = "BibtexQuery"
+path = "../BibtexQuery"
+
+[[require]]
+name = "UnicodeBasic"
+path = "../UnicodeBasic"
+
+[[require]]
+name = "leansqlite"
+path = "../leansqlite"
+
+[[lean_lib]]
+name = "DocGen4"

@@ -1,0 +1,15 @@
+name = "MD4Lean"
+leanOptions = { experimental = { module = true } }
+defaultTargets = ["MD4Lean", "MD4LeanTest"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "MD4Lean"
+
+[[lean_lib]]
+name = "MD4LeanTest"

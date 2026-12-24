@@ -1,0 +1,12 @@
+{
+  "origin": "port to Lean v4.36.0 of github:leanprover/SampCert@a2c53bb5ff79",
+  "upstream": "leanprover/SampCert",
+  "revision": "a2c53bb5ff790e729e252958060699b7eff898b9",
+  "license": "Apache-2.0",
+  "lean_version": "4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "gate": "dual_kernel_clean"
+}

@@ -1,0 +1,12 @@
+name = "UnicodeBasic"
+defaultTargets = ["UnicodeBasic"]
+input_file = [{ name = "HmzInclude0", path = "data/Bidi_Class.txt" }, { name = "HmzInclude1", path = "data/Bidi_Mirrored.txt" }, { name = "HmzInclude2", path = "data/Canonical_Combining_Class.txt" }, { name = "HmzInclude3", path = "data/Canonical_Decomposition_Mapping.txt" }, { name = "HmzInclude4", path = "data/Case_Folding.txt" }, { name = "HmzInclude5", path = "data/Decomposition_Mapping.txt" }, { name = "HmzInclude6", path = "data/Default_Ignorable_Code_Point.txt" }, { name = "HmzInclude7", path = "data/Name.txt" }, { name = "HmzInclude8", path = "data/Numeric_Value.txt" }, { name = "HmzInclude9", path = "data/Script_Name.txt" }, { name = "HmzInclude10", path = "data/White_Space.txt" }]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "UnicodeBasic"
