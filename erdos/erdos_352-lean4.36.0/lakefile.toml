@@ -1,0 +1,12 @@
+name = "Erdos352"
+defaultTargets = ["Erdos352"]
+leanOptions = { autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Erdos352"
