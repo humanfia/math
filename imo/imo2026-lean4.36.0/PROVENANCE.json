@@ -1,8 +1,8 @@
 {
-  "origin": "github:humanfia/imo2026@a8b94066fbc7a16cc0eca1cb6b416465af7bb162",
-  "note": "base/ workspace + gpt-5.6-solution (final selected set) as lib Solutions; IMO2026/Qn/problem.lean are the statements",
-  "added": [
-    "MathFlowBench.lean (missing root module of lean_lib MathFlowBench)",
-    "Solutions/ (gpt-5.6-solution) + lean_lib Solutions"
-  ]
+  "origin": "port to Lean v4.36.0 of humanfia/math/imo/imo2026",
+  "lean_version": "4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_toolchain": "leanprover/lean4:v4.31.0",
+  "engine": "hmz-migrate",
+  "gate": "dual_kernel_clean"
 }

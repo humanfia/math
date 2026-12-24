@@ -229,23 +229,27 @@ lemma gcd_min_max_sub (a b : ℕ) :
   · simp [min_eq_right hba, max_eq_left hba, Nat.gcd_sub_self_right hba, Nat.gcd_comm]
 
 lemma padicValNat_gcd {p m n : ℕ} (hp : p.Prime) (hm : m ≠ 0) (hn : n ≠ 0) :
-    padicValNat p (Nat.gcd m n) = min (padicValNat p m) (padicValNat p n) := by
+    padicValNat p (Nat.gcd m n) = min (padicValNat p m) (padicValNat p n) := (by
   have h := DFunLike.congr_fun (Nat.factorization_gcd hm hn) p
-  simpa [Nat.factorization_def _ hp, Nat.padicValNat_def] using h
+  simpa [Nat.padicValNat_def, Nat.factorization_def _ hp] using h
+  )
 
 lemma padicValNat_lcm {p m n : ℕ} (hp : p.Prime) (hm : m ≠ 0) (hn : n ≠ 0) :
-    padicValNat p (Nat.lcm m n) = max (padicValNat p m) (padicValNat p n) := by
+    padicValNat p (Nat.lcm m n) = max (padicValNat p m) (padicValNat p n) := (by
   have h := DFunLike.congr_fun (Nat.factorization_lcm hm hn) p
-  simpa [Nat.factorization_def _ hp, Nat.padicValNat_def] using h
+  simpa [Nat.padicValNat_def, Nat.factorization_def _ hp] using h
+  )
 
 lemma padicValNat_lcm_div_gcd {p m n : ℕ} (hp : p.Prime) (hm : m ≠ 0) (hn : n ≠ 0) :
     padicValNat p (Nat.lcm m n / Nat.gcd m n) =
       max (padicValNat p m) (padicValNat p n) -
-        min (padicValNat p m) (padicValNat p n) := by
+        min (padicValNat p m) (padicValNat p n) := (by
   letI : Fact p.Prime := ⟨hp⟩
-  rw [← padicValNat_lcm hp hm hn, ← padicValNat_gcd hp hm hn]
-  simp only [Nat.padicValNat_def]
-  exact Nat.multiplicity_div_of_dvd ((Nat.gcd_dvd_left m n).trans (Nat.dvd_lcm_left m n))
+  rw [Nat.padicValNat_def, Nat.multiplicity_div_of_dvd
+    ((Nat.gcd_dvd_left m n).trans (Nat.dvd_lcm_left m n))]
+  rw [← Nat.padicValNat_def, ← Nat.padicValNat_def]
+  rw [padicValNat_lcm hp hm hn, padicValNat_gcd hp hm hn]
+  )
 
 lemma move_gExp {B B' : Board} (hmove : Move B B') (p : ℕ) (hp : p.Prime) :
     gExp p B' = gExp p B := by
@@ -304,17 +308,17 @@ lemma terminal_erase_all_one {B : Board} (hpos : AllPositive B)
 
 lemma terminal_gExp_eq_padicValNat {B : Board} (hpos : AllPositive B)
     (huniq : HasUniqueLarge B) {M p : ℕ} (hM : 1 < M) (hMem : M ∈ B) :
-    gExp p B = padicValNat p M := by
+    gExp p B = padicValNat p M := (by
   have hone := terminal_erase_all_one hpos huniq hM hMem
   have htail : ((B.erase M).map fun x => padicValNat p x).gcd = 0 := by
     apply (Multiset.gcd_eq_zero_iff _).mpr
     intro x hx
     obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.mp hx
-    rw [hone a ha, Nat.padicValNat_def]
-    exact multiplicity_one_right
+    rw [hone a ha, Nat.padicValNat_def, multiplicity_one_right]
   unfold gExp
   rw [← Multiset.cons_erase hMem]
   simp [htail]
+  )
 
 lemma allPositive_prod_pos {B : Board} (hB : AllPositive B) : 0 < B.prod := by
   apply Multiset.prod_pos
@@ -387,22 +391,26 @@ has exactly one such entry, this says the terminal value `M` is the same for bot
 theorem statement_b_invariance (B₀ : Board) (hB₀ : IsInitial B₀)
     (B₁ B₂ : Board) (h₁ : Reachable B₀ B₁) (h₂ : Reachable B₀ B₂)
     (t₁ : IsTerminal B₁) (t₂ : IsTerminal B₂) :
-    ∀ M, (1 < M ∧ M ∈ B₁) ↔ (1 < M ∧ M ∈ B₂) := by
+    ∀ M, (1 < M ∧ M ∈ B₁) ↔ (1 < M ∧ M ∈ B₂) := (by
   have hp₁ := reachable_allPositive (initial_allPositive hB₀) h₁
   have hp₂ := reachable_allPositive (initial_allPositive hB₀) h₂
   have hu₁ := statement_a_unique_large B₀ hB₀ B₁ h₁ t₁
   have hu₂ := statement_a_unique_large B₀ hB₀ B₂ h₂ t₂
   have large_eq {M N : ℕ} (hM : 1 < M) (hm : M ∈ B₁)
       (hN : 1 < N) (hn : N ∈ B₂) : M = N := by
-    apply (Nat.eq_iff_prime_multiplicity_eq M N (by omega) (by omega)).mpr
-    intro p hp
-    simp only [← Nat.padicValNat_def]
-    calc
-      padicValNat p M = gExp p B₁ :=
-        (terminal_gExp_eq_padicValNat hp₁ hu₁ hM hm).symm
-      _ = gExp p B₀ := reachable_gExp h₁ p hp
-      _ = gExp p B₂ := (reachable_gExp h₂ p hp).symm
-      _ = padicValNat p N := terminal_gExp_eq_padicValNat hp₂ hu₂ hN hn
+    apply Nat.eq_of_factorization_eq (by omega) (by omega)
+    intro p
+    by_cases hp : p.Prime
+    · rw [Nat.factorization_def M hp, Nat.factorization_def N hp,
+        ← Nat.padicValNat_def, ← Nat.padicValNat_def]
+      calc
+        padicValNat p M = gExp p B₁ :=
+          (terminal_gExp_eq_padicValNat hp₁ hu₁ hM hm).symm
+        _ = gExp p B₀ := reachable_gExp h₁ p hp
+        _ = gExp p B₂ := (reachable_gExp h₂ p hp).symm
+        _ = padicValNat p N := terminal_gExp_eq_padicValNat hp₂ hu₂ hN hn
+    · rw [Nat.factorization_eq_zero_of_not_prime M hp,
+        Nat.factorization_eq_zero_of_not_prime N hp]
   intro M
   constructor
   · rintro ⟨hM, hm⟩
@@ -413,14 +421,11 @@ theorem statement_b_invariance (B₀ : Board) (hB₀ : IsInitial B₀)
     obtain ⟨N, hn, hN⟩ := reachable_hasLarge hB₀ h₁
     have hNM : N = M := large_eq hN hn hM hm
     simpa [hNM] using And.intro hN hn
-
-/-- **Value of `M` (correctness of the explicit formula).**  For any terminal board
-`B'` reachable from an initial board `B₀`, the unique entry `M > 1` of `B'` equals
-the invariant `Mval B₀`. -/
+  )
 theorem terminal_value_eq_Mval (B₀ : Board) (hB₀ : IsInitial B₀)
     (B' : Board) (hreach : Reachable B₀ B') (hterm : IsTerminal B')
     (M : ℕ) (hM : 1 < M) (hMem : M ∈ B') :
-    M = Mval B₀ := by
+    M = Mval B₀ := (by
   have hp₀ := initial_allPositive hB₀
   have hp' := reachable_allPositive hp₀ hreach
   have hu := statement_a_unique_large B₀ hB₀ B' hreach hterm
@@ -446,14 +451,12 @@ theorem terminal_value_eq_Mval (B₀ : Board) (hB₀ : IsInitial B₀)
     _ = ∏ p ∈ M.primeFactors, p ^ M.factorization p := by
       apply Finset.prod_congr rfl
       intro p hpMem
-      rw [Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hpMem), Nat.padicValNat_def]
+      rw [Nat.padicValNat_def, Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hpMem)]
     _ = M.factorization.prod (fun p e => p ^ e) :=
       (Nat.prod_factorization_eq_prod_primeFactors (n := M) (fun p e => p ^ e)).symm
     _ = M := Nat.prod_factorization_pow_eq_self (by omega)
-
-/-- The invariant terminal value is itself `> 1`, since all initial entries exceed
-`1`. -/
-theorem Mval_gt_one (B₀ : Board) (hB₀ : IsInitial B₀) : 1 < Mval B₀ := by
+  )
+theorem Mval_gt_one (B₀ : Board) (hB₀ : IsInitial B₀) : 1 < Mval B₀ := (by
   obtain ⟨a, ha, ha1⟩ := initial_hasLarge hB₀
   obtain ⟨p, hp, hpa⟩ := Nat.exists_prime_and_dvd ha1.ne'
   letI : Fact p.Prime := ⟨hp⟩
@@ -475,3 +478,4 @@ theorem Mval_gt_one (B₀ : Board) (hB₀ : IsInitial B₀) : 1 < Mval B₀ := b
   apply (Finset.one_lt_prod_iff_of_one_le
     (fun q hq => Nat.one_le_pow _ _ (Nat.prime_of_mem_primeFactors hq).one_le)).mpr
   exact ⟨p, hpMem, one_lt_pow₀ hp.one_lt hg⟩
+  )
