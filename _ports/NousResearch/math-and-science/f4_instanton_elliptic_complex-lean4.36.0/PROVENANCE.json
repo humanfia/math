@@ -1,0 +1,13 @@
+{
+  "origin": "port to Lean v4.36.0 of github:NousResearch/math-and-science@unknown/f4_instanton_elliptic_complex",
+  "upstream": "NousResearch/math-and-science",
+  "revision": "unknown",
+  "license": "MIT",
+  "lean_version": "4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "gate": "dual_kernel_clean",
+  "upstream_subpath": "f4_instanton_elliptic_complex"
+}
