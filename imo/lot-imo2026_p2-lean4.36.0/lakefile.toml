@@ -1,0 +1,21 @@
+name = "imo2026_p2"
+defaultTargets = ["Challenge", "Solution", "Submission"]
+leanOptions = { autoImplicit = false }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "ChallengeDeps"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Submission"
