@@ -148,7 +148,7 @@ lemma alt_sing : ∀ (m : ℕ), 1 ≤ m → ∀ (c : ℝ), 0 < c → alt (sing m
 lemma sing_insert_bounds : ∀ (m : ℕ), 2 ≤ m → ∀ (c : ℝ), 0 < c → ∀ (x : ℝ), 0 < x →
     x ≤ c * (2 : ℝ) ^ (m - 2) →
     (F (m - 2) * c ≤ alt (sing m c ++ [x]) ∧
-      alt (sing m c ++ [x]) ≤ F (m - 1) * c + 2 * F (m - 2) * c - x) := by
+      alt (sing m c ++ [x]) ≤ F (m - 1) * c + 2 * F (m - 2) * c - x) := (by
   intro m
   induction m using Nat.strong_induction_on with
   | ind m ih =>
@@ -251,6 +251,7 @@ lemma sing_insert_bounds : ∀ (m : ℕ), 2 ≤ m → ∀ (c : ℝ), 0 < c → �
             rw [h3']
             ring
           linarith
+  )
 
 end Submission.Obl.three_lower_one_highthird_allabove
 
