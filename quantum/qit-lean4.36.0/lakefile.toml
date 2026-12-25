@@ -1,0 +1,20 @@
+name = "QITBench"
+defaultTargets = ["QITBench", "QITFoundations", "QITFormalized"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "QITBench"
+moreLeanArgs = ["-DautoImplicit=false"]
+
+[[lean_lib]]
+name = "QITFoundations"
+moreLeanArgs = ["-DautoImplicit=false"]
+
+[[lean_lib]]
+name = "QITFormalized"
+moreLeanArgs = ["-DautoImplicit=false"]
