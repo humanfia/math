@@ -4,7 +4,6 @@ Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: Tony Beta Lambda
 -/
 import Lean
-import Metalib.Info
 import Analyzer.Types
 
 open Lean Elab Tactic PrettyPrinter

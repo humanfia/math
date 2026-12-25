@@ -4,14 +4,14 @@ leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 lean_exe = [{ name = "jixia", root = "Main", supportInterpreter = true }]
 
 [[require]]
-name = "metalib"
-git = "https://github.com/frenzymath/metalib.git"
-rev = "main"
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
 
 [[require]]
-name = "Cli"
-git = "https://github.com/leanprover/lean4-cli.git"
-rev = "main"
+name = "metalib"
+path = "_hmz_vendor/metalib"
 
 [[lean_lib]]
 name = "Analyzer"

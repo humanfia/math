@@ -176,7 +176,7 @@ def getConstructorInfo (parentName : Name) (stx : Syntax) : CommandElabM BaseDec
   let scopeInfo ← getScopeInfo
   let mut modifiers ← elabModifiers stx[2]
   if let some leadingDocComment := stx[0].getOptional? then
-    modifiers := { modifiers with docString? := some leadingDocComment }
+    modifiers := { modifiers with docString? := some ⟨leadingDocComment⟩ }
   let id := stx[3]
   let name := id.getId
   let name ← getFullname modifiers <| parentName ++ name
@@ -235,25 +235,23 @@ def getDeclarationInfo (stx : Syntax) : CommandElabM DeclarationInfo := do
       decl[1]
     | _ => unreachable!
 
-  let declData : CommandElabM (Syntax × Syntax × Option Syntax × Option Syntax) :=
-    if isDefLike decl then do
-      let defView ← mkDefView modifiers decl
-      return (defView.declId, defView.binders, defView.type?, some defView.value)
-    else do
-      let (binders, type) := match kind with
-      | ``Command.«axiom» =>
-        expandDeclSig decl[2] |>.map id some
-      | ``Command.«inductive»
-      | ``Command.«coinductive»
-      | ``Command.classInductive =>
-        expandOptDeclSig decl[2]
-      | ``Command.«structure» =>
-        -- `decl[2]` is the `optDeclSig` node (binders + optional type);
-        -- `decl[4]` is the `where`/`:=` clause, not the type.
-        expandOptDeclSig decl[2]
-      | _ => unreachable!
-      return (decl[1], binders, type, none)
-  let (id, binders, type, value) ← declData
+  let (id, binders, type, value) ← if isDefLike decl then do
+    let defView ← mkDefView modifiers decl
+    pure (defView.declId, defView.binders, defView.type?, some defView.value)
+  else
+    let (binders, type) := match kind with
+    | ``Command.«axiom» =>
+      expandDeclSig decl[2] |>.map id some
+    | ``Command.«inductive»
+    | ``Command.«coinductive»
+    | ``Command.classInductive =>
+      expandOptDeclSig decl[2]
+    | ``Command.«structure» =>
+      -- `decl[2]` is the `optDeclSig` node (binders + optional type);
+      -- `decl[4]` is the `where`/`:=` clause, not the type.
+      expandOptDeclSig decl[2]
+    | _ => unreachable!
+    pure (decl[1], binders, type, none)
 
   let name := id[0].getId
   let name ← getFullname modifiers name
