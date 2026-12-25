@@ -1,0 +1,12 @@
+{
+  "origin": "port to Lean v4.36.0 of github:mo271/FormalBook@4e276c1f93ff",
+  "upstream": "mo271/FormalBook",
+  "revision": "4e276c1f93ff74fa6e35b9da2295be12c5ecd9c8",
+  "license": "Apache-2.0",
+  "lean_version": "4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "gate": "dual_kernel_clean"
+}
