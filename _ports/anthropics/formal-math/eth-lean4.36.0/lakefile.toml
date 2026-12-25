@@ -1,0 +1,68 @@
+name = "eth"
+version = "0.1.0"
+defaultTargets = ["statements", "machines", "networks", "threesat", "consequences", "sparsification", "rates", "variables", "maintheorem", "MainResults", "Challenge", "Solution", "PaperIndex"]
+leanOptions = { autoImplicit = false, exponentiation = { threshold = 2048 }, pp = { unicode = { fun = true } }, relaxedAutoImplicit = false }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "MainResults"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "PaperIndex"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "statements"
+srcDir = "proof/statements"
+globs = ["NetworkStatements", "StepMachineStatements", "ThreeSatStatement", "KSatStatement", "CountKSatStatement", "ThreeSatRateStatement", "ClauseBoundStatement", "FixedWidthVariableBoundStatement", "UniformInKStatement", "MainTheoremFormsStatement", "PaperSentencesStatement", "ThmEveryDeltaStatement", "EightSquareStatement", "ParityChecksStatement", "LevelsStatement", "PiecesStatement", "PartitionStatement", "AppRunningTimeStatement", "AppHalfPiecesStatement", "AppVariablesStatement", "CircuitLowerBoundStatement", "CircuitLowerBoundInfinitelyOftenStatement", "GraphProblemsStatement", "ClausesOccurStatement", "CliqueLevelsStatement", "KSatFreeCodeStatement", "PiecesCountedStatement", "PrintedStatement", "GivenStatement", "VariablesFixedWidthStatement", "PiecesFromEightSquaresStatement", "CountedInstanceStatement"]
+
+[[lean_lib]]
+name = "machines"
+srcDir = "proof/machines"
+globs = ["StepMachines.+", "ToTuring.+", "QueryMachines.+", "Wrap.+", "TwoMachines.+", "Tower.+"]
+
+[[lean_lib]]
+name = "networks"
+srcDir = "proof/networks"
+globs = ["Groundwork.+", "Paper.+", "SingleBitPieces.+", "Eight.+", "Value.+", "Variance.+", "Coding.+"]
+
+[[lean_lib]]
+name = "threesat"
+srcDir = "proof/threesat"
+globs = ["Exits.+", "Suffices.+", "Enumerate.+", "ThreeSatOnTree.+", "ThreeSatPrinted.+", "Printed.+", "Given.+"]
+
+[[lean_lib]]
+name = "consequences"
+srcDir = "proof/consequences"
+globs = ["WidthK.+", "CountKSat.+", "CountKSatRate.+", "GraphProblems.+", "CircuitLowerBound.+", "Occ.+", "SplitCount.+", "SplitSat.+", "FreeCode.+", "SizeCircuit.+", "Complement.+", "Sat3Graph.+", "ThmCount.+", "Consequences.+", "FromPrinted.+", "PrintedOrder.+"]
+
+[[lean_lib]]
+name = "sparsification"
+srcDir = "proof/sparsification"
+globs = ["SparsifyWidthK.+", "SparsificationLemma.+", "UniformInK.+", "StepSparsify.+"]
+
+[[lean_lib]]
+name = "rates"
+srcDir = "proof/rates"
+globs = ["PaddedDescent.+", "ClauseBound.+", "GeneralPieces.+", "OccurM.+", "PiecesCounted.+", "ExplicitCost.+", "CountedToPadded.+", "PiecesFromEightSquares.+", "CountedRecursion.+"]
+
+[[lean_lib]]
+name = "variables"
+srcDir = "proof/variables"
+globs = ["VariableBound.+", "SparsifyThenCount.+", "RecursionWithPieces.+", "RecursionToBound.+", "PairsToBound.+", "FixedWidthSteps.+", "CountedInstance.+", "ThmVariables.+"]
+
+[[lean_lib]]
+name = "maintheorem"
+srcDir = "proof/maintheorem"
+globs = ["MinOfBounds.+", "MainRoute.+", "WidthThree.+", "NamesInOrder.+", "CountedRoute.+"]
