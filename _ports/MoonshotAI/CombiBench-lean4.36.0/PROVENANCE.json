@@ -1,0 +1,12 @@
+{
+  "origin": "port to Lean v4.36.0 of github:MoonshotAI/CombiBench@c67e4213597b",
+  "upstream": "MoonshotAI/CombiBench",
+  "revision": "c67e4213597b1477351d9ef5ca37fb622084cc78",
+  "license": "MIT",
+  "lean_version": "4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_toolchain": "leanprover/lean4:v4.24.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "engine": "hmz-migrate",
+  "gate": "dual_kernel_clean"
+}
