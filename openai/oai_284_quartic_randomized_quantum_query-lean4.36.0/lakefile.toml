@@ -1,0 +1,28 @@
+name = "oai_284_quartic_randomized_quantum_query"
+testDriver = "workspace_test"
+defaultTargets = ["Challenge", "Solution", "Submission"]
+allowNonModules = true
+leanOptions = { autoImplicit = false }
+lean_exe = [{ name = "workspace_test", root = "WorkspaceTest" }]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "lean-pool"
+path = "_hmz_vendor/lean-pool"
+
+[[lean_lib]]
+name = "ChallengeDeps"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Submission"
