@@ -1,0 +1,3 @@
+Port of https://github.com/leanprover-community/mathematics_in_lean (commit cff012859316) to Lean v4.36.0 / Mathlib v4.36.0 (fc4f59e5).
+Original mathematical formalization and source files are the work of the upstream authors of leanprover-community/mathematics_in_lean (see LICENSE for upstream license terms).
+Our contribution in this directory is the automated migration to Lean v4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 via hmz-migrate (dual-kernel verified: Stock Lean + NanoDa).
