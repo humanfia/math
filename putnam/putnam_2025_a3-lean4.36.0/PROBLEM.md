@@ -38,18 +38,18 @@ comparator checks that its statements and definitions are the challenge's. Helpe
   `extern`.
 - A fresh checkout has no `.lake/`. Before building in one, link the prebuilt Mathlib instead
   of downloading it:
-  `mkdir -p .lake && ln -s /home/ubuntu/lean-runs/lean-test/deps/mathlib-6f1ef4e5/.lake/packages .lake/packages`
+  `mkdir -p .lake && ln -s <scratch>/deps/mathlib-prebuilt/.lake/packages .lake/packages`
   (it is read-only), then `lake build Submission` / `lake build Solution`.
 - Child theorems of a decomposition are checked as `Submission.<lean_name>` against their frozen
   type, elaborated in a file that imports exactly `Mathlib` and what `imports.txt` lists (`import ChallengeDeps`) (see
-  `/home/ubuntu/lean-runs/lean-test/trusted-v7/putnam_2025_a3/imports.txt`), with no `open` or
+  `<trusted>/putnam_2025_a3/imports.txt`), with no `open` or
   `namespace`, and with `autoImplicit` off. Write fully qualified names and bind every variable;
   do not mention `Submission` declarations. A lemma declared as `Submission.foo` has
   `lean_name` `foo`; one declared as `Submission.Foo.bar` has `lean_name` `Foo.bar`.
 
 ## Acceptance
 
-`bash /home/ubuntu/lean-runs/lean-test/trusted-v7/putnam_2025_a3/check.sh <node_id>` (the configured
+`bash <trusted>/putnam_2025_a3/check.sh <node_id>` (the configured
 comparator command) exits 0 and prints `Your solution is okay!`. For `root` it verifies the
 protected files, scans the Submission sources for forbidden constructs, then runs the official
 comparator with `config.json` (theorem `putnam_2025_a3`) and the nanoda kernel forced on, exactly as

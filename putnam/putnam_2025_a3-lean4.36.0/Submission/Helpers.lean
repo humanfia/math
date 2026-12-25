@@ -180,6 +180,9 @@ lemma length_lt_pow {n : ℕ} {play : List (GameString n)} (h : IsValidGamePlay 
 
 /-! ## Extending a game chain by one move -/
 
+abbrev GameChainFrom {n : ℕ} (R : GameString n → GameString n → Prop)
+    (a : GameString n) (l : List (GameString n)) : Prop := List.IsChain R (a :: l)
+
 /-- The first move of a chain that visits `b :: l`: the chain from `a` moves from `a` to `b`. -/
 lemma chainFrom_head {n : ℕ} {R : GameString n → GameString n → Prop} {a b : GameString n}
     {l : List (GameString n)} (h : GameChainFrom R a (b :: l)) : R a b := by
