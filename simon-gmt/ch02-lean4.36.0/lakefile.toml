@@ -1,0 +1,16 @@
+name = "gmt"
+version = "0.1.0"
+defaultTargets = ["GMT"]
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[require]]
+name = "simongmt"
+path = "_hmz_vendor/simongmt"
+
+[[lean_lib]]
+name = "GMT"
