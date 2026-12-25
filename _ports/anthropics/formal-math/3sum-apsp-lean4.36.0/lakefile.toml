@@ -1,0 +1,28 @@
+name = "ThreeSumApsp"
+version = "0.1.0"
+defaultTargets = ["EndStatement", "PaperStatements", "ThreeSumApsp", "Challenge", "Solution"]
+leanOptions = { autoImplicit = false, pp = { unicode = { fun = true } }, relaxedAutoImplicit = false }
+
+[[require]]
+git = "https://github.com/leanprover-community/mathlib4"
+name = "mathlib"
+rev = "v4.36.0"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "EndStatement"
+
+[[lean_lib]]
+name = "PaperStatements"
+
+[[lean_lib]]
+name = "ThreeSumApsp"
+globs = ["ThreeSumApsp", "ThreeSumApsp.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge.+"]
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution.+"]
