@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Formal.Cl3SecondMoment.Challenge",
+  "solution_module": "Formal.Cl3SecondMoment.Solution",
+  "theorem_names": [
+    "Cl3SecondMoment.cl3_second_moment_upper"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
