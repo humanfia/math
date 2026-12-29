@@ -2,6 +2,10 @@
 
 Machine-checked mathematical proofs formalized in Lean 4.
 
+## License
+
+Unless otherwise noted, this repository is licensed under the [Apache License, Version 2.0](LICENSE), including the original proofs in `erdos/erdos_197-lean4.36.0`. Third-party code and imported projects retain their existing licenses and attribution notices; see their respective `LICENSE` and `NOTICE` files.
+
 ## Contents
 
 Every project is a directory `<source>/<project>-lean<version>`, the version being that of its `lean-toolchain`; ports of others' work are under `_ports/<source>/<project>-lean<version>`.
